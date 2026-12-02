@@ -14,18 +14,14 @@ const INACTIVE_PERIODS = {
   '1y': '-1 year',
 };
 
-function selectUser(id) {
-  const row = getDb()
-    .prepare(
-      `
-    SELECT id, username, role, must_change_password, is_demo, locale, created_at, updated_at,
-           last_login_at, (SELECT MAX(f.locked_until) FROM login_failures f
-             WHERE f.user_id = users.id AND f.locked_until > datetime('now')) AS locked_until
-    FROM users WHERE id = ?
-  `,
-    )
-    .get(id);
-  if (!row) return null;
+const SELECT_USERS = `
+  SELECT id, username, role, must_change_password, is_demo, locale, created_at, updated_at,
+         last_login_at, (SELECT MAX(f.locked_until) FROM login_failures f
+           WHERE f.user_id = users.id AND f.locked_until > datetime('now')) AS locked_until
+  FROM users
+`;
+
+function toApiUser(row) {
   return {
     id: row.id,
     username: row.username,
@@ -40,33 +36,17 @@ function selectUser(id) {
   };
 }
 
+function selectUser(id) {
+  const row = getDb().prepare(`${SELECT_USERS} WHERE id = ?`).get(id);
+  return row ? toApiUser(row) : null;
+}
+
 export default async function userRoutes(app) {
   app.addHook('preHandler', requireAdmin);
 
-  app.get('/users', async () => {
-    const rows = getDb()
-      .prepare(
-        `
-      SELECT id, username, role, must_change_password, is_demo, locale, created_at, updated_at,
-             last_login_at, (SELECT MAX(f.locked_until) FROM login_failures f
-             WHERE f.user_id = users.id AND f.locked_until > datetime('now')) AS locked_until
-      FROM users ORDER BY created_at ASC
-    `,
-      )
-      .all();
-    return rows.map((r) => ({
-      id: r.id,
-      username: r.username,
-      role: r.role,
-      mustChangePassword: r.must_change_password === 1,
-      isDemo: r.is_demo === 1,
-      lockedUntil: r.locked_until,
-      locale: r.locale,
-      createdAt: r.created_at,
-      updatedAt: r.updated_at,
-      lastLoginAt: r.last_login_at,
-    }));
-  });
+  app.get('/users', async () =>
+    getDb().prepare(`${SELECT_USERS} ORDER BY created_at ASC`).all().map(toApiUser),
+  );
 
   // Public registration toggle, stored in settings. The admin panel switch is
   // the source of truth; ENABLE_REGISTRATION only seeds the initial value.
