@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Fixed
+
+- Draws and bans made offline always reach the server once the connection is back. More than 100 draws queued at once, or a ban on a card the admin has since deleted, used to stop the sync of that device for good.
+
 ### Security
 
 - Updated the transitive `glob` dependency to 14.0.7 and `minimatch` to 11.0.10 (both pulled by `@fastify/static`) to pull in the upstream fixes for GHSA-qxr8-q827-836c, GHSA-cf2h-pxjq-68xw, and GHSA-hqmv-qgp3-jx75, three denial-of-service issues in glob pattern handling.

@@ -11,6 +11,9 @@ import { getLocale } from './i18n.js';
 // on every state load and remains authoritative; this client-side trim only
 // keeps the in-memory list bounded between syncs.
 const HISTORY_CAP = 500;
+// Mirror of the `maxItems` of POST /api/history: a larger batch is refused
+// whole, so a long offline session is sent in slices.
+const HISTORY_BATCH_MAX = 100;
 const FALLBACK_LOCALE = 'en';
 
 let cards = [];
@@ -346,16 +349,27 @@ export async function clearAllLocalState() {
   emit('state:cleared');
 }
 
+// The server will refuse this item on every retry (a card the admin deleted
+// since, an invalid entry): drop it, or it blocks the rest of the outbox for
+// good. 401, 403 (CSRF), 409 (password change pending) and 429 stay retryable.
+function isRejectedForGood(err) {
+  return err instanceof ApiError && (err.status === 400 || err.status === 404);
+}
+
 async function flushBanItem(item) {
-  if (item.kind === 'ban') {
-    const resp = await request('/api/bans', { method: 'POST', body: { cardId: item.cardId } });
-    if (resp && resp.bannedAt && banned.has(item.cardId)) {
-      banned.set(item.cardId, resp.bannedAt);
-      await idb.setBanned(bannedToList());
-      emit('state:banned-changed');
+  try {
+    if (item.kind === 'ban') {
+      const resp = await request('/api/bans', { method: 'POST', body: { cardId: item.cardId } });
+      if (resp && resp.bannedAt && banned.has(item.cardId)) {
+        banned.set(item.cardId, resp.bannedAt);
+        await idb.setBanned(bannedToList());
+        emit('state:banned-changed');
+      }
+    } else if (item.kind === 'unban') {
+      await request(`/api/bans/${encodeURIComponent(item.cardId)}`, { method: 'DELETE' });
     }
-  } else if (item.kind === 'unban') {
-    await request(`/api/bans/${encodeURIComponent(item.cardId)}`, { method: 'DELETE' });
+  } catch (err) {
+    if (!isRejectedForGood(err)) throw err;
   }
   await idb.removeOutbox(item.id);
 }
@@ -402,31 +416,36 @@ async function flushOutbox() {
       notifyOutboxChanged();
       return;
     }
-    if (historyBatch.length > 0) {
+    for (let i = 0; i < historyBatch.length; i += HISTORY_BATCH_MAX) {
+      const slice = historyBatch.slice(i, i + HISTORY_BATCH_MAX);
       try {
         await request('/api/history', {
           method: 'POST',
-          body: { entries: historyBatch.map((b) => b.entry) },
+          body: { entries: slice.map((b) => b.entry) },
         });
-        for (const { item } of historyBatch) {
-          await idb.removeOutbox(item.id);
+      } catch (err) {
+        if (!isRejectedForGood(err)) {
+          // The ban chains above may have drained, so refresh the pending
+          // badge, but don't announce a clean flush while history entries are
+          // still queued. The next online event retries them.
+          notifyOutboxChanged();
+          return;
         }
-      } catch {
-        // The ban chains above may have drained, so refresh the pending badge,
-        // but don't announce a clean flush while history entries are still
-        // queued. The next online event retries them.
-        notifyOutboxChanged();
-        return;
+      }
+      for (const { item } of slice) {
+        await idb.removeOutbox(item.id);
       }
     }
     for (const item of historyDeletes) {
       try {
         await request(`/api/history/${encodeURIComponent(item.clientUuid)}`, { method: 'DELETE' });
-        await idb.removeOutbox(item.id);
-      } catch {
-        notifyOutboxChanged();
-        return;
+      } catch (err) {
+        if (!isRejectedForGood(err)) {
+          notifyOutboxChanged();
+          return;
+        }
       }
+      await idb.removeOutbox(item.id);
     }
     emit('sync:flushed');
     notifyOutboxChanged();
