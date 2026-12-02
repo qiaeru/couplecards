@@ -83,15 +83,8 @@ async function loadCardsFromApiOrCache(locale) {
   }
 }
 
-// Accept both the current [{ cardId, bannedAt }] and the legacy [cardId]
-// shape that may still live in IndexedDB after an upgrade.
 function normaliseBanned(list) {
-  const map = new Map();
-  for (const entry of list || []) {
-    if (typeof entry === 'string') map.set(entry, null);
-    else if (entry && typeof entry === 'object') map.set(entry.cardId, entry.bannedAt ?? null);
-  }
-  return map;
+  return new Map((list || []).map((entry) => [entry.cardId, entry.bannedAt ?? null]));
 }
 
 function bannedToList() {
@@ -198,27 +191,16 @@ export function getCardById(id) {
 }
 
 // Picks a translation for `locale`, falls back to English then any available.
-// Also handles the legacy `{title, description}` shape so a stale /api/cards
-// cache from a previous version never leaves the lists blank. The returned
-// `locale` reflects what the caller actually got, which lets views tag the
-// rendered text with `lang` so screen readers switch voice on fallback.
+// The returned `locale` reflects what the caller actually got, which lets views
+// tag the rendered text with `lang` so screen readers switch voice on fallback.
 export function getCardText(card, locale = getLocale()) {
-  const placeholder = { title: '', description: '', locale };
-  if (!card) return placeholder;
-  if (card.translations) {
-    if (card.translations[locale]) {
-      return { ...card.translations[locale], locale };
-    }
-    if (card.translations[FALLBACK_LOCALE]) {
-      return { ...card.translations[FALLBACK_LOCALE], locale: FALLBACK_LOCALE };
-    }
-    const [effectiveLocale, t] = Object.entries(card.translations).find(([, v]) => v) || [];
-    if (t) return { ...t, locale: effectiveLocale };
+  const translations = card?.translations ?? {};
+  if (translations[locale]) return { ...translations[locale], locale };
+  if (translations[FALLBACK_LOCALE]) {
+    return { ...translations[FALLBACK_LOCALE], locale: FALLBACK_LOCALE };
   }
-  if (card.title || card.description) {
-    return { title: card.title ?? '', description: card.description ?? '', locale };
-  }
-  return placeholder;
+  const [effectiveLocale, text] = Object.entries(translations).find(([, v]) => v) || [];
+  return text ? { ...text, locale: effectiveLocale } : { title: '', description: '', locale };
 }
 
 function availableCards(pile) {
