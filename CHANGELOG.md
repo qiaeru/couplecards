@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Fixed
+
+- Behind an HTTPS proxy, the server no longer warns about plain-HTTP requests at each start: the container's health probe set the warning off, and used it up before a real misconfiguration could show it.
+
 ## [1.18.1] - 2026-12-02
 
 ### Fixed

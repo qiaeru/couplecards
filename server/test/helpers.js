@@ -18,7 +18,7 @@ const REPO_ROOT = resolve(SERVER_DIR, '..');
 // 48 chars: config.js requires at least 32 and slices the first 32 bytes.
 const TEST_SECRET = 'test-secret-0123456789abcdef0123456789abcdef0123';
 
-function prepareEnv({ demo = true, production = false } = {}) {
+function prepareEnv({ demo = true, production = false, cookieSecure = false } = {}) {
   const dir = mkdtempSync(join(tmpdir(), 'couplecards-test-'));
   // `production` exists for the logging test: config.isProduction is what
   // decides whether per-request lines are emitted, and config.js reads the
@@ -27,7 +27,7 @@ function prepareEnv({ demo = true, production = false } = {}) {
   process.env.DATA_DIR = dir;
   process.env.DB_PATH = join(dir, 'test.db');
   process.env.SESSION_SECRET = TEST_SECRET;
-  process.env.COOKIE_SECURE = '0';
+  process.env.COOKIE_SECURE = cookieSecure ? '1' : '0';
   process.env.ENABLE_DEMO_ACCOUNT = demo ? '1' : '0';
   process.env.ENABLE_REGISTRATION = '0';
   process.env.ADMIN_RESET = '0';

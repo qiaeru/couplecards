@@ -25,6 +25,9 @@ export default fp(async function sessionPlugin(app) {
   let warned = false;
   app.addHook('onRequest', async (request) => {
     if (warned || !config.cookieSecure) return;
+    // The image's HEALTHCHECK probes this route in plain HTTP from inside the
+    // container; it says nothing about how browsers reach the app.
+    if (request.url === '/api/health') return;
     if (request.protocol === 'http') {
       warned = true;
       request.log.warn(
