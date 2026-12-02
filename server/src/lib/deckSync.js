@@ -220,17 +220,14 @@ export function applyDeckSync(nextCards, mode) {
   });
   run();
 
-  return {
-    added: diff.added.length,
-    updated: diff.updated.length,
-    removed: mode === 'mirror' ? diff.removed.length : 0,
-    unchanged: diff.unchanged.length,
-    keptOutsideFile: mode === 'upsert' ? diff.removed.length : 0,
-  };
+  return countDiff(diff, mode);
 }
 
 export function summariseDiff(current, next, mode) {
-  const diff = diffDecks(current, next, mode);
+  return countDiff(diffDecks(current, next, mode), mode);
+}
+
+function countDiff(diff, mode) {
   return {
     added: diff.added.length,
     updated: diff.updated.length,

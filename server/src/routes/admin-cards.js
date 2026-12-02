@@ -21,6 +21,14 @@ import { invalidateDeckVersion } from './cards.js';
 const zipAsync = promisify(zipCb);
 const DECK_ERRORS = new Set(['SEED_FILE_NOT_FOUND', 'INVALID_DECK', 'INVALID_MODE']);
 
+// A dry run only counts what the merge would change; otherwise it is applied.
+function previewOrApply(next, mode, dryRun) {
+  if (dryRun) return { dryRun: true, ...summariseDiff(readDbDeck(), next, mode) };
+  const result = applyDeckSync(next, mode);
+  invalidateDeckVersion();
+  return { dryRun: false, ...result };
+}
+
 function handleDeckError(err, reply) {
   if (err && DECK_ERRORS.has(err.deckCode)) {
     return reply.code(400).send({ error: err.deckCode });
@@ -63,19 +71,8 @@ export default async function adminCardRoutes(app) {
     },
     async (request, reply) => {
       const { mode, dryRun = false } = request.body;
-      let next;
       try {
-        next = readSeedDecks();
-      } catch (err) {
-        return handleDeckError(err, reply);
-      }
-      if (dryRun) {
-        return { dryRun: true, ...summariseDiff(readDbDeck(), next, mode) };
-      }
-      try {
-        const result = applyDeckSync(next, mode);
-        invalidateDeckVersion();
-        return { dryRun: false, ...result };
+        return previewOrApply(readSeedDecks(), mode, dryRun);
       } catch (err) {
         return handleDeckError(err, reply);
       }
@@ -112,19 +109,8 @@ export default async function adminCardRoutes(app) {
     },
     async (request, reply) => {
       const { deck, mode, dryRun = false } = request.body;
-      let next;
       try {
-        next = validateDeckPayload(deck);
-      } catch (err) {
-        return handleDeckError(err, reply);
-      }
-      if (dryRun) {
-        return { dryRun: true, ...summariseDiff(readDbDeck(), next, mode) };
-      }
-      try {
-        const result = applyDeckSync(next, mode);
-        invalidateDeckVersion();
-        return { dryRun: false, ...result };
+        return previewOrApply(validateDeckPayload(deck), mode, dryRun);
       } catch (err) {
         return handleDeckError(err, reply);
       }
