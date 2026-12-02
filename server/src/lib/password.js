@@ -101,8 +101,8 @@ export async function validatePassword(password, { role = 'user', userInputs = [
 }
 
 export function generateInitialPassword() {
-  // 16 base64url chars (~96 bits entropy) + a fixed "!A9" suffix that ensures
+  // 16 base64url chars (~96 bits entropy) + a fixed "!Aa9" suffix that ensures
   // the hard rules (upper + lower + digit + special) are met.
   const base = randomBytes(12).toString('base64url');
-  return `${base}!A9`;
+  return `${base}!Aa9`;
 }
