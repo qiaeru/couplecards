@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.18.1] - 2026-12-02
+
 ### Fixed
 
 - Draws and bans made offline always reach the server once the connection is back. More than 100 draws queued at once, or a ban on a card the admin has since deleted, used to stop the sync of that device for good.
