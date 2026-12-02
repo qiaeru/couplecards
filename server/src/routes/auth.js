@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Auth routes: login, logout, me, change-password, preferences, csrf, policy.
 
+import { randomBytes } from 'node:crypto';
 import { getDb, getSetting, isUniqueViolation } from '../db/index.js';
 import { hashPassword, verifyPassword, validatePassword, POLICY } from '../lib/password.js';
 import { readSessionUser, writeSessionUser, clearSession, requireSession } from '../lib/auth.js';
@@ -19,6 +20,10 @@ const newPasswordSchema = { type: 'string', minLength: 12, maxLength: 200 };
 // reach the demo readonly check, which would otherwise be shadowed by a
 // schema validation error).
 const currentPasswordSchema = { type: 'string', minLength: 1, maxLength: 200 };
+
+// An unknown username is checked against this hash, so the answer takes as
+// long as for a real account and its timing does not reveal who exists.
+let unknownUserHash = null;
 
 export default async function authRoutes(app) {
   // Token used by the frontend for the x-csrf-token header on mutating requests.
@@ -84,6 +89,8 @@ export default async function authRoutes(app) {
         .get(username);
 
       if (!row) {
+        unknownUserHash ??= await hashPassword(randomBytes(16).toString('hex'));
+        await verifyPassword(unknownUserHash, password);
         // Generic message, do not leak which side failed.
         return reply.code(401).send({ error: 'INVALID_CREDENTIALS' });
       }

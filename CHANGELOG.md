@@ -12,6 +12,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Security
 
+- The sign-in form no longer reveals which usernames exist through its response time: an unknown username now takes as long to refuse as a wrong password.
 - Updated the transitive `glob` dependency to 14.0.7 and `minimatch` to 11.0.10 (both pulled by `@fastify/static`) to pull in the upstream fixes for GHSA-qxr8-q827-836c, GHSA-cf2h-pxjq-68xw, and GHSA-hqmv-qgp3-jx75, three denial-of-service issues in glob pattern handling.
 
 ## [1.18.0] - 2026-11-21
