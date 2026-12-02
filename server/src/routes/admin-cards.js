@@ -83,7 +83,7 @@ export default async function adminCardRoutes(app) {
     '/cards/import',
     {
       preHandler: requireAdmin,
-      // Body size is already capped by the global bodyLimit in index.js (512 KB).
+      // Body size is already capped by the global bodyLimit in app.js (512 KB).
       // `validateDeckPayload` runs a second pass inside `deckSync.js` to check
       // each card; the lightweight schema here is just a first gate.
       schema: {

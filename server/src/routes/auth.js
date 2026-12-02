@@ -11,9 +11,9 @@ import { SUPPORTED_LOCALES } from '../lib/locales.js';
 const LOCKOUT_THRESHOLD = 10;
 const LOCKOUT_MINUTES = 15;
 
-// Matches POLICY.minLength: both registration and change-password enforce the
-// full policy on the new password anyway, the schema just fails cheap and early.
-const newPasswordSchema = { type: 'string', minLength: 12, maxLength: 200 };
+// Both registration and change-password enforce the full policy on the new
+// password anyway, the schema just fails cheap and early.
+const newPasswordSchema = { type: 'string', minLength: POLICY.minLength, maxLength: 200 };
 // Login and the `currentPassword` field of change-password accept any
 // non-empty value: the strength policy is enforced on the new password, and
 // short legacy/demo passwords must still be able to authenticate (and to
@@ -75,7 +75,7 @@ export default async function authRoutes(app) {
     },
     async (request, reply) => {
       const db = getDb();
-      const username = String(request.body.username).trim().toLowerCase();
+      const username = normalizeUsername(request.body.username);
       const password = request.body.password;
 
       const row = db

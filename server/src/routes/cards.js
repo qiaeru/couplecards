@@ -41,11 +41,10 @@ function selectCard(id) {
   return card ? toApiCard(card) : null;
 }
 
-// /api/cards is in the hot path of every client cold start and SW
-// stale-while-revalidate. The two COUNT/MAX queries are cheap individually
-// but they run on every request, including the 304 path. Cache the computed
-// version in module scope and invalidate from every mutating handler (and
-// from applyDeckSync) so the 304 response becomes a plain string compare.
+// /api/cards is in the hot path of every client cold start. The version
+// queries are cheap individually but would run on every request, including
+// the 304 path. Cache the computed version in module scope and invalidate it
+// after every deck mutation so the 304 response becomes a plain string compare.
 let cachedDeckVersion = null;
 
 // Every caller is a post-commit mutation path, so bumping the persistent
