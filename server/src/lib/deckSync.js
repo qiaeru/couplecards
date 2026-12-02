@@ -98,22 +98,27 @@ export function validateDeckPayload(payload) {
   throw deckError('INVALID_DECK');
 }
 
-export function readDbDeck() {
-  const cards = getDb()
+// Cards with their translations keyed by locale, in deck order; `id` narrows
+// the read to one card.
+export function readDbDeck(id = null) {
+  const db = getDb();
+  const args = id === null ? [] : [id];
+  const cards = db
     .prepare(
       `
-    SELECT id, pile, foil, emoji, sort_order
-    FROM cards ORDER BY sort_order ASC, id ASC
+    SELECT id, pile, foil, emoji, sort_order, updated_at
+    FROM cards ${id === null ? '' : 'WHERE id = ?'} ORDER BY sort_order ASC, id ASC
   `,
     )
-    .all();
-  const tr = getDb()
+    .all(...args);
+  const tr = db
     .prepare(
       `
     SELECT card_id, locale, title, description FROM card_translations
+    ${id === null ? '' : 'WHERE card_id = ?'}
   `,
     )
-    .all();
+    .all(...args);
   const byId = new Map(
     cards.map((c) => [
       c.id,
@@ -123,6 +128,7 @@ export function readDbDeck() {
         foil: c.foil === 1,
         emoji: c.emoji ?? null,
         sortOrder: c.sort_order,
+        updatedAt: c.updated_at,
         translations: {},
       },
     ]),

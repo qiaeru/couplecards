@@ -6,6 +6,7 @@ import { getDb, transaction, isUniqueViolation } from '../db/index.js';
 import { requireSession, requireAdmin, enforcePasswordChange } from '../lib/auth.js';
 import { SUPPORTED_LOCALES, FALLBACK_LOCALE } from '../lib/locales.js';
 import { TITLE_MAX, DESCRIPTION_MAX } from '../lib/card-limits.js';
+import { readDbDeck } from '../lib/deckSync.js';
 
 const CARD_ID_PATTERN = '^[a-z0-9-]{1,64}$';
 const EMOJI_SLUG_PATTERN = '^[a-z0-9-]{1,64}$';
@@ -23,46 +24,21 @@ function pickTranslation(all, locale) {
   return chosen ? { [chosen]: all[chosen] } : {};
 }
 
-// `locale` null serves every translation, which is what the admin card editor
-// needs; a locale narrows each card to the one entry that client will render.
-function selectCards(locale = null) {
-  const db = getDb();
-  const cards = db
-    .prepare(
-      `
-    SELECT id, pile, foil, emoji, sort_order, updated_at
-    FROM cards ORDER BY sort_order ASC, id ASC
-  `,
-    )
-    .all();
-  const translations = db
-    .prepare(
-      `
-    SELECT card_id, locale, title, description FROM card_translations
-  `,
-    )
-    .all();
-  const byId = new Map(
-    cards.map((c) => [
-      c.id,
-      {
-        id: c.id,
-        pile: c.pile,
-        foil: c.foil === 1,
-        emoji: c.emoji ?? null,
-        sortOrder: c.sort_order,
-        updatedAt: c.updated_at,
-        translations: Object.fromEntries(SUPPORTED_LOCALES.map((l) => [l, null])),
-      },
-    ]),
-  );
-  for (const row of translations) {
-    const card = byId.get(row.card_id);
-    if (card) card.translations[row.locale] = { title: row.title, description: row.description };
-  }
-  const all = [...byId.values()];
-  if (!locale) return all;
-  return all.map((card) => ({ ...card, translations: pickTranslation(card.translations, locale) }));
+const EMPTY_TRANSLATIONS = Object.fromEntries(SUPPORTED_LOCALES.map((l) => [l, null]));
+
+// `locale` null serves every translation, missing ones as null, which is what
+// the admin card editor needs; a locale narrows each card to the one entry
+// that client will render.
+function toApiCard(card, locale = null) {
+  const translations = locale
+    ? pickTranslation(card.translations, locale)
+    : { ...EMPTY_TRANSLATIONS, ...card.translations };
+  return { ...card, translations };
+}
+
+function selectCard(id) {
+  const [card] = readDbDeck(id);
+  return card ? toApiCard(card) : null;
 }
 
 // /api/cards is in the hot path of every client cold start and SW
@@ -154,7 +130,7 @@ export default async function cardRoutes(app) {
       }
       reply.header('ETag', `"${version}"`);
       reply.header('Cache-Control', 'private, must-revalidate');
-      return { version, cards: selectCards(locale) };
+      return { version, cards: readDbDeck().map((card) => toApiCard(card, locale)) };
     },
   );
 
@@ -326,36 +302,4 @@ function writeTranslations(db, cardId, translations) {
     if (!t) continue;
     upsert.run(cardId, locale, t.title.trim(), t.description.trim());
   }
-}
-
-function selectCard(id) {
-  const db = getDb();
-  const c = db
-    .prepare(
-      `
-    SELECT id, pile, foil, emoji, sort_order, updated_at
-    FROM cards WHERE id = ?
-  `,
-    )
-    .get(id);
-  if (!c) return null;
-  const translations = Object.fromEntries(SUPPORTED_LOCALES.map((l) => [l, null]));
-  const rows = db
-    .prepare(
-      `
-    SELECT locale, title, description FROM card_translations WHERE card_id = ?
-  `,
-    )
-    .all(id);
-  for (const row of rows)
-    translations[row.locale] = { title: row.title, description: row.description };
-  return {
-    id: c.id,
-    pile: c.pile,
-    foil: c.foil === 1,
-    emoji: c.emoji ?? null,
-    sortOrder: c.sort_order,
-    updatedAt: c.updated_at,
-    translations,
-  };
 }
