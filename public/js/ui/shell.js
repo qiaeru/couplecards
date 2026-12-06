@@ -177,8 +177,7 @@ export function showConfirm({ title, body, confirmLabel, cancelLabel, danger = f
     confirmBtn.classList.toggle('btn-danger', danger);
     confirmBtn.classList.toggle('btn-primary', !danger);
     confirmBtn.disabled = false;
-    cancelBtn.hidden =
-      !cancelLabel && cancelLabel !== undefined ? false : cancelLabel === '' ? true : false;
+    cancelBtn.hidden = cancelLabel === '';
 
     const close = (result) => {
       closeModalHost(modal);
