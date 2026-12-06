@@ -19,6 +19,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - On Home, the two cards under each pile fan out when the pointer hovers it, as intended.
 - History entries keep their parchment texture under the pointer.
 - The "new version" banner no longer hides behind a message at the bottom of the screen.
+- An installed app follows the browser's language for its name, instead of keeping the language of the first visit.
 - Editing a card without changing anything no longer makes every player download the deck again.
 
 ### Security

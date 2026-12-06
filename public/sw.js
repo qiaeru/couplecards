@@ -1,18 +1,17 @@
 // SPDX-License-Identifier: MIT
 // Auth-aware service worker:
 //   * shell (HTML, CSS, JS, fonts, partials, locales): cache-first
-//   * every /api/* route: passed through, never cached
+//   * every /api/* route and the manifest: passed through, never cached
 //
 // The deck is deliberately not cached here: core/sync.js already mirrors it in
 // IndexedDB. Caching it a second time served every client one deck version
 // behind, since the page got the stale copy while the revalidation stored the
 // fresh one, and left the admin card list one edit behind for good.
 
-const VERSION = 'couplecards-v82';
+const VERSION = 'couplecards-v83';
 const SHELL = [
   '/',
   '/index.html',
-  '/manifest.webmanifest',
   '/login.html',
   '/register.html',
   '/forgot-password.html',
@@ -136,6 +135,9 @@ self.addEventListener('fetch', (event) => {
   // Never cache the API: auth, sync, state, and user endpoints are
   // auth-sensitive, and the deck has its own IndexedDB cache in core/sync.js.
   if (url.pathname.startsWith('/api/')) return;
+  // The manifest follows the browser's Accept-Language and a cached copy
+  // ignores Vary: served from here, the first language seen would stick.
+  if (url.pathname === '/manifest.webmanifest') return;
 
   event.respondWith(cacheFirst(req));
 });
