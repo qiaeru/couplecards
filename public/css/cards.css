@@ -1271,9 +1271,11 @@ body:has(#screen-draw) .floating-sides {
 .reveal-streak.go::before {
   animation: streak-sweep 0.65s var(--ease-in-out) forwards;
 }
+/* From left: -60% to left: 130% of the card, moved by translate so the sweep
+   stays off layout: 190% of the card is 422% of the streak's own 45% width. */
 @keyframes streak-sweep {
   to {
-    left: 130%;
+    translate: 422% 0;
   }
 }
 
