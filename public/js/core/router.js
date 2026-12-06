@@ -3,6 +3,8 @@
 // invokes mount/unmount hooks on the matching feature module.
 
 import { applyI18n } from './i18n.js';
+import { errorMessage } from './api.js';
+import { toast } from '../ui/shell.js';
 
 // The view partials are same-origin files from public/views/, written by the
 // project itself: this policy hands them to innerHTML under Trusted Types.
@@ -54,7 +56,7 @@ export async function navigate(name, params = {}) {
   const hash =
     '#/' + name + (Object.keys(params).length ? '?' + new URLSearchParams(params).toString() : '');
   if (location.hash === hash) {
-    await render({ fresh: true });
+    await renderOrReport({ fresh: true });
   } else {
     location.hash = hash;
   }
@@ -164,11 +166,20 @@ async function render({ fresh = false } = {}) {
   document.getElementById('main-content')?.focus({ preventScroll: true });
 }
 
+// A view whose partial or module failed to load (offline, missing from the
+// cache) would otherwise leave the old screen up with no word to the user.
+function renderOrReport(options) {
+  return render(options).catch((err) => {
+    console.error('render failed', err);
+    toast(errorMessage(err));
+  });
+}
+
 export function startRouter() {
-  window.addEventListener('hashchange', () => render());
+  window.addEventListener('hashchange', () => renderOrReport());
   if (!location.hash) {
     location.replace('#/home');
   } else {
-    render();
+    renderOrReport();
   }
 }

@@ -13,6 +13,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Going to another screen while a banned card slides away no longer sends you back to Home.
 - Leaving the draw screen just as it opens no longer keeps the phone screen awake.
 - Signing out without a connection now says so, instead of doing nothing.
+- The app opens on the data saved on the device when the server answers with an error, as it already did when offline.
+- The sign-in and registration pages show their form even when the server is out of reach.
+- A screen that fails to load now shows an error message instead of leaving the previous screen in place.
 - Editing a card without changing anything no longer makes every player download the deck again.
 
 ### Security

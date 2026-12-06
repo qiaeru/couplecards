@@ -30,7 +30,9 @@ function showStep(name) {
 
 async function init() {
   mountFloatingBackground();
-  const existing = await me();
+  // Server out of reach with no user cached on this device: show the form
+  // anyway, its submit reports the connection error.
+  const existing = await me().catch(() => null);
   await initI18n(existing?.locale);
   applyI18n(document);
 

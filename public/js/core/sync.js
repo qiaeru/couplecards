@@ -103,7 +103,9 @@ async function loadStateFromApiOrCache() {
     const cached = await idb.getState();
     banned = normaliseBanned(cached.banned);
     history = cached.history;
-    if (err?.status && err.status !== 0) throw err;
+    // Offline or a server fault: open on the cache, as me() does. A client
+    // error (4xx) is a real refusal and still fails the boot.
+    if (err?.status && err.status < 500) throw err;
   }
 }
 
