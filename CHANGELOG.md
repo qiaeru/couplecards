@@ -17,6 +17,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - The sign-in and registration pages show their form even when the server is out of reach.
 - A screen that fails to load now shows an error message instead of leaving the previous screen in place.
 - On Home, the two cards under each pile fan out when the pointer hovers it, as intended.
+- History entries keep their parchment texture under the pointer.
 - Editing a card without changing anything no longer makes every player download the deck again.
 
 ### Security

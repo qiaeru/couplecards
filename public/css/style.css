@@ -1472,11 +1472,12 @@ body::before {
   color: inherit;
   text-decoration: none;
   transition:
-    background 0.15s,
+    background-color 0.15s,
     transform 0.1s;
 }
 .list-item.clickable:hover {
-  background: color-mix(in srgb, white 4%, transparent);
+  /* Lighten the surface under the parchment wash rather than replace it. */
+  background-color: color-mix(in srgb, var(--surface) 92%, white);
 }
 .list-item.clickable:active {
   transform: scale(0.96);
