@@ -523,10 +523,12 @@ function showCardDirectly(cardId) {
   return true;
 }
 
-async function previewBan() {
+function previewBan() {
   const id = previewCardId;
   if (!id || !previewMode) return;
-  await banCard(id);
+  // Not awaited, like doBan: the in-memory state changes at once, and a failed
+  // IndexedDB write must not leave the buttons showing the old state.
+  banCard(id);
   vibrate(CONFIG.vibrations.banAction);
   playBan();
   updatePreviewActions(id);
@@ -543,10 +545,10 @@ async function previewBan() {
   });
 }
 
-async function previewUnban() {
+function previewUnban() {
   const id = previewCardId;
   if (!id || !previewMode) return;
-  await unbanCard(id);
+  unbanCard(id); // not awaited, see previewBan
   vibrate(CONFIG.vibrations.returnAction);
   playReturn();
   updatePreviewActions(id);
