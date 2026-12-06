@@ -268,7 +268,9 @@ body::before {
   .floating-band .floating-icon {
     filter: none;
   }
-  .floating-band .floating-icon:nth-child(even) {
+  /* The first icons of a band are already spread (see spreadPoints in
+     floating-bg.js), so keep those rather than every other one. */
+  .floating-band .floating-icon:nth-child(n + 4) {
     display: none;
   }
 }

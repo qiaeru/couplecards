@@ -112,6 +112,28 @@ function repelFromPointer(items) {
   });
 }
 
+// Best-candidate sampling: each point is, out of a few random candidates, the
+// one farthest from the points already placed. Plain random positions clumped
+// and fell into rows; this spreads them evenly without looking like a grid,
+// and any prefix of the result is spread too.
+function spreadPoints(count, sample, gap, tries = 24) {
+  const points = [];
+  for (let i = 0; i < count; i++) {
+    let best = null;
+    let bestGap = -1;
+    for (let k = 0; k < tries; k++) {
+      const candidate = sample(i);
+      const g = points.length ? Math.min(...points.map((p) => gap(candidate, p))) : Math.random();
+      if (g > bestGap) {
+        best = candidate;
+        bestGap = g;
+      }
+    }
+    points.push(best);
+  }
+  return points;
+}
+
 export function mountFloatingBackground(count = 18) {
   if (mounted) return;
   mounted = true;
@@ -120,16 +142,24 @@ export function mountFloatingBackground(count = 18) {
   wrap.className = 'floating-bg';
   wrap.setAttribute('aria-hidden', 'true');
 
+  const sample = () => {
+    // Anywhere but the band where the wordmark sits. An icon hangs from its
+    // top-left corner, so the far edges stay free or it ends up cut off.
+    let x;
+    let y;
+    do {
+      x = Math.random() * 94;
+      y = Math.random() * 90;
+    } while (y < 22 && x > 12 && x < 88);
+    return { x, y };
+  };
+  const pixels = (a, b) =>
+    Math.hypot(((a.x - b.x) / 100) * innerWidth, ((a.y - b.y) / 100) * innerHeight);
+  const points = spreadPoints(count, sample, pixels);
+
   const items = [];
   for (let i = 0; i < count; i++) {
-    // Anywhere but the band where the wordmark sits.
-    let left = Math.random() * 100;
-    let top = Math.random() * 100;
-    while (top < 22 && left > 12 && left < 88) {
-      left = Math.random() * 100;
-      top = Math.random() * 100;
-    }
-    const item = createIcon(SLUGS[i % SLUGS.length], left, top, {
+    const item = createIcon(SLUGS[i % SLUGS.length], points[i].x, points[i].y, {
       maxSize: 120,
       minSize: 50,
       nearOpacity: 0.38,
@@ -158,15 +188,27 @@ export function mountSideBackground(perSide = 6) {
 
   // Shuffled so the two sides don't show the same icons in the same order.
   const slugs = [...SLUGS].sort(() => Math.random() - 0.5);
+  // Both sides are placed together, alternating, so an icon also keeps away
+  // from the height of the icons across the column: matching heights on the
+  // two sides read as rows. Same widths as .floating-band in style.css.
+  const bandWidth = Math.max(60, innerWidth / 2 - (innerWidth < 540 ? 105 : 304));
+  const sample = (i) => ({
+    side: i % 2 ? 'right' : 'left',
+    x: 25 + Math.random() * 50,
+    y: 8 + Math.random() * 80,
+  });
+  const gap = (a, b) => {
+    const dy = (Math.abs(a.y - b.y) / 100) * innerHeight;
+    if (a.side !== b.side) return dy + 120;
+    return Math.hypot(((a.x - b.x) / 100) * bandWidth, dy);
+  };
+  const points = spreadPoints(perSide * 2, sample, gap);
+
   const items = [];
   for (const side of ['left', 'right']) {
     const band = document.createElement('div');
     band.className = `floating-band floating-band-${side}`;
-    for (let i = 0; i < perSide; i++) {
-      // One icon per horizontal slice keeps them spread down the whole
-      // height instead of clumping.
-      const top = ((i + 0.2 + Math.random() * 0.6) / perSide) * 100;
-      const left = 25 + Math.random() * 50;
+    for (const { x: left, y: top } of points.filter((pt) => pt.side === side)) {
       const item = createIcon(slugs[items.length % slugs.length], left, top, {
         maxSize: 120,
         minSize: 50,
