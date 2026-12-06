@@ -791,9 +791,20 @@ body::before {
   box-shadow:
     0 18px 40px color-mix(in srgb, black 55%, transparent),
     0 0 0 1px color-mix(in srgb, white 8%, transparent) inset;
-  transition: transform 0.25s var(--ease-out);
+  transition:
+    transform 0.25s var(--ease-out),
+    translate 0.25s var(--ease-out),
+    rotate 0.25s var(--ease-out);
 }
 
+/* The idle animation owns `transform`, which beats any hover declaration of
+   it, so the hover fan-out goes through the individual translate and rotate
+   properties: they compose with the animated transform. */
+.stack-card-3,
+.stack-card-2 {
+  translate: 0;
+  rotate: 0deg;
+}
 .stack-card-3 {
   inset: 0 18px 14px 6px;
   transform: rotate(-5deg);
@@ -850,10 +861,12 @@ body::before {
   transform: rotate(-1deg) translateY(-4px);
 }
 .pile:hover .stack-card-3 {
-  transform: rotate(-7deg) translate(-3px, 2px);
+  translate: -3px 2px;
+  rotate: -2deg;
 }
 .pile:hover .stack-card-2 {
-  transform: rotate(5deg) translate(3px, 1px);
+  translate: 3px 1px;
+  rotate: 2deg;
 }
 
 /* Per-pile themes. The same darkening wash as the draw-screen card back is
