@@ -168,8 +168,8 @@ export function mountSideBackground(perSide = 6) {
       const top = ((i + 0.2 + Math.random() * 0.6) / perSide) * 100;
       const left = 25 + Math.random() * 50;
       const item = createIcon(slugs[items.length % slugs.length], left, top, {
-        maxSize: 84,
-        minSize: 40,
+        maxSize: 120,
+        minSize: 50,
         nearOpacity: 0.24,
         farOpacity: 0.08,
         centered: true,
