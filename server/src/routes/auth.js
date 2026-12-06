@@ -2,7 +2,7 @@
 // Auth routes: login, logout, me, change-password, preferences, csrf, policy.
 
 import { randomBytes } from 'node:crypto';
-import { getDb, getSetting, isUniqueViolation } from '../db/index.js';
+import { getDb, getSetting, isUniqueViolation, transaction } from '../db/index.js';
 import { hashPassword, verifyPassword, validatePassword, POLICY } from '../lib/password.js';
 import { readSessionUser, writeSessionUser, clearSession, requireSession } from '../lib/auth.js';
 import { RESERVED_USERNAMES, usernameSchema, normalizeUsername } from '../lib/usernames.js';
@@ -167,8 +167,10 @@ export default async function authRoutes(app) {
       // Shared demo account: wipe bans and history at each sign-in so visitors
       // always start from a clean slate and nothing leaks between sessions.
       if (row.is_demo === 1) {
-        db.prepare('DELETE FROM bans WHERE user_id = ?').run(row.id);
-        db.prepare('DELETE FROM history WHERE user_id = ?').run(row.id);
+        transaction(() => {
+          db.prepare('DELETE FROM bans WHERE user_id = ?').run(row.id);
+          db.prepare('DELETE FROM history WHERE user_id = ?').run(row.id);
+        })();
       }
 
       writeSessionUser(request, { id: row.id, sessionEpoch: row.session_epoch });
