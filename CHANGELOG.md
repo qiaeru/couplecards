@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Fixed
+
+- Long card titles in the Collection break onto a new line instead of running past the edge of the tile, on rare cards especially.
+
 ## [1.18.2] - 2026-12-06
 
 ### Changed

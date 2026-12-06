@@ -1724,6 +1724,11 @@ a.coll-tile:focus-visible {
   font-size: var(--text-xs);
   line-height: 1.15;
   margin-bottom: 2px;
+  /* A phone-width tile is about 80 px wide (less on a rare card, whose gold
+     border takes 4 px): a long word such as "cinematography" ran past the
+     edge. Hyphenate it, and break it anyway where no dictionary applies. */
+  hyphens: auto;
+  overflow-wrap: break-word;
 }
 .coll-tile .card-divider {
   height: 7px;
