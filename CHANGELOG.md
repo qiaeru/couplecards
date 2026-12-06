@@ -12,6 +12,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Deleting inactive accounts no longer removes players who use the app every day without signing in again. Activity now counts from the last visit, not the last sign-in.
 - Going to another screen while a banned card slides away no longer sends you back to Home.
 - Leaving the draw screen just as it opens no longer keeps the phone screen awake.
+- Signing out without a connection now says so, instead of doing nothing.
 - Editing a card without changing anything no longer makes every player download the deck again.
 
 ### Security

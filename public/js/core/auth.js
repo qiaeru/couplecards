@@ -40,14 +40,13 @@ export async function registrationEnabled() {
   }
 }
 
+// Throws when the server is out of reach: the session cookie is HttpOnly, so
+// only the server can end it, and the caller tells the user to retry.
 export async function logout() {
-  try {
-    await request('/api/auth/logout', { method: 'POST' });
-  } finally {
-    cachedUser = null;
-    invalidateCsrf();
-    emit('auth:changed', null);
-  }
+  await request('/api/auth/logout', { method: 'POST' });
+  cachedUser = null;
+  invalidateCsrf();
+  emit('auth:changed', null);
 }
 
 export async function me({ allow401 = true } = {}) {

@@ -4,6 +4,8 @@
 import { me, logout, setPreferences } from './core/auth.js';
 import { initI18n, applyI18n, setLocale, getLocale, supportedLocales, t } from './core/i18n.js';
 import { initScrollToTop } from './ui/scroll-to-top.js';
+import { toast } from './ui/shell.js';
+import { errorMessage } from './core/api.js';
 
 const TABS = ['users', 'cards', 'settings'];
 
@@ -104,7 +106,12 @@ async function init() {
   }
 
   document.getElementById('admin-logout')?.addEventListener('click', async () => {
-    await logout();
+    try {
+      await logout();
+    } catch (err) {
+      toast(errorMessage(err));
+      return;
+    }
     location.replace('/login.html');
   });
 

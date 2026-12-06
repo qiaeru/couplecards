@@ -127,7 +127,12 @@ export async function mount() {
       cancelLabel: t('common.cancel'),
     });
     if (!ok) return;
-    await logout();
+    try {
+      await logout();
+    } catch (err) {
+      toast(errorMessage(err));
+      return;
+    }
     // Login refills these from /api/state, but falls back to the cache when
     // that call fails, which would hand the next account this one's data.
     // Never block the redirect on it: the session is already gone server-side.
