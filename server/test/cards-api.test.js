@@ -198,3 +198,18 @@ test('a mutation without the CSRF header is refused', async () => {
   });
   assert.equal(response.statusCode, 403);
 });
+
+test('an empty edit keeps the ETag, so clients are not sent the deck again', async () => {
+  const before = (await getCards()).headers.etag;
+  const target = (await getCards()).json().cards[0].id;
+  for (const payload of [{}, { translations: {} }]) {
+    const response = await app.inject({
+      method: 'PATCH',
+      url: `/api/cards/${target}`,
+      headers: admin.headers(),
+      payload,
+    });
+    assert.equal(response.statusCode, 200, response.body);
+  }
+  assert.equal((await getCards()).headers.etag, before);
+});

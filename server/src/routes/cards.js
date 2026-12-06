@@ -230,17 +230,20 @@ export default async function cardRoutes(app) {
         args.push(request.body.sortOrder);
       }
 
+      // An empty body (or empty translations) changes nothing: skip the write
+      // and keep the deck version, so clients still get a 304.
+      const hasTranslations = Object.keys(request.body.translations ?? {}).length > 0;
+      if (updates.length === 0 && !hasTranslations) return selectCard(request.params.id);
+
       transaction(() => {
-        // Always bump updated_at when anything changes, including a translation-
-        // only edit. card_translations has no updated_at column and an UPSERT
-        // doesn't change the row count, so without this the deck ETag would not
+        // Always bump updated_at, including on a translation-only edit.
+        // card_translations has no updated_at column and an UPSERT doesn't
+        // change the row count, so without this the deck ETag would not
         // invalidate and clients (SW + IDB) would stay on the stale text.
-        if (updates.length > 0 || request.body.translations) {
-          updates.push("updated_at = datetime('now')");
-          args.push(request.params.id);
-          db.prepare(`UPDATE cards SET ${updates.join(', ')} WHERE id = ?`).run(...args);
-        }
-        if (request.body.translations) {
+        updates.push("updated_at = datetime('now')");
+        args.push(request.params.id);
+        db.prepare(`UPDATE cards SET ${updates.join(', ')} WHERE id = ?`).run(...args);
+        if (hasTranslations) {
           writeTranslations(db, request.params.id, request.body.translations);
         }
       })();
