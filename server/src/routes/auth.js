@@ -7,6 +7,7 @@ import { hashPassword, verifyPassword, validatePassword, POLICY } from '../lib/p
 import { readSessionUser, writeSessionUser, clearSession, requireSession } from '../lib/auth.js';
 import { RESERVED_USERNAMES, usernameSchema, normalizeUsername } from '../lib/usernames.js';
 import { SUPPORTED_LOCALES } from '../lib/locales.js';
+import { unknownLockedUntil, recordUnknownFailure } from '../lib/unknown-lockout.js';
 
 const LOCKOUT_THRESHOLD = 10;
 const LOCKOUT_MINUTES = 15;
@@ -24,6 +25,12 @@ const currentPasswordSchema = { type: 'string', minLength: 1, maxLength: 200 };
 // An unknown username is checked against this hash, so the answer takes as
 // long as for a real account and its timing does not reveal who exists.
 let unknownUserHash = null;
+
+function lockedReply(reply, unlockAt) {
+  return reply
+    .code(423)
+    .send({ error: 'ACCOUNT_LOCKED', details: { unlockAt: unlockAt.toISOString() } });
+}
 
 export default async function authRoutes(app) {
   // Token used by the frontend for the x-csrf-token header on mutating requests.
@@ -88,26 +95,30 @@ export default async function authRoutes(app) {
         )
         .get(username);
 
+      // Failures are counted per (user, IP): the admin and demo usernames are
+      // public, and a per-user lock let anyone keep those accounts locked out.
+      const ip = request.ip;
+
       if (!row) {
+        // Unknown names lock like real accounts, or a 423 would tell which exist.
+        const unlockAt = unknownLockedUntil(username, ip);
+        if (unlockAt) return lockedReply(reply, unlockAt);
         unknownUserHash ??= await hashPassword(randomBytes(16).toString('hex'));
         await verifyPassword(unknownUserHash, password);
+        recordUnknownFailure(username, ip, {
+          threshold: LOCKOUT_THRESHOLD,
+          lockoutMs: LOCKOUT_MINUTES * 60_000,
+        });
         // Generic message, do not leak which side failed.
         return reply.code(401).send({ error: 'INVALID_CREDENTIALS' });
       }
 
-      // Failures are counted per (user, IP): the admin and demo usernames are
-      // public, and a per-user lock let anyone keep those accounts locked out.
-      const ip = request.ip;
       const failures = db
         .prepare('SELECT locked_until FROM login_failures WHERE user_id = ? AND ip = ?')
         .get(row.id, ip);
       if (failures?.locked_until) {
         const unlockAt = new Date(failures.locked_until + 'Z');
-        if (unlockAt > new Date()) {
-          return reply
-            .code(423)
-            .send({ error: 'ACCOUNT_LOCKED', details: { unlockAt: unlockAt.toISOString() } });
-        }
+        if (unlockAt > new Date()) return lockedReply(reply, unlockAt);
         // Lock expired: restore a full window of attempts. Without this reset
         // the counter stays at the threshold and a single wrong password
         // re-locks the address for another full period, indefinitely.
