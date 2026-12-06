@@ -1399,8 +1399,10 @@ body::before {
   width: 16px;
   height: 16px;
 }
-/* The offline banner stacks above a toast that waits for the user. */
-#toast:not([hidden]) ~ .sync-banner {
+/* The offline and update banners stack above a toast that waits for the
+   user, or the toast would cover them (and the update's Reload button). */
+#toast:not([hidden]) ~ .sync-banner,
+#toast:not([hidden]) ~ .update-banner {
   bottom: calc(var(--nav-height) + 12px + 56px + env(safe-area-inset-bottom, 0px));
 }
 .toast.leaving {
