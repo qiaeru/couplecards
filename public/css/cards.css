@@ -496,7 +496,7 @@ body:has(#screen-draw) .floating-sides {
    animating background-position repainted every foil face on every frame,
    which showed on a Collection full of rare cards. */
 .card-front.is-foil .card-art::before {
-  inset: -130px 2px 2px -130px;
+  inset: -130px 2px 2px -132px;
   will-change: transform;
   background: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cpath d='M22 33 C 11 26, 5 18, 12 12 C 16 8, 21 10, 22 15 C 23 10, 28 8, 32 12 C 39 18, 33 26, 22 33 Z' fill='%23ffffff' fill-opacity='0.35'/%3E%3C/svg%3E")
     0 0 / 44px 44px repeat;
