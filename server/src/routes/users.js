@@ -16,7 +16,7 @@ const INACTIVE_PERIODS = {
 
 const SELECT_USERS = `
   SELECT id, username, role, must_change_password, is_demo, locale, created_at, updated_at,
-         last_login_at, (SELECT MAX(f.locked_until) FROM login_failures f
+         last_login_at, last_seen_at, (SELECT MAX(f.locked_until) FROM login_failures f
            WHERE f.user_id = users.id AND f.locked_until > datetime('now')) AS locked_until
   FROM users
 `;
@@ -33,6 +33,7 @@ function toApiUser(row) {
     createdAt: row.created_at,
     updatedAt: row.updated_at,
     lastLoginAt: row.last_login_at,
+    lastSeenAt: row.last_seen_at,
   };
 }
 
@@ -70,9 +71,10 @@ export default async function userRoutes(app) {
     },
   );
 
-  // Bulk removal of accounts that have not signed in for a while. Inactivity is
-  // measured from the last login, falling back to creation for accounts that
-  // never logged in, so a freshly created account is never swept. Admin and demo
+  // Bulk removal of accounts that have not used the app for a while. Inactivity
+  // is measured from the last visit (sessions slide, so the last sign-in can be
+  // months old on an account used daily), falling back to the last sign-in and
+  // then to creation, so a freshly created account is never swept. Admin and demo
   // rows are excluded, mirroring the single-delete guards. CASCADE clears the
   // deleted users' bans and history automatically.
   app.post(
@@ -94,7 +96,7 @@ export default async function userRoutes(app) {
           `
       DELETE FROM users
       WHERE role = 'user' AND is_demo = 0
-        AND COALESCE(last_login_at, created_at) < datetime('now', ?)
+        AND COALESCE(last_seen_at, last_login_at, created_at) < datetime('now', ?)
     `,
         )
         .run(modifier);

@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Fixed
 
 - Behind an HTTPS proxy, the server no longer warns about plain-HTTP requests at each start: the container's health probe set the warning off, and used it up before a real misconfiguration could show it.
+- Deleting inactive accounts no longer removes players who use the app every day without signing in again. Activity now counts from the last visit, not the last sign-in.
 
 ## [1.18.1] - 2026-12-02
 

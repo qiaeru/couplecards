@@ -35,11 +35,19 @@ test('a session slides for 30 days from the last visit', async (t) => {
 
   const { cookie } = await signIn(app, 'demo', 'demo');
 
+  // SQLite reads the real clock, not the mocked one: clear the stamp the
+  // sign-in wrote and check that the renewal writes it again.
+  const db = context.db.getDb();
+  const lastSeen = () =>
+    db.prepare("SELECT last_seen_at FROM users WHERE username = 'demo'").get().last_seen_at;
+  db.prepare("UPDATE users SET last_seen_at = NULL WHERE username = 'demo'").run();
+
   mock.timers.setTime(start + DAY + 60_000);
   const renewed = await me(cookie);
   assert.equal(renewed.statusCode, 200, 'still signed in after 24 h');
   const fresh = cookieOf(renewed);
   assert.ok(fresh, 'a visit after a day re-issues the cookie');
+  assert.ok(lastSeen(), 'the renewal records the visit for the inactive-account sweep');
 
   mock.timers.setTime(start + 31 * DAY);
   assert.equal((await me(cookie)).statusCode, 401, 'the original cookie expires after 30 days');

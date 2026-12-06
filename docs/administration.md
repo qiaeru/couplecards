@@ -60,7 +60,7 @@ Couplecards collects no email or other personal data, so a forgotten password ca
 
 Each row in the Users list shows when the account last signed in, or "Never signed in" if it never has. Use it to spot accounts nobody uses anymore.
 
-Under **Inactive accounts**, choose how long an account must have been idle (more than 3 months, 6 months, or 1 year) and click **Delete inactive accounts**. It removes, in one click, every player account whose last sign-in (or creation date, for accounts that never signed in) is older than that. A confirmation shows how many accounts will go before anything happens. The admin and demo accounts are never touched. As with a single deletion, each removed account takes its history and bans with it.
+Under **Inactive accounts**, choose how long an account must have been idle (more than 3 months, 6 months, or 1 year) and click **Delete inactive accounts**. It removes, in one click, every player account that has not opened the app for that long. A player who stays signed in counts as active even if their last sign-in is older; an account that was never used is judged by its creation date. A confirmation shows how many accounts will go before anything happens. The admin and demo accounts are never touched. As with a single deletion, each removed account takes its history and bans with it.
 
 ## Managing cards
 

@@ -146,7 +146,8 @@ export default async function authRoutes(app) {
 
       db.prepare(
         `
-      UPDATE users SET last_login_at = datetime('now'), updated_at = datetime('now')
+      UPDATE users SET last_login_at = datetime('now'), last_seen_at = datetime('now'),
+             updated_at = datetime('now')
       WHERE id = ?
     `,
       ).run(row.id);

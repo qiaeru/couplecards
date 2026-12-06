@@ -95,16 +95,23 @@ test('deleting a player removes it once', async () => {
 test('the inactive sweep spares the admin, the demo and recent players', async () => {
   await call('POST', '/api/admin/users', { username: 'dormant' });
   await call('POST', '/api/admin/users', { username: 'recent' });
+  await call('POST', '/api/admin/users', { username: 'faithful' });
   // Everyone looks two years idle except `recent`.
   db.prepare(
-    `UPDATE users SET created_at = datetime('now', '-2 years'), last_login_at = NULL
+    `UPDATE users SET created_at = datetime('now', '-2 years'), last_login_at = NULL,
+       last_seen_at = NULL
      WHERE username != 'recent'`,
+  ).run();
+  // Signed in two years ago, but the sliding session kept them using the app.
+  db.prepare(
+    `UPDATE users SET last_login_at = datetime('now', '-2 years'), last_seen_at = datetime('now')
+     WHERE username = 'faithful'`,
   ).run();
 
   const swept = await call('POST', '/api/admin/users/prune-inactive', { period: '1y' });
   assert.equal(swept.statusCode, 200, swept.body);
   assert.equal(idOf('dormant'), undefined);
-  for (const kept of ['couplecards', 'demo', 'recent']) {
+  for (const kept of ['couplecards', 'demo', 'recent', 'faithful']) {
     assert.ok(idOf(kept), `${kept} was swept`);
   }
 });

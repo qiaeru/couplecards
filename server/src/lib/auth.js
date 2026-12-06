@@ -28,7 +28,12 @@ export function readSessionUser(request) {
   if (row.sessionEpoch !== payload.epoch) return null;
   // secure-session stamps `__ts` only when the session is written and expires
   // it from there; touching it re-issues the cookie with a fresh stamp.
-  if (Date.now() / 1000 - session.get('__ts') > SESSION_RENEW_SECONDS) session.touch();
+  if (Date.now() / 1000 - session.get('__ts') > SESSION_RENEW_SECONDS) {
+    session.touch();
+    // Same once-a-day cadence: enough for the inactive-account sweep, which
+    // counts in months, without a write on every request.
+    db.prepare("UPDATE users SET last_seen_at = datetime('now') WHERE id = ?").run(row.id);
+  }
   return {
     id: row.id,
     username: row.username,

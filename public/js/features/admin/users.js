@@ -243,12 +243,15 @@ function inactiveCutoff(period) {
 
 // Preview count, computed from the already-loaded list. The server recomputes
 // authoritatively on delete; this only feeds the confirmation dialog. Activity
-// falls back to creation for accounts that never logged in, like the server.
+// is the last visit, falling back to the last sign-in and then to creation,
+// like the server.
 function countInactive(period) {
   const cutoff = inactiveCutoff(period);
   return allUsers.filter(
     (u) =>
-      u.role === 'user' && !u.isDemo && new Date((u.lastLoginAt || u.createdAt) + 'Z') < cutoff,
+      u.role === 'user' &&
+      !u.isDemo &&
+      new Date((u.lastSeenAt || u.lastLoginAt || u.createdAt) + 'Z') < cutoff,
   ).length;
 }
 
