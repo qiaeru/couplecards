@@ -450,7 +450,10 @@ function finishWith(swipeClass, toastArg) {
   const tilt = $('card-tilt');
   const a = $('draw-actions');
   if (a) a.hidden = true;
+  const myGen = drawGeneration;
   const backToHome = () => {
+    // The user navigated elsewhere during the swipe-out: stay there.
+    if (myGen !== drawGeneration) return;
     if (tilt) tilt.classList.remove('swipe-out-right', 'swipe-out-left');
     // The undo toast is shown once Home is mounted: the route change itself
     // dismisses action toasts, so one shown before it would vanish at once.

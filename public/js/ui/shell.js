@@ -349,12 +349,21 @@ const SW_URL = swPolicy ? swPolicy.createScriptURL('/sw.js') : '/sw.js';
 
 // Screen-wake lock while a draw animation is in progress.
 let wakeLockSentinel = null;
+// Bumped by every request and release: a request that resolves after a newer
+// call (the user left the draw screen while the lock was being granted) lets
+// its lock go at once instead of keeping the screen on.
+let wakeLockTurn = 0;
 export async function requestWakeLock() {
   // "Draw another" asks again while the lock is held: overwriting the sentinel
   // orphaned the first lock, and the screen stayed on until the tab was hidden.
   if (wakeLockSentinel || !('wakeLock' in navigator)) return;
+  const turn = ++wakeLockTurn;
   try {
     const sentinel = await navigator.wakeLock.request('screen');
+    if (turn !== wakeLockTurn) {
+      sentinel.release().catch(() => {});
+      return;
+    }
     sentinel.addEventListener('release', () => {
       if (wakeLockSentinel === sentinel) wakeLockSentinel = null;
     });
@@ -362,6 +371,7 @@ export async function requestWakeLock() {
   } catch {}
 }
 export async function releaseWakeLock() {
+  wakeLockTurn++;
   try {
     if (wakeLockSentinel) {
       await wakeLockSentinel.release();

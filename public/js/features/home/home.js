@@ -96,6 +96,9 @@ export async function mount() {
       vibrate(CONFIG.vibrations.pileTap);
       const { requestOrientationIfNeeded } = await import('../deck/tilt.js');
       await requestOrientationIfNeeded();
+      // The user left Home while the module loaded or the motion permission
+      // prompt was open: unmount already reset the launch, don't navigate.
+      if (!btn.isConnected) return;
       btn.classList.add('launching');
       const pile = btn.dataset.pile;
       pileLaunchTimer = setTimeout(() => {
