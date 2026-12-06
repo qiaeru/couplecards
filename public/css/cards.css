@@ -1866,17 +1866,8 @@ a.coll-tile:focus-visible {
    on .card-art::before stays alive so the illustration panel keeps its
    subtle motion, the rest is frozen. */
 .coll-tile .card-front.is-foil,
-.coll-tile .card-front.is-foil .card-frame::before,
-.coll-tile .card-front.is-foil::after {
+.coll-tile .card-front.is-foil .card-frame::before {
   animation: none !important;
-}
-/* The pulsing halo and twinkling sparkles also belong to the full-size
-   card; hide them at this scale, the gold border alone signals rarity. */
-.coll-tile .card-front.is-foil::after {
-  display: none;
-}
-.coll-tile .foil-sparkles {
-  display: none;
 }
 /* The heart-pattern overlay on the illustration panel uses 44px tiles at
    full size; in the mini card we scale it down so the density matches, and

@@ -285,9 +285,6 @@ body::before {
 [hidden] {
   display: none !important;
 }
-.screen[hidden] {
-  display: none !important;
-}
 
 .screen {
   flex: 1;
@@ -433,19 +430,6 @@ body::before {
 .boot-logo > span,
 .draw-title > span {
   transform: translateY(0.05em);
-}
-.subtitle {
-  color: var(--text-soft);
-  font-size: var(--text-base);
-  margin: 10px 0 28px;
-  max-width: 340px;
-}
-.hint {
-  color: var(--text-soft);
-  font-size: var(--text-sm);
-  margin-top: 28px;
-  max-width: 320px;
-  line-height: 1.5;
 }
 
 /* Skip link (keyboard) */
@@ -1697,9 +1681,6 @@ body::before {
   font-size: var(--text-sm);
   animation: toast-in 0.25s var(--ease-out);
   max-width: calc(100% - 24px);
-}
-.update-banner[hidden] {
-  display: none;
 }
 .update-banner .btn {
   padding: 8px 14px;
