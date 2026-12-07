@@ -549,6 +549,42 @@
       "description": "Faire l'amour sur la machine à laver en plein essorage. Enfin une corvée qu'on se dispute."
     },
     {
+      "id": "home-080",
+      "pile": "home",
+      "emoji": "clipboard",
+      "title": "PowerPoint du soir",
+      "description": "Trois diapos chacun sur un sujet qui n'intéresse personne. Questions du public obligatoires."
+    },
+    {
+      "id": "home-081",
+      "pile": "home",
+      "emoji": "eyes",
+      "title": "Attenborough amateur",
+      "description": "Commente l'autre qui vide le lave-vaisselle, voix feutrée de documentaire animalier."
+    },
+    {
+      "id": "home-082",
+      "pile": "home",
+      "emoji": "couch-and-lamp",
+      "title": "Duel d'inertie",
+      "description": "Câlin immobile sur le canapé. Le premier qui bouge se lève pour la vaisselle."
+    },
+    {
+      "id": "home-083",
+      "pile": "home",
+      "emoji": "musical-notes",
+      "title": "Bande originale",
+      "description": "Trois chansons pour résumer ta semaine. L'autre doit deviner ce qui s'est passé."
+    },
+    {
+      "id": "home-084",
+      "pile": "home",
+      "foil": true,
+      "emoji": "love-letter",
+      "title": "Bons de réduction",
+      "description": "Cinq bons pour des faveurs sexuelles, à encaisser quand tu veux. Non cumulables."
+    },
+    {
       "id": "out-001",
       "pile": "outdoor",
       "emoji": "spaghetti",
@@ -1084,6 +1120,27 @@
       "emoji": "hot-pepper",
       "title": "Larmes de piment",
       "description": "Resto épicé, on monte d'un cran à chaque plat. Le premier qui pleure paie l'addition."
+    },
+    {
+      "id": "out-084",
+      "pile": "outdoor",
+      "emoji": "ferris-wheel",
+      "title": "Fête foraine en douce",
+      "description": "Manèges et barbe à papa pendant que les enfants sont à l'école. On ne leur dira rien."
+    },
+    {
+      "id": "out-085",
+      "pile": "outdoor",
+      "emoji": "telescope",
+      "title": "Constellations maison",
+      "description": "Au planétarium, chacun baptise une constellation d'après un défaut de l'autre."
+    },
+    {
+      "id": "out-086",
+      "pile": "outdoor",
+      "emoji": "bird",
+      "title": "Ornithos du dimanche",
+      "description": "Balade au parc, chacun nomme les oiseaux d'après un collègue qu'ils lui rappellent."
     }
   ]
 }

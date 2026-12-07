@@ -549,6 +549,42 @@
       "description": "Sex auf der Waschmaschine im Schleudergang. Endlich eine Hausarbeit, um die wir uns streiten."
     },
     {
+      "id": "home-080",
+      "pile": "home",
+      "emoji": "clipboard",
+      "title": "PowerPoint-Abend",
+      "description": "Drei Folien pro Person zu einem Thema, das niemanden interessiert. Fragerunde ist Pflicht."
+    },
+    {
+      "id": "home-081",
+      "pile": "home",
+      "emoji": "eyes",
+      "title": "Hobby-Attenborough",
+      "description": "Kommentiere, wie der andere die Spülmaschine ausräumt. Leise, wie in einer Tierdoku."
+    },
+    {
+      "id": "home-082",
+      "pile": "home",
+      "emoji": "couch-and-lamp",
+      "title": "Kuschel-Starre",
+      "description": "Regungslos kuscheln auf dem Sofa. Wer sich zuerst bewegt, steht auf und spült ab."
+    },
+    {
+      "id": "home-083",
+      "pile": "home",
+      "emoji": "musical-notes",
+      "title": "Soundtrack der Woche",
+      "description": "Drei Songs fassen deine Woche zusammen. Der andere muss erraten, was passiert ist."
+    },
+    {
+      "id": "home-084",
+      "pile": "home",
+      "foil": true,
+      "emoji": "love-letter",
+      "title": "Gutscheinheft",
+      "description": "Fünf Gutscheine für sexuelle Gefälligkeiten, einlösbar wann du willst. Nicht kombinierbar."
+    },
+    {
       "id": "out-001",
       "pile": "outdoor",
       "emoji": "spaghetti",
@@ -1084,6 +1120,27 @@
       "emoji": "hot-pepper",
       "title": "Chilitränen",
       "description": "Scharfes Restaurant, jeder Gang eine Stufe schärfer. Wer zuerst weint, zahlt die Rechnung."
+    },
+    {
+      "id": "out-084",
+      "pile": "outdoor",
+      "emoji": "ferris-wheel",
+      "title": "Heimlich auf die Kirmes",
+      "description": "Karussell und Zuckerwatte, während die Kinder in der Schule sind. Wir verraten nichts."
+    },
+    {
+      "id": "out-085",
+      "pile": "outdoor",
+      "emoji": "telescope",
+      "title": "Eigene Sternbilder",
+      "description": "Im Planetarium benennt jeder ein Sternbild nach einer Macke des anderen."
+    },
+    {
+      "id": "out-086",
+      "pile": "outdoor",
+      "emoji": "bird",
+      "title": "Hobby-Ornithologen",
+      "description": "Spaziergang im Park. Jeder benennt die Vögel nach dem Kollegen, an den sie ihn erinnern."
     }
   ]
 }

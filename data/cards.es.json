@@ -549,6 +549,42 @@
       "description": "Hacer el amor sobre la lavadora en pleno centrifugado. Por fin una tarea que nos disputamos."
     },
     {
+      "id": "home-080",
+      "pile": "home",
+      "emoji": "clipboard",
+      "title": "PowerPoint nocturno",
+      "description": "Tres diapositivas cada uno sobre un tema que no importa a nadie. Preguntas obligatorias."
+    },
+    {
+      "id": "home-081",
+      "pile": "home",
+      "emoji": "eyes",
+      "title": "Attenborough casero",
+      "description": "Narra cómo el otro vacía el lavavajillas, con voz baja de documental de animales."
+    },
+    {
+      "id": "home-082",
+      "pile": "home",
+      "emoji": "couch-and-lamp",
+      "title": "Duelo de inercia",
+      "description": "Abrazo inmóvil en el sofá. El primero que se mueva se levanta a fregar los platos."
+    },
+    {
+      "id": "home-083",
+      "pile": "home",
+      "emoji": "musical-notes",
+      "title": "Banda sonora",
+      "description": "Tres canciones resumen tu semana. El otro tiene que adivinar qué ha pasado."
+    },
+    {
+      "id": "home-084",
+      "pile": "home",
+      "foil": true,
+      "emoji": "love-letter",
+      "title": "Talonario de vales",
+      "description": "Cinco vales para favores sexuales, canjeables cuando quieras. No acumulables."
+    },
+    {
       "id": "out-001",
       "pile": "outdoor",
       "emoji": "spaghetti",
@@ -1084,6 +1120,27 @@
       "emoji": "hot-pepper",
       "title": "Lágrimas de chile",
       "description": "Restaurante picante, cada plato un grado más fuerte. El primero que llore paga la cuenta."
+    },
+    {
+      "id": "out-084",
+      "pile": "outdoor",
+      "emoji": "ferris-wheel",
+      "title": "Feria a escondidas",
+      "description": "Atracciones y algodón de azúcar mientras los niños están en el cole. Ni una palabra."
+    },
+    {
+      "id": "out-085",
+      "pile": "outdoor",
+      "emoji": "telescope",
+      "title": "Constelaciones propias",
+      "description": "En el planetario, cada uno bautiza una constelación con un defecto del otro."
+    },
+    {
+      "id": "out-086",
+      "pile": "outdoor",
+      "emoji": "bird",
+      "title": "Pajareros de domingo",
+      "description": "Paseo por el parque. Cada uno bautiza los pájaros con el compañero de trabajo que le recuerdan."
     }
   ]
 }

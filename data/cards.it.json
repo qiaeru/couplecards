@@ -549,6 +549,42 @@
       "description": "Fare l'amore sulla lavatrice in piena centrifuga. Finalmente una faccenda che ci contendiamo."
     },
     {
+      "id": "home-080",
+      "pile": "home",
+      "emoji": "clipboard",
+      "title": "PowerPoint serale",
+      "description": "Tre slide a testa su un tema che non interessa a nessuno. Domande del pubblico obbligatorie."
+    },
+    {
+      "id": "home-081",
+      "pile": "home",
+      "emoji": "eyes",
+      "title": "Attenborough di casa",
+      "description": "Racconta l'altro che svuota la lavastoviglie, con voce bassa da documentario."
+    },
+    {
+      "id": "home-082",
+      "pile": "home",
+      "emoji": "couch-and-lamp",
+      "title": "Duello d'inerzia",
+      "description": "Coccole immobili sul divano. Il primo che si muove si alza a lavare i piatti."
+    },
+    {
+      "id": "home-083",
+      "pile": "home",
+      "emoji": "musical-notes",
+      "title": "Colonna sonora",
+      "description": "Tre canzoni riassumono la tua settimana. L'altro deve indovinare cosa è successo."
+    },
+    {
+      "id": "home-084",
+      "pile": "home",
+      "foil": true,
+      "emoji": "love-letter",
+      "title": "Blocchetto di buoni",
+      "description": "Cinque buoni per favori sessuali, da riscuotere quando vuoi. Non cumulabili."
+    },
+    {
       "id": "out-001",
       "pile": "outdoor",
       "emoji": "spaghetti",
@@ -1084,6 +1120,27 @@
       "emoji": "hot-pepper",
       "title": "Lacrime di peperoncino",
       "description": "Ristorante piccante, ogni piatto un gradino più forte. Il primo che piange paga il conto."
+    },
+    {
+      "id": "out-084",
+      "pile": "outdoor",
+      "emoji": "ferris-wheel",
+      "title": "Luna park di nascosto",
+      "description": "Giostre e zucchero filato mentre i bimbi sono a scuola. Non lo sapranno mai."
+    },
+    {
+      "id": "out-085",
+      "pile": "outdoor",
+      "emoji": "telescope",
+      "title": "Costellazioni su misura",
+      "description": "Al planetario, ognuno battezza una costellazione con un difetto dell'altro."
+    },
+    {
+      "id": "out-086",
+      "pile": "outdoor",
+      "emoji": "bird",
+      "title": "Ornitologi della domenica",
+      "description": "Passeggiata al parco. Ognuno chiama gli uccelli come il collega che gli ricordano."
     }
   ]
 }

@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- Eight new cards join the seed deck, five at home (one of them foil) and three outdoors, from a nature documentary narrated over the dishwasher to a secret fairground trip while the kids are at school. Three new emoji are bundled for them (ferris wheel, telescope, bird). An existing installation picks them up with the admin "Sync from files" action.
+
 ### Changed
 
 - The cards have a light paper grain, so they look less smooth.

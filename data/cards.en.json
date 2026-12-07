@@ -549,6 +549,42 @@
       "description": "Sex on the washing machine mid-spin. Finally a chore we fight over."
     },
     {
+      "id": "home-080",
+      "pile": "home",
+      "emoji": "clipboard",
+      "title": "Slide night",
+      "description": "Three slides each on a topic nobody cares about. Audience questions are mandatory."
+    },
+    {
+      "id": "home-081",
+      "pile": "home",
+      "emoji": "eyes",
+      "title": "Nature documentary",
+      "description": "Narrate your partner unloading the dishwasher in a hushed wildlife-show voice."
+    },
+    {
+      "id": "home-082",
+      "pile": "home",
+      "emoji": "couch-and-lamp",
+      "title": "Cuddle standoff",
+      "description": "Motionless cuddle on the couch. First one to move gets up and does the dishes."
+    },
+    {
+      "id": "home-083",
+      "pile": "home",
+      "emoji": "musical-notes",
+      "title": "Weekly soundtrack",
+      "description": "Three songs sum up your week. Your partner has to guess what happened."
+    },
+    {
+      "id": "home-084",
+      "pile": "home",
+      "foil": true,
+      "emoji": "love-letter",
+      "title": "Coupon book",
+      "description": "Five coupons for sexual favors, redeemable whenever you like. Cannot be combined."
+    },
+    {
       "id": "out-001",
       "pile": "outdoor",
       "emoji": "spaghetti",
@@ -1084,6 +1120,27 @@
       "emoji": "hot-pepper",
       "title": "Chili tears",
       "description": "Spicy restaurant, one notch hotter each dish. First to cry pays the bill."
+    },
+    {
+      "id": "out-084",
+      "pile": "outdoor",
+      "emoji": "ferris-wheel",
+      "title": "Secret fairground",
+      "description": "Rides and cotton candy while the kids are at school. They never need to know."
+    },
+    {
+      "id": "out-085",
+      "pile": "outdoor",
+      "emoji": "telescope",
+      "title": "Custom constellations",
+      "description": "At the planetarium, name a constellation after one of your partner's flaws."
+    },
+    {
+      "id": "out-086",
+      "pile": "outdoor",
+      "emoji": "bird",
+      "title": "Amateur birders",
+      "description": "Walk in the park and name each bird after the coworker it reminds you of."
     }
   ]
 }
