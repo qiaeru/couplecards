@@ -14,6 +14,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Fixed
 
+- Translations sound more natural in every language, on the cards and in the interface. In French, "Défaire" becomes "Annuler".
 - Long card titles in the Collection break onto a new line instead of running past the edge of the tile, on rare cards especially.
 - The floating emojis spread evenly instead of clumping or lining up in rows.
 

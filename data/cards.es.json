@@ -344,7 +344,7 @@
       "pile": "home",
       "emoji": "hamburger",
       "title": "Crítica de grasa",
-      "description": "Reseñemos un fast-food a domicilio como un Michelin. Palabras pomposas sobre el colesterol."
+      "description": "Reseñemos un fast-food a domicilio como un Michelin. Hay que hablar del colesterol con pompa."
     },
     {
       "id": "home-052",
@@ -665,7 +665,7 @@
       "pile": "outdoor",
       "emoji": "chocolate-bar",
       "title": "Sobredosis de cacao",
-      "description": "Tour de chocolaterías. Atiborrémonos como un niño maleducado."
+      "description": "Tour de chocolaterías. Atiborrémonos como niños maleducados."
     },
     {
       "id": "out-019",
@@ -937,7 +937,7 @@
       "id": "out-062",
       "pile": "outdoor",
       "emoji": "fork-and-knife-with-plate",
-      "title": "Mesa gastronómica",
+      "title": "Alta cocina",
       "description": "Sacamos toda la artillería y el vocabulario esnob. Saboreamos antes de fundirnos los ahorros."
     },
     {
@@ -945,7 +945,7 @@
       "pile": "outdoor",
       "emoji": "oyster",
       "title": "Ostras y vino blanco",
-      "description": "Comprobamos la leyenda afrodisíaca con seriedad sospechosa. Yodado y sexy."
+      "description": "Comprobamos la leyenda afrodisíaca con seriedad sospechosa. Sabor a mar y sexy."
     },
     {
       "id": "out-065",

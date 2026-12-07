@@ -49,7 +49,7 @@
       "pile": "home",
       "emoji": "musical-notes",
       "title": "Battaglia di playback",
-      "description": "Mima il tuo canzone cult con foga da rockstar. Il meno credibile piega il bucato."
+      "description": "Mima la tua canzone cult con foga da rockstar. Il meno credibile piega il bucato."
     },
     {
       "id": "home-008",
@@ -270,7 +270,7 @@
       "pile": "home",
       "emoji": "monkey",
       "title": "Grattini da primati",
-      "description": "Grattini in testa infinite. Perdiamo l'umanità per tornare a essere scimmiette."
+      "description": "Grattini in testa infiniti. Perdiamo l'umanità per tornare a essere scimmiette."
     },
     {
       "id": "home-042",
@@ -428,7 +428,7 @@
       "pile": "home",
       "emoji": "couple-with-heart",
       "title": "Quiz di coppia",
-      "description": "Domande trabocchetto sull'altro. Il meno informato dimostra il suo amore con una corvée."
+      "description": "Domande trabocchetto sull'altro. Il meno informato dimostra l'amore con una faccenda."
     },
     {
       "id": "home-064",
@@ -658,7 +658,7 @@
       "pile": "outdoor",
       "emoji": "grapes",
       "title": "Note di cuoio",
-      "description": "Degustazione snob. Fai girare il bicchiere e infila paroloni prima dell'ebrezza."
+      "description": "Degustazione snob. Fai girare il bicchiere e infila paroloni prima dell'ebbrezza."
     },
     {
       "id": "out-018",
@@ -837,7 +837,7 @@
       "pile": "outdoor",
       "emoji": "soft-ice-cream",
       "title": "Leccata gelida",
-      "description": "Gelato nel cono, passeggiata in città. Lecca con un'dedizione indecente."
+      "description": "Gelato nel cono, passeggiata in città. Lecca con una dedizione indecente."
     },
     {
       "id": "out-047",
@@ -859,7 +859,7 @@
       "id": "out-049",
       "pile": "outdoor",
       "emoji": "fork-and-knife",
-      "title": "Destino subito",
+      "title": "Menu alla cieca",
       "description": "Lascia che il cameriere scelga tutto il menu. Si accetta il rischio del fegato di merluzzo."
     },
     {
@@ -937,7 +937,7 @@
       "id": "out-062",
       "pile": "outdoor",
       "emoji": "fork-and-knife-with-plate",
-      "title": "Tavola gastronomica",
+      "title": "Alta cucina",
       "description": "Tiriamo fuori l'artiglieria e il vocabolario snob. Si gusta prima di prosciugare i risparmi."
     },
     {
@@ -994,7 +994,7 @@
       "pile": "outdoor",
       "emoji": "shopping-bags",
       "title": "Mercatino strategico",
-      "description": "Ogni trovata va difesa all'altro. Il meno convincente torna a mani vuote."
+      "description": "Ogni affare va difeso davanti all'altro. Il meno convincente torna a mani vuote."
     },
     {
       "id": "out-072",

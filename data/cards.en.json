@@ -12,7 +12,7 @@
       "id": "home-002",
       "pile": "home",
       "emoji": "game-die",
-      "title": "Games in bad faith",
+      "title": "Sore-loser game night",
       "description": "Board-game duel where cheating is a duty. Loser owes an unreasonable favor."
     },
     {
@@ -69,7 +69,7 @@
       "id": "home-010",
       "pile": "home",
       "emoji": "bed",
-      "title": "No-man's-land",
+      "title": "Lawless zone",
       "description": "Cushion fort in the living room. A tight space for distinctly unholy encounters."
     },
     {
@@ -186,7 +186,7 @@
       "pile": "home",
       "emoji": "framed-picture",
       "title": "Museum of shame",
-      "description": "Old photos by the dozen. Mock our past looks like grizzled veterans."
+      "description": "Old photos by the dozen. Laugh at our old looks like veterans swapping war stories."
     },
     {
       "id": "home-029",
@@ -343,7 +343,7 @@
       "id": "home-051",
       "pile": "home",
       "emoji": "hamburger",
-      "title": "Fat-food critique",
+      "title": "Junk-food critic",
       "description": "Rate delivered fast food like a Michelin meal. Pompous words about cholesterol mandatory."
     },
     {
@@ -351,7 +351,7 @@
       "pile": "home",
       "emoji": "balance-scale",
       "title": "Final judgment",
-      "description": "Dubious purity test found online. A chance to mock your past with humor."
+      "description": "Dubious purity test found online. A chance to laugh at your own past."
     },
     {
       "id": "home-053",
@@ -773,7 +773,7 @@
       "foil": true,
       "emoji": "fork-and-knife-with-plate",
       "title": "Absolute discretion",
-      "description": "Wandering hands at the restaurant. Keep a marble face, I'll take care of you."
+      "description": "Wandering hands at the restaurant. Keep a straight face, I'll take care of you."
     },
     {
       "id": "out-037",

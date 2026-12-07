@@ -158,7 +158,7 @@
       "pile": "home",
       "emoji": "two-hearts",
       "title": "Honig und Klischees",
-      "description": "Kitschige Lovestory für überschwängliches Kuscheln. Tücher bereit halten (oder Eimer)."
+      "description": "Kitschige Lovestory für überschwängliches Kuscheln. Tücher bereithalten (oder Eimer)."
     },
     {
       "id": "home-023",
@@ -351,7 +351,7 @@
       "pile": "home",
       "emoji": "balance-scale",
       "title": "Jüngstes Gericht",
-      "description": "Zweifelhafter Reinheitstest aus dem Netz. Lach über deine Vergangenheit mit Stil."
+      "description": "Zweifelhafter Reinheitstest aus dem Netz. Lach mit Stil über deine Vergangenheit."
     },
     {
       "id": "home-053",
@@ -365,7 +365,7 @@
       "pile": "home",
       "emoji": "red-question-mark",
       "title": "Zurück in die Grundschule",
-      "description": "Quiz auf Grundschulniveau. Achtung, dein Ego riskiert einen tödlichen Treffer."
+      "description": "Quiz auf Grundschulniveau. Achtung, dein Ego könnte das nicht überleben."
     },
     {
       "id": "home-055",
@@ -393,7 +393,7 @@
       "pile": "home",
       "emoji": "performing-arts",
       "title": "Shakespeare für Arme",
-      "description": "Spiel eine unmögliche Szene mit unbewegter Miene. Wer zuerst rausfällt, verliert die Ehre."
+      "description": "Spiel todernst eine absurde Szene. Wer zuerst aus der Rolle fällt, verliert die Ehre."
     },
     {
       "id": "home-059",
@@ -469,7 +469,7 @@
       "id": "home-069",
       "pile": "home",
       "emoji": "writing-hand",
-      "title": "Vierhändiger Roman",
+      "title": "Pingpong-Roman",
       "description": "Eine Geschichte Satz für Satz im Wechsel. Bonus für jede absurde Wendung."
     },
     {
@@ -484,7 +484,7 @@
       "pile": "home",
       "emoji": "clapper-board",
       "title": "Wilde Synchro",
-      "description": "Film auf stumm, wir improvisieren jeden Dialog. Das Drehbuch wird schnell unaussprechlich."
+      "description": "Film auf stumm, wir improvisieren jeden Dialog. Das Drehbuch entgleist schnell."
     },
     {
       "id": "home-072",
@@ -601,7 +601,7 @@
       "id": "out-008",
       "pile": "outdoor",
       "emoji": "wrapped-gift",
-      "title": "Beschämungsgeschenk",
+      "title": "Peinliches Wichteln",
       "description": "Mini-Budget. Jeder sucht das absurdeste Objekt, wir tauschen auf der Terrasse."
     },
     {
@@ -637,7 +637,7 @@
       "pile": "outdoor",
       "emoji": "hot-springs",
       "title": "Tropische Dämpfe",
-      "description": "Sauna und feuchte Hitze. Schlapp gehen wir raus, mit dringendem Bett-Bedürfnis."
+      "description": "Sauna und feuchte Hitze. Schlapp gehen wir raus und wollen dringend ins Bett."
     },
     {
       "id": "out-015",
@@ -875,7 +875,7 @@
       "pile": "outdoor",
       "emoji": "p-button",
       "title": "Parkkritik",
-      "description": "Suchen wir das schlimmste Parkversagen, um es zu verspotten. Vergnügen der Verbitterten."
+      "description": "Suchen wir das am schlechtesten geparkte Auto und lästern drüber. Vergnügen der Verbitterten."
     },
     {
       "id": "out-054",
@@ -937,7 +937,7 @@
       "id": "out-062",
       "pile": "outdoor",
       "emoji": "fork-and-knife-with-plate",
-      "title": "Gastronomische Tafel",
+      "title": "Sterne-Dinner",
       "description": "Wir zücken das große Besteck und das Snob-Vokabular. Genießen, bevor das Konto leer ist."
     },
     {
@@ -1001,7 +1001,7 @@
       "pile": "outdoor",
       "emoji": "world-map",
       "title": "Verirrte Touristen",
-      "description": "Eigene Stadt als Touristen, schlechter Akzent Pflicht. Bonus für Wegfrage an Einheimische."
+      "description": "Eigene Stadt als Touristen, mit schlechtem Akzent. Bonus, wer nach dem Weg fragt."
     },
     {
       "id": "out-073",
