@@ -392,8 +392,8 @@ body::before {
   text-wrap: balance;
 }
 .title-icon {
-  width: 1.25em;
-  height: 1.25em;
+  width: 1.05em;
+  height: 1.05em;
   flex-shrink: 0;
   filter: drop-shadow(0 2px 8px color-mix(in srgb, var(--accent) 25%, transparent));
   user-select: none;
@@ -407,7 +407,7 @@ body::before {
 .boot-logo,
 .draw-title {
   font-family: var(--font-display);
-  font-size: clamp(var(--text-xl), 5.4vw, var(--icon-sm));
+  font-size: clamp(var(--icon-sm), 7vw, var(--icon-md));
   font-weight: 400;
   letter-spacing: -0.025em;
   color: var(--accent);
@@ -862,6 +862,7 @@ body::before {
    retains contrast. */
 .pile-home .stack-card {
   background:
+    var(--grain-soft) 0 0 / var(--grain-size),
     radial-gradient(
       circle at 28% 18%,
       color-mix(in srgb, var(--gold-pale) 22%, transparent),
@@ -881,6 +882,7 @@ body::before {
 }
 .pile-outdoor .stack-card {
   background:
+    var(--grain-soft) 0 0 / var(--grain-size),
     radial-gradient(
       circle at 28% 18%,
       color-mix(in srgb, var(--gold-pale) 22%, transparent),

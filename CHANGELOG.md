@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- The cards have a light paper grain, so they look less smooth.
+- The back of a drawn card now shows the icon of its pile (house or city), like the cards on the piles, instead of a gold heart.
+- The "Couplecards" name is bigger next to its logo, everywhere it appears.
+
 ### Fixed
 
 - Long card titles in the Collection break onto a new line instead of running past the edge of the tile, on rare cards especially.

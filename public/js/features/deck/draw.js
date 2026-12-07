@@ -283,6 +283,8 @@ function paintCard(card) {
   const backEl = document.querySelector('#card-flip .card-back');
   backEl.classList.remove('for-home', 'for-outdoor');
   backEl.classList.add(tint);
+  // The back repeats the top card of the pile the user tapped.
+  $('card-back-crest').replaceChildren(createEmojiImg(pile === 'home' ? 'house' : 'city'));
 }
 
 async function startDraw(pile) {

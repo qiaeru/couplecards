@@ -292,6 +292,7 @@ body:has(#screen-draw) .floating-sides {
 /* ===== CARD BACK ===== */
 .card-back {
   background:
+    var(--grain) 0 0 / var(--grain-size),
     radial-gradient(
       circle at 50% 40%,
       color-mix(in srgb, var(--gold) 25%, transparent),
@@ -311,6 +312,7 @@ body:has(#screen-draw) .floating-sides {
    closer to tinted leather than bright fondant. */
 .card-back.for-home {
   background:
+    var(--grain) 0 0 / var(--grain-size),
     radial-gradient(
       circle at 28% 18%,
       color-mix(in srgb, var(--gold-pale) 22%, transparent),
@@ -330,6 +332,7 @@ body:has(#screen-draw) .floating-sides {
 }
 .card-back.for-outdoor {
   background:
+    var(--grain) 0 0 / var(--grain-size),
     radial-gradient(
       circle at 28% 18%,
       color-mix(in srgb, var(--gold-pale) 22%, transparent),
@@ -350,7 +353,8 @@ body:has(#screen-draw) .floating-sides {
 .card-back-frame {
   position: absolute;
   inset: 14px;
-  border: 2px dashed color-mix(in srgb, var(--gold) 38%, transparent);
+  /* Same liner as the top card of the home piles, which this face repeats. */
+  border: 1.5px dashed color-mix(in srgb, white 35%, transparent);
   border-radius: 14px;
   display: flex;
   flex-direction: column;
@@ -359,8 +363,9 @@ body:has(#screen-draw) .floating-sides {
 }
 
 .card-back-crest {
-  font-size: var(--icon-2xl);
+  font-size: var(--icon-xl);
   line-height: 1;
+  filter: drop-shadow(0 6px 14px color-mix(in srgb, black 30%, transparent));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -383,17 +388,12 @@ body:has(#screen-draw) .floating-sides {
 .card-flip.settled .card-back {
   visibility: hidden;
 }
-.card-back-crest .heart-icon {
-  width: 1em;
-  height: 1em;
-  filter: drop-shadow(0 0 18px color-mix(in srgb, var(--gold) 55%, transparent))
-    drop-shadow(0 0 40px color-mix(in srgb, var(--warning) 30%, transparent));
-}
 
 /* ===== CARD FRONT (revealed) ===== */
 .card-front {
   transform: rotateY(180deg);
   background:
+    var(--grain) 0 0 / var(--grain-size),
     radial-gradient(
       circle at 30% 0%,
       color-mix(in srgb, var(--accent) 25%, transparent),
@@ -415,6 +415,7 @@ body:has(#screen-draw) .floating-sides {
 /* Home variant: warm pink/orange tones */
 .card-front.for-home {
   background:
+    var(--grain) 0 0 / var(--grain-size),
     radial-gradient(
       circle at 30% 0%,
       color-mix(in srgb, var(--home-1) 32%, transparent),
@@ -430,6 +431,7 @@ body:has(#screen-draw) .floating-sides {
 /* Outdoor variant: cool blue/cyan tones */
 .card-front.for-outdoor {
   background:
+    var(--grain) 0 0 / var(--grain-size),
     radial-gradient(
       circle at 30% 0%,
       color-mix(in srgb, var(--outdoor-1) 30%, transparent),
