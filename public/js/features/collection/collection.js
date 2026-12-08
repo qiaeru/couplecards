@@ -321,9 +321,8 @@ export function mount({ params } = {}) {
     searchDebounce = setTimeout(render, 150);
   });
 
-  // The most recently drawn card pulses so the user can spot it immediately
-  // after a draw. Cleared on unmount so it does not stick across visits when
-  // no fresh draw happened in between.
+  // The most recently drawn card pulses on every visit, so the user can spot
+  // it at once.
   const recentDraw = getHistory()[0]?.cardId;
   freshIds = recentDraw ? new Set([recentDraw]) : new Set();
 
@@ -342,7 +341,6 @@ export function mount({ params } = {}) {
 export function unmount() {
   unsubscribe.forEach((u) => u && u());
   unsubscribe = [];
-  freshIds = new Set();
   clearTimeout(searchDebounce);
   searchDebounce = 0;
 }

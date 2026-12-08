@@ -45,8 +45,9 @@ function renderUsersList(users) {
     if (isLocked) badges.push(html`<span class="tag tag-danger">${t('admin.users.locked')}</span>`);
     if (u.mustChangePassword)
       badges.push(html`<span class="tag tag-warning">${t('admin.users.mustChange')}</span>`);
-    // Demo account can only be deleted; its password, username, and lock state
-    // are managed by the seed / login logic.
+    // The seed and login logic own the demo account's password, username and
+    // lock state. Delete stays offered: the server refuses it with a message
+    // that points at ENABLE_DEMO_ACCOUNT.
     const showUnlock = isLocked && !isAdmin && !isDemo;
     const showRename = !isAdmin && !isDemo;
     const showReset = !isAdmin && !isDemo;

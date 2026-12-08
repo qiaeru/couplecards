@@ -2,7 +2,15 @@
 // Admin page entry point. No SPA router, just simple tab switching.
 
 import { me, logout, setPreferences } from './core/auth.js';
-import { initI18n, applyI18n, setLocale, getLocale, supportedLocales, t } from './core/i18n.js';
+import {
+  initI18n,
+  applyI18n,
+  setLocale,
+  getLocale,
+  supportedLocales,
+  t,
+  tOr,
+} from './core/i18n.js';
 import { initScrollToTop } from './ui/scroll-to-top.js';
 import { toast } from './ui/shell.js';
 import { errorMessage } from './core/api.js';
@@ -125,13 +133,6 @@ async function init() {
   document.getElementById('admin-app')?.removeAttribute('hidden');
   initScrollToTop();
 }
-
-// Fall back to English if the catalogue never loaded (init crashed before
-// `initI18n` resolved). `t()` returns the key itself in that case.
-const tOr = (key, fallback) => {
-  const value = t(key);
-  return value === key ? fallback : value;
-};
 
 init().catch((err) => {
   console.error(err);

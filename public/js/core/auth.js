@@ -2,7 +2,6 @@
 // Thin wrappers around the auth HTTP endpoints.
 
 import { request, invalidateCsrf } from './api.js';
-import { emit } from './events.js';
 import { idb } from './idb.js';
 
 let cachedUser = null;
@@ -14,8 +13,6 @@ export async function login(username, password) {
     allow401: true,
   });
   cachedUser = data;
-  invalidateCsrf();
-  emit('auth:changed', data);
   return data;
 }
 
@@ -26,8 +23,6 @@ export async function register(username, password) {
     allow401: true,
   });
   cachedUser = data;
-  invalidateCsrf();
-  emit('auth:changed', data);
   return data;
 }
 
@@ -46,7 +41,6 @@ export async function logout() {
   await request('/api/auth/logout', { method: 'POST' });
   cachedUser = null;
   invalidateCsrf();
-  emit('auth:changed', null);
 }
 
 export async function me({ allow401 = true } = {}) {
@@ -54,7 +48,6 @@ export async function me({ allow401 = true } = {}) {
     const data = await request('/api/auth/me', { allow401 });
     cachedUser = data;
     await rememberUser(data);
-    emit('auth:changed', data);
     return data;
   } catch (err) {
     if (err?.status === 401) {
@@ -94,7 +87,6 @@ export async function changePassword(currentPassword, newPassword) {
     method: 'POST',
     body: { currentPassword, newPassword },
   });
-  invalidateCsrf();
   // Session epoch is rotated server-side; reload /me to pick up the new flags.
   await me();
   return data;

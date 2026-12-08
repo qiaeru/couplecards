@@ -157,7 +157,6 @@ export async function initSync(locale) {
   // deck download on a cold start or after a deck edit.
   await Promise.all([loadCardsFromApiOrCache(locale), loadStateFromApiOrCache()]);
   initialized = true;
-  emit('sync:ready');
   warmEmojiCache();
   flushOutbox().catch(() => {});
   window.addEventListener('online', () => {
@@ -330,7 +329,6 @@ export async function clearAllLocalState() {
   banned = new Map();
   history = [];
   await idb.clearAll();
-  emit('state:cleared');
 }
 
 // The server will refuse this item on every retry (a card the admin deleted
@@ -431,7 +429,6 @@ async function flushOutbox() {
       }
       await idb.removeOutbox(item.id);
     }
-    emit('sync:flushed');
     notifyOutboxChanged();
   } finally {
     flushing = false;
@@ -441,5 +438,3 @@ async function flushOutbox() {
     }
   }
 }
-
-export { flushOutbox };

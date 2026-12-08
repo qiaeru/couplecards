@@ -2,7 +2,7 @@
 // Main SPA bootstrap: auth check, i18n init, router mount, service worker.
 
 import { me } from './core/auth.js';
-import { initI18n, applyI18n, resolveLocale, t } from './core/i18n.js';
+import { initI18n, applyI18n, resolveLocale, tOr } from './core/i18n.js';
 import { initSync } from './core/sync.js';
 import { registerFeature, setOutlet, startRouter } from './core/router.js';
 import { registerServiceWorker, initSyncBanner } from './ui/shell.js';
@@ -81,13 +81,6 @@ function wireBottomNav() {
   };
   document.addEventListener('route:mounted', (event) => update(event.detail.route));
 }
-
-// Fall back to English if the catalogue never loaded (boot crashed before
-// `initI18n` resolved). `t()` returns the key itself in that case.
-const tOr = (key, fallback) => {
-  const value = t(key);
-  return value === key ? fallback : value;
-};
 
 boot().catch((err) => {
   console.error(err);

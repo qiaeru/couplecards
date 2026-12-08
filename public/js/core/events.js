@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
-// Tiny event bus used for cross-module coordination (auth changes, i18n,
-// sync flushes). Keep the namespace flat; handler count is small by design.
+// Tiny event bus used for cross-module coordination (i18n, deck, state and
+// sync changes). Keep the namespace flat; handler count is small by design.
 
 const listeners = new Map();
 

@@ -80,8 +80,15 @@ export function t(key, params) {
   return interpolate(value, params);
 }
 
-// Cached per locale like the date formatters below: History and the
-// Collection search call tn() on every repaint.
+// For the boot error pages: the catalogue may never have loaded, and t()
+// then returns the key itself.
+export function tOr(key, fallback) {
+  const value = t(key);
+  return value === key ? fallback : value;
+}
+
+// Cached per locale like fmtDateLong below: History and the Collection
+// search call tn() on every repaint.
 let plural = null;
 export function tn(key, count, params) {
   if (plural?.locale !== current)
