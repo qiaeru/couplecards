@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- The Collection search ignores accents: "ete" finds "été".
+
 ### Fixed
 
 - In the light theme, the search fields show their magnifier icon, which was white on white.

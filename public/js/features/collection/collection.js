@@ -10,6 +10,13 @@ import { on } from '../../core/events.js';
 import { createEmojiImg } from '../../ui/emoji.js';
 import { html } from '../../core/dom.js';
 
+// Case and accents are ignored, so "ete" finds "été".
+const fold = (text) =>
+  text
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/\p{M}+/gu, '');
+
 let unsubscribe = [];
 let currentFilter = 'all';
 let currentQuery = '';
@@ -215,13 +222,13 @@ function render() {
 
   // A locked card has no visible text, so a non-empty query can only match a
   // card the user has already discovered.
-  const q = currentQuery.trim().toLowerCase();
+  const q = fold(currentQuery.trim());
   let visible = scoped;
   if (q) {
     visible = scoped.filter((c) => {
       if (!discovered.has(c.id)) return false;
       const { title, description } = getCardText(c);
-      return title.toLowerCase().includes(q) || description.toLowerCase().includes(q);
+      return fold(title).includes(q) || fold(description).includes(q);
     });
     // The grid rebuild is silent for screen readers; voice the result count
     // through the shared live region (zero included, the visual empty state
