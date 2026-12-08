@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- Returning a card to the pile no longer offers Undo, since nothing changed that needs undoing. Banning keeps it.
+
 ## [1.19.0] - 2026-12-07
 
 ### Added
