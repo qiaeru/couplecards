@@ -171,6 +171,7 @@ export function startTutorial() {
     window.removeEventListener('resize', onLayout);
     window.removeEventListener('orientationchange', onLayout);
     layer.remove();
+    document.getElementById('app')?.removeAttribute('inert');
     if (seen) {
       try {
         localStorage.setItem(SEEN_KEY, '1');
@@ -217,6 +218,9 @@ export function startTutorial() {
     if (event.target === layer) advance();
   });
 
+  // aria-modal alone leaves the page reachable by Tab and its keys: the
+  // layer lives on body, so making #app inert walls off everything else.
+  document.getElementById('app')?.setAttribute('inert', '');
   active = {};
   showStep(0);
   // The first geometry lands in place instead of sliding in from the corner.
