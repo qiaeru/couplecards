@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.21.1] - 2026-12-08
+
 ### Changed
 
 - The Collection search ignores accents: "ete" finds "été".
