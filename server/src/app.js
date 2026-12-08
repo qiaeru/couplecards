@@ -75,6 +75,10 @@ export default async function buildApp({ logger } = {}) {
       return reply.code(error.statusCode).send({ error: error.code || 'REQUEST_FAILED' });
     }
     request.log.error({ err: error }, 'request failed');
+    // A page load gets the localized error page, everything else the JSON.
+    if (!request.url.startsWith('/api/') && request.headers.accept?.includes('text/html')) {
+      return reply.code(500).type('text/html').sendFile('500.html');
+    }
     return reply.code(500).send({ error: 'INTERNAL_ERROR' });
   });
 
