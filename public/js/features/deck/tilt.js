@@ -199,6 +199,18 @@ export function attachTilt({ isPreview, onSwipe }) {
     }
   };
 
+  // A drag or the cursor coming back takes over from an in-flight
+  // smooth-return. A plain tap leaves it running, or the card would stay
+  // frozen off-center.
+  const cancelReturn = () => {
+    if (!isReturning) return;
+    if (returnRaf) {
+      cancelAnimationFrame(returnRaf);
+      returnRaf = 0;
+    }
+    isReturning = false;
+  };
+
   tiltPointerDown = (e) => {
     pointerDown = true;
     startX = e.clientX;
@@ -215,17 +227,8 @@ export function attachTilt({ isPreview, onSwipe }) {
   tiltPointerMove = (e) => {
     const isMouse = e.pointerType === 'mouse';
     if (isMouse && !pointerDown) {
-      // Desktop hover: the cursor is back over the card, so cancel any
-      // in-flight smooth-return and let the pointer drive the tilt again.
-      // Otherwise a return started on pointerleave keeps the isReturning
-      // guard raised and the follow effect stays frozen.
-      if (isReturning) {
-        if (returnRaf) {
-          cancelAnimationFrame(returnRaf);
-          returnRaf = 0;
-        }
-        isReturning = false;
-      }
+      // Desktop hover: the cursor is back over the card.
+      cancelReturn();
       pendingX = e.clientX;
       pendingY = e.clientY;
       if (raf) return;
@@ -235,7 +238,6 @@ export function attachTilt({ isPreview, onSwipe }) {
       });
       return;
     }
-    if (isReturning) return;
     if (!pointerDown) return;
     const dx = e.clientX - startX;
     const dy = e.clientY - startY;
@@ -243,6 +245,7 @@ export function attachTilt({ isPreview, onSwipe }) {
       ay = Math.abs(dy);
     if (mode === 'idle') {
       if (ax < DRAG_THRESHOLD && ay < DRAG_THRESHOLD) return;
+      cancelReturn();
       if (isPreview()) mode = 'tilt';
       else if (!isMouse || ax > ay * 1.2) {
         mode = 'swipe';

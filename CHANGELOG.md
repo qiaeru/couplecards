@@ -24,6 +24,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - On the draw screen, a language change also translates the pile name above the card.
 - The draw screen returns to Home after a long idle time even when the app was left right after a tap.
 - "Draw another" goes back Home if the card left the deck meanwhile, instead of freezing the buttons.
+- A card dragged again while it slides back to the center follows the finger at once instead of jumping.
 - A server error while opening a page shows the localized error page instead of raw JSON.
 
 ## [1.21.0] - 2026-12-08
