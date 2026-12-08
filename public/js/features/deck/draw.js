@@ -267,6 +267,12 @@ function applyCardText(card) {
   descEl.setAttribute('lang', locale);
 }
 
+function applyPileLabel({ pile, foil }) {
+  $('card-pile-label').textContent = foil
+    ? `${t(`piles.${pile}.label`)} · ${t('draw.foil.rare')}`
+    : t(`piles.${pile}.label`);
+}
+
 // Shared by the live draw and the preview: text, art, pile label, and the
 // pile and foil tints of both faces.
 function paintCard(card) {
@@ -275,9 +281,7 @@ function paintCard(card) {
   $('card-emoji').replaceChildren(
     createEmojiImg(card.emoji || (pile === 'home' ? 'house' : 'city')),
   );
-  $('card-pile-label').textContent = card.foil
-    ? `${t(`piles.${pile}.label`)} · ${t('draw.foil.rare')}`
-    : t(`piles.${pile}.label`);
+  applyPileLabel(card);
   const tint = pile === 'home' ? 'for-home' : 'for-outdoor';
   const frontEl = document.querySelector('#card-flip .card-front');
   frontEl.classList.remove('for-home', 'for-outdoor', 'is-foil');
@@ -435,7 +439,10 @@ function doRedraw() {
   vibrate(CONFIG.vibrations.redrawAction);
   playRedraw();
   stopAmbient();
+  // The card can leave the deck mid-draw (an admin sync): without a pile to
+  // draw from, go back Home rather than strand the user on dead buttons.
   if (pile) startDraw(pile);
+  else finishWith(null);
 }
 
 // toastArg is either a string (plain toast) or { message, action } for a
@@ -611,6 +618,9 @@ function onVisibilityChange() {
       clearTimeout(inactivityTimer);
       inactivityTimer = 0;
     }
+    // Reopen the coalescing gate, or a return within 500 ms of the last
+    // gesture would skip the bump and leave no timer running.
+    lastInactivityBump = 0;
     // Stop the ambient effects while the tab is backgrounded. Browsers
     // throttle background timers but still execute each tick (DOM node
     // create / setTimeout queue), and the visuals are invisible anyway.
@@ -636,6 +646,7 @@ function onLocaleChange() {
   const card = getCardById(id);
   if (!card) return;
   applyCardText(card);
+  applyPileLabel(card);
   announceCard(card);
 }
 

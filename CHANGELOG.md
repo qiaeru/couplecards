@@ -21,6 +21,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - The "Skip to content" link only moves the focus: it no longer changes the address, which left an empty screen after a reload.
 - An unknown address inside the app opens Home instead of an empty screen.
 - The pile chosen on Home no longer jumps back into place while the draw screen slides in.
+- On the draw screen, a language change also translates the pile name above the card.
+- The draw screen returns to Home after a long idle time even when the app was left right after a tap.
+- "Draw another" goes back Home if the card left the deck meanwhile, instead of freezing the buttons.
 - A server error while opening a page shows the localized error page instead of raw JSON.
 
 ## [1.21.0] - 2026-12-08
