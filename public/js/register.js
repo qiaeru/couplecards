@@ -42,7 +42,7 @@ async function init() {
     return;
   }
 
-  if (!(await registrationEnabled())) {
+  if ((await registrationEnabled()) === false) {
     showStep('register-disabled');
     return;
   }

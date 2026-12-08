@@ -26,6 +26,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - "Draw another" goes back Home if the card left the deck meanwhile, instead of freezing the buttons.
 - A card dragged again while it slides back to the center follows the finger at once instead of jumping.
 - Leaving Home right after tapping a pile no longer sends you to the draw screen anyway.
+- The sign-up page shows its form when the server cannot be reached, instead of saying sign-ups are closed.
 - A server error while opening a page shows the localized error page instead of raw JSON.
 
 ## [1.21.0] - 2026-12-08

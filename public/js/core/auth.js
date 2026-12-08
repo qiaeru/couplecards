@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Thin wrappers around the auth HTTP endpoints.
 
-import { request, invalidateCsrf } from './api.js';
+import { ApiError, request, invalidateCsrf } from './api.js';
 import { idb } from './idb.js';
 
 let cachedUser = null;
@@ -26,12 +26,13 @@ export async function register(username, password) {
   return data;
 }
 
+// null when the server could not answer (offline, 5xx): unknown, not closed.
 export async function registrationEnabled() {
   try {
     const data = await request('/api/auth/registration');
     return !!data?.enabled;
-  } catch {
-    return false;
+  } catch (err) {
+    return err instanceof ApiError && err.status < 500 ? false : null;
   }
 }
 
