@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: MIT
 // Session lifetime and logout. The cookie is stateless, so both rules live in
-// code that is easy to break silently: secure-session carries its own 24 h
-// expiry under the cookie's maxAge, and a logout that only clears the cookie
-// leaves any copy of it valid.
+// code that is easy to break silently: secure-session carries its own expiry
+// (24 h unless set) that wins over the cookie's maxAge, and a logout that only
+// clears the cookie leaves any copy of it valid.
 
 import { test, before, after, mock } from 'node:test';
 import assert from 'node:assert/strict';

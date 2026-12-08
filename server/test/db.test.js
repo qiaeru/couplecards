@@ -7,6 +7,8 @@
 
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
+import { readdirSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { withDatabase } from './helpers.js';
 
 let context;
@@ -29,8 +31,11 @@ test('every migration on disk is recorded as applied', () => {
     .prepare('SELECT name FROM _migrations ORDER BY name')
     .all()
     .map((r) => r.name);
-  assert.ok(applied.length > 0);
-  assert.deepEqual(applied, [...applied].sort(), 'migrations must apply in lexical order');
+  const onDisk = readdirSync(resolve(import.meta.dirname, '../migrations'))
+    .filter((f) => f.endsWith('.sql'))
+    .sort();
+  assert.ok(onDisk.length > 0);
+  assert.deepEqual(applied, onDisk);
 });
 
 test('the migrated schema has no foreign key violation', () => {
