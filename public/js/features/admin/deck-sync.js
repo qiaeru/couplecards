@@ -8,22 +8,26 @@ import { toast, withModal, showConfirm } from '../../ui/shell.js';
 import { html } from '../../core/dom.js';
 
 const MAX_IMPORT_BYTES = 2 * 1024 * 1024;
+const DECK_ENTRY = /^cards\.([a-z]{2})\.json$/i;
 const SUPPORTED_LOCALES = supportedLocales();
 let fflatePromise = null;
 
 async function loadFflate() {
   if (!fflatePromise) {
-    fflatePromise = import('/vendor/fflate.js');
+    // A failed load is not kept, so the next import retries it.
+    fflatePromise = import('/vendor/fflate.js').catch((err) => {
+      fflatePromise = null;
+      throw err;
+    });
   }
   return fflatePromise;
 }
 
 async function exportDeck() {
   const resp = await fetch('/api/admin/cards/export', { credentials: 'same-origin' });
-  if (!resp.ok) {
-    toast(t('errors.generic'), { duration: 0 });
-    return;
-  }
+  // Thrown, not toasted: the backup button would announce a failed export as
+  // done. Both callers show the error.
+  if (!resp.ok) throw new Error('EXPORT_FAILED');
   const blob = await resp.blob();
   const disposition = resp.headers.get('content-disposition') || '';
   const match = /filename="([^"]+)"/.exec(disposition);
@@ -311,11 +315,20 @@ async function parseBackup(file) {
   if (lower.endsWith('.zip') || file.type === 'application/zip') {
     const { unzipSync, strFromU8 } = await loadFflate();
     const bytes = new Uint8Array(await file.arrayBuffer());
-    const entries = unzipSync(bytes);
+    // Only the deck files are inflated, and none past the upload cap: a small
+    // archive can otherwise expand to hundreds of MB and freeze the tab.
+    let oversized = false;
+    const entries = unzipSync(bytes, {
+      filter: (entry) => {
+        if (!DECK_ENTRY.test(entry.name.split('/').pop())) return false;
+        if (entry.originalSize > MAX_IMPORT_BYTES) oversized = true;
+        return !oversized;
+      },
+    });
+    if (oversized) throw new Error('INVALID_DECK');
     const cardsByLocale = {};
     for (const [name, data] of Object.entries(entries)) {
-      const match = /^cards\.([a-z]{2})\.json$/i.exec(name.split('/').pop());
-      if (!match) continue;
+      const match = DECK_ENTRY.exec(name.split('/').pop());
       const locale = match[1].toLowerCase();
       if (!SUPPORTED_LOCALES.includes(locale)) continue;
       const payload = JSON.parse(strFromU8(data));

@@ -12,6 +12,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - In the light theme, the pile counter no longer ends its pop on a dark patch.
 - On narrow phones, the navigation icons take their smaller size as intended.
 - The sync banner no longer shows through the draw screen.
+- Admin: a failed deck export is no longer announced as a downloaded backup.
+- Admin: importing a ZIP backup only unpacks the deck files, and refuses one too large to import, instead of freezing the tab.
 - A server error while opening a page shows the localized error page instead of raw JSON.
 
 ## [1.21.0] - 2026-12-08
