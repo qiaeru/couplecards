@@ -28,6 +28,10 @@
 .tutorial-spotlight-bare {
   box-shadow: 0 0 0 200vmax color-mix(in srgb, var(--ink) 72%, transparent);
 }
+/* The navigation bar, lit edge to edge. */
+.tutorial-spotlight-flush {
+  border-radius: 0;
+}
 /* The first geometry of a run lands in place instead of animating in. */
 .tutorial-spotlight-instant {
   transition: none;
@@ -73,24 +77,6 @@
   font-size: var(--text-md);
   font-weight: 700;
 }
-/* Pile steps: the tag pill and its lowercase sentence share one line, like
-   the old Rules page did. */
-.tutorial-line {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-}
-.tutorial-line > span:last-child {
-  flex: 1;
-}
-.tutorial-list {
-  margin: 6px 0 10px;
-  padding-left: 22px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
 .tutorial-footer {
   display: flex;
   align-items: center;

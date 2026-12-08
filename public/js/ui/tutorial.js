@@ -22,41 +22,26 @@ function buildSteps() {
           <p>${t('tutorial.welcome.text')}</p>`,
     },
     {
-      // The pile rules start lowercase because they followed the pile tag on
-      // the old Rules page: pill and sentence share one line.
       target: '.pile-home',
-      content: () =>
-        html`<div class="tutorial-line">
-          <span class="tag tag-home">${t('piles.home.label')}</span>
-          <span>${t('rules.home.text')}</span>
-        </div>`,
+      content: () => html`<p>${t('tutorial.home', { pile: t('piles.home.label') })}</p>`,
     },
     {
       target: '.pile-outdoor',
-      content: () =>
-        html`<div class="tutorial-line">
-          <span class="tag tag-outdoor">${t('piles.outdoor.label')}</span>
-          <span>${t('rules.outdoor.text')}</span>
-        </div>`,
+      content: () => html`<p>${t('tutorial.outdoor', { pile: t('piles.outdoor.label') })}</p>`,
     },
     {
       target: '.piles',
-      content: () =>
-        html`<p>${t('rules.draw')}</p>
-          <p>${t('rules.foil')}</p>`,
+      content: () => html`<p>${t('tutorial.draw')}</p>`,
     },
     {
       target: null,
-      content: () =>
-        html`<p>${t('rules.reveal')}</p>
-          <ul class="tutorial-list">
-            <li>${t('rules.return')}</li>
-            <li>${t('rules.ban')}</li>
-          </ul>
-          <p>${t('rules.swipe')}</p>`,
+      content: () => html`<p>${t('tutorial.choices')}</p>`,
     },
     {
+      // The bar sits on the screen edge: lit as it is, with no margin or
+      // rounded corners that would show a strip of page around it.
       target: '.app-bottom-nav',
+      flush: true,
       content: () => html`<p>${t('tutorial.nav')}</p>`,
     },
   ];
@@ -119,13 +104,15 @@ export function startTutorial() {
     if (targetEl) {
       targetEl.scrollIntoView({ block: 'center', behavior: 'instant' });
       const rect = targetEl.getBoundingClientRect();
+      const pad = step.flush ? 0 : HOLE_PADDING;
       hole = {
-        x: rect.left - HOLE_PADDING,
-        y: rect.top - HOLE_PADDING,
-        w: rect.width + HOLE_PADDING * 2,
-        h: rect.height + HOLE_PADDING * 2,
+        x: rect.left - pad,
+        y: rect.top - pad,
+        w: rect.width + pad * 2,
+        h: rect.height + pad * 2,
       };
       spotlight.classList.remove('tutorial-spotlight-bare');
+      spotlight.classList.toggle('tutorial-spotlight-flush', Boolean(step.flush));
       spotlight.style.transform = `translate(${hole.x}px, ${hole.y}px)`;
       spotlight.style.width = `${hole.w}px`;
       spotlight.style.height = `${hole.h}px`;
@@ -142,6 +129,7 @@ export function startTutorial() {
   const showStep = (i) => {
     index = i;
     const step = steps[i];
+    const last = i === steps.length - 1;
     bubble.innerHTML = html`<div class="tutorial-content" id="tutorial-bubble-text">
         ${step.content()}
       </div>
@@ -149,15 +137,19 @@ export function startTutorial() {
         <div class="tutorial-dots" aria-hidden="true">${dots()}</div>
         <span class="sr-only">${t('tutorial.step', { current: i + 1, total: steps.length })}</span>
         <div class="tutorial-actions">
-          <button type="button" class="btn btn-ghost" data-tutorial-skip>
-            ${t('tutorial.skip')}
-          </button>
+          ${
+            last
+              ? ''
+              : html`<button type="button" class="btn btn-ghost" data-tutorial-skip>
+                  ${t('tutorial.skip')}
+                </button>`
+          }
           <button type="button" class="btn btn-primary" data-tutorial-next>
-            ${i === steps.length - 1 ? t('tutorial.done') : t('tutorial.next')}
+            ${last ? t('tutorial.done') : t('tutorial.next')}
           </button>
         </div>
       </div>`;
-    bubble.querySelector('[data-tutorial-skip]').addEventListener('click', () => close(true));
+    bubble.querySelector('[data-tutorial-skip]')?.addEventListener('click', () => close(true));
     bubble.querySelector('[data-tutorial-next]').addEventListener('click', advance);
     layout();
     bubble.classList.remove('tutorial-bubble-enter');
@@ -232,9 +224,11 @@ export function startTutorial() {
   spotlight.classList.remove('tutorial-spotlight-instant');
 }
 
+// Returns whether the tour opened, so Home holds other prompts back.
 export function maybeStartTutorial() {
   try {
-    if (localStorage.getItem(SEEN_KEY) === '1') return;
+    if (localStorage.getItem(SEEN_KEY) === '1') return false;
   } catch {}
   startTutorial();
+  return active !== null;
 }

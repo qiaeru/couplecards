@@ -36,6 +36,18 @@ let refreshInstall = null;
 export async function mount() {
   document.getElementById('btn-back-home')?.addEventListener('click', () => navigate('home'));
 
+  // Replays the tour over Home. The listener outlives this screen, which
+  // unmounts before Home mounts, and removes itself once Home is up.
+  document.getElementById('btn-tutorial')?.addEventListener('click', () => {
+    const onMounted = (event) => {
+      if (event.detail.route !== 'home') return;
+      document.removeEventListener('route:mounted', onMounted);
+      import('../../ui/tutorial.js').then(({ startTutorial }) => startTutorial());
+    };
+    document.addEventListener('route:mounted', onMounted);
+    navigate('home');
+  });
+
   // Language selector.
   const langSelect = document.getElementById('setting-language');
   if (langSelect) {

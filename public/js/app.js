@@ -4,8 +4,7 @@
 import { me } from './core/auth.js';
 import { initI18n, applyI18n, resolveLocale, t } from './core/i18n.js';
 import { initSync } from './core/sync.js';
-import { registerFeature, setOutlet, startRouter, navigate } from './core/router.js';
-import { startTutorial } from './ui/tutorial.js';
+import { registerFeature, setOutlet, startRouter } from './core/router.js';
 import { registerServiceWorker, initSyncBanner } from './ui/shell.js';
 import { initScrollToTop } from './ui/scroll-to-top.js';
 import { mountSideBackground } from './ui/floating-bg.js';
@@ -65,9 +64,7 @@ async function boot() {
 }
 
 function wireBottomNav() {
-  let currentRoute = 'home';
   const update = (route) => {
-    currentRoute = route;
     document.querySelectorAll('[data-nav-route]').forEach((link) => {
       if (link.dataset.navRoute === route) {
         link.setAttribute('aria-current', 'page');
@@ -77,18 +74,6 @@ function wireBottomNav() {
     });
   };
   document.addEventListener('route:mounted', (event) => update(event.detail.route));
-
-  // The Rules screen became the guided tour: the nav link starts it over
-  // Home instead of opening a Rules page.
-  document.querySelector('[data-nav-route="rules"]')?.addEventListener('click', (event) => {
-    event.preventDefault();
-    if (currentRoute === 'home') {
-      startTutorial();
-      return;
-    }
-    navigate('home');
-    document.addEventListener('route:mounted', () => startTutorial(), { once: true });
-  });
 }
 
 // Fall back to English if the catalogue never loaded (boot crashed before

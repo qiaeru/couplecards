@@ -43,7 +43,7 @@ No automated accessibility tooling ships with the repo; contributor tooling is k
 - `/#/history`
 - `/#/collection`
 - `/#/settings`
-- the guided tour (Rules in the navigation)
+- the guided tour (Tutorial in Settings)
 - `/login.html` (both the login and forced-change stages)
 - `/admin.html` (each tab)
 

@@ -8,15 +8,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- Settings can replay the guided tour, which still opens on the first visit.
 
 ### Changed
 
 - The light theme now covers the cards, the piles, the draw screen and the card previews, which stayed dark until now.
 - The automatic theme, which follows the device, is the default. A theme already chosen in Settings is kept.
+- Home replaces Rules in the navigation.
+- The guided tour is friendlier and describes each pile in a full sentence. The French text says "pioche" for a pile everywhere.
 - The browser bar takes the color of the theme.
 
 ### Fixed
 
+- The last step of the tour no longer shows a second navigation bar under the highlighted one.
 - In the light theme, undiscovered Collection cards are no longer near black, and the Ban button text has enough contrast.
 
 ## [1.20.0] - 2026-12-08
