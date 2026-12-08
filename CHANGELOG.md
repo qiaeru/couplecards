@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.20.0] - 2026-12-08
+
 ### Added
 
 - A light theme, and an automatic one that follows the system, in Settings. Dark stays the default, and the draw screen stays dark in every theme.
