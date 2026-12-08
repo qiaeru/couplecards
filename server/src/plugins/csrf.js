@@ -9,7 +9,7 @@ import fp from 'fastify-plugin';
 import csrf from '@fastify/csrf-protection';
 
 const MUTATING_METHODS = new Set(['POST', 'PUT', 'PATCH', 'DELETE']);
-const EXEMPT_PATHS = new Set(['/api/auth/login', '/api/auth/register', '/api/auth/csrf']);
+const EXEMPT_PATHS = new Set(['/api/auth/login', '/api/auth/register']);
 
 export default fp(async function csrfPlugin(app) {
   await app.register(csrf, {

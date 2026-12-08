@@ -40,11 +40,10 @@ export function setSetting(key, value) {
 
 // node:sqlite surfaces a UNIQUE violation as an Error with code
 // 'ERR_SQLITE_ERROR' and the extended result code 2067 (errcode), not the
-// 'SQLITE_CONSTRAINT_UNIQUE' string some drivers use. Match either, and the
-// message as a last resort, so duplicate-key handling stays robust.
+// 'SQLITE_CONSTRAINT_UNIQUE' string some drivers use. The message is the
+// fallback should a Node release drop errcode.
 export function isUniqueViolation(err) {
   if (!err) return false;
-  if (err.code === 'SQLITE_CONSTRAINT_UNIQUE') return true;
   if (err.errcode === 2067) return true;
   return /UNIQUE constraint failed/i.test(err.message || '');
 }

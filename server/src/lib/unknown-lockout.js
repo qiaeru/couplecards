@@ -44,7 +44,3 @@ export function recordUnknownFailure(username, ip, { threshold, lockoutMs }) {
     lockedUntil: count >= threshold ? Math.floor((now + lockoutMs) / 1000) * 1000 : null,
   });
 }
-
-export function clearUnknownFailures() {
-  entries.clear();
-}

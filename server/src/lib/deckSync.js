@@ -5,7 +5,7 @@
 // `card_translations` keyed by locale.
 
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
-import { resolve, relative, isAbsolute } from 'node:path';
+import { resolve } from 'node:path';
 import { config } from '../config.js';
 import { getDb, transaction } from '../db/index.js';
 import { SUPPORTED_LOCALES } from './locales.js';
@@ -17,8 +17,6 @@ const EMOJI_SLUG_RE = /^[a-z0-9-]{1,64}$/;
 const SEED_FILE_PATTERN = /^cards\.([a-z]{2})\.json$/i;
 
 // Reads and merges every supported cards.<locale>.json under DATA_SEED_DIR.
-// The `relative()` check is defense in depth on top of SEED_FILE_PATTERN, in
-// case DATA_SEED_DIR ever points at a tree with symlinks escaping the dir.
 export function readSeedDecks() {
   const dir = resolve(config.dataSeedDir);
   if (!existsSync(dir)) throw deckError('SEED_FILE_NOT_FOUND');
@@ -31,10 +29,6 @@ export function readSeedDecks() {
     const locale = match[1].toLowerCase();
     if (!SUPPORTED_LOCALES.includes(locale)) continue;
     const absolute = resolve(dir, file);
-    const rel = relative(dir, absolute);
-    if (!rel || rel.startsWith('..') || isAbsolute(rel)) {
-      throw deckError('INVALID_DECK');
-    }
     let payload;
     try {
       payload = JSON.parse(readFileSync(absolute, 'utf8'));

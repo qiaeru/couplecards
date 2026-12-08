@@ -3,7 +3,7 @@
 // deck from every data/cards.*.json.
 
 import { config } from '../config.js';
-import { getDb, transaction, setSetting } from './index.js';
+import { getDb, transaction, getSetting, setSetting } from './index.js';
 import { hashPassword, verifyPassword, generateInitialPassword } from '../lib/password.js';
 import { SUPPORTED_LOCALES } from '../lib/locales.js';
 import { readSeedDecks } from '../lib/deckSync.js';
@@ -39,10 +39,7 @@ export async function runSeed(logger) {
     `,
     ).run(hash, locale);
 
-    db.prepare('INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)').run(
-      'seed_locale',
-      locale,
-    );
+    setSetting('seed_locale', locale);
 
     // First-boot default for public registration. The admin GUI toggle owns
     // this value afterward; the env var only seeds the initial state so a
@@ -64,8 +61,7 @@ export async function runSeed(logger) {
       .prepare('SELECT id FROM users WHERE username = ? AND is_demo = 1')
       .get(DEMO_USERNAME);
     if (!existing) {
-      const locale =
-        db.prepare("SELECT value FROM settings WHERE key = 'seed_locale'").get()?.value || 'en';
+      const locale = getSetting('seed_locale') || 'en';
       const hash = await hashPassword(DEMO_PASSWORD);
       db.prepare(
         `
