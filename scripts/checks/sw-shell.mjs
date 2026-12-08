@@ -20,7 +20,7 @@ const REQUIRED_TREES = [
   ['public', 'locales'],
 ];
 
-function shellEntries() {
+export function shellEntries() {
   const text = read(SW);
   const start = text.indexOf('const SHELL = [');
   if (start === -1) return null;

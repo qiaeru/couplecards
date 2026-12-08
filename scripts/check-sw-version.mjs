@@ -8,11 +8,12 @@
 //
 //   node scripts/check-sw-version.mjs origin/main
 //
-// Emoji SVGs under public/icons/emoji/ are exempt: they are cached at runtime
-// on first fetch rather than precached, so a new one needs no bump.
+// Emoji SVGs under public/icons/emoji/ are exempt, being cached at runtime on
+// first fetch, except the few the SHELL array precaches.
 
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
+import { shellEntries } from './checks/sw-shell.mjs';
 
 const SW = 'public/sw.js';
 const EXEMPT = [/^public\/icons\/emoji\//];
@@ -40,12 +41,14 @@ try {
   process.exit(2);
 }
 
+const shell = new Set(shellEntries() ?? []);
 const assets = changed.filter(
   (file) =>
     file.startsWith('public/') &&
     file !== SW &&
     !file.startsWith('public/vendor/') &&
-    !EXEMPT.some((pattern) => pattern.test(file)),
+    (shell.has(`/${file.slice('public/'.length)}`) ||
+      !EXEMPT.some((pattern) => pattern.test(file))),
 );
 
 if (assets.length === 0) {
