@@ -19,8 +19,10 @@ const LITERAL_RE = /(['"`])([^'"`\s>=<]*\.[^'"`\s>=<]*)\1/g;
 
 // Strips // and /* */ comments (JS) and <!-- --> comments (HTML) without
 // touching quoted strings, so a key named inside a comment is not mistaken for
-// a real usage. Not a full parser: it only tracks quotes, which is all the
-// source tree needs.
+// a real usage. Not a full parser: it only tracks quotes, so a regex literal
+// holding an odd number of them (core/dom.js, admin/deck-sync.js) leaves the
+// rest of its file unstripped, which can only hide an unused key, never flag
+// a used one.
 function stripComments(text, html) {
   let out = '';
   let i = 0;

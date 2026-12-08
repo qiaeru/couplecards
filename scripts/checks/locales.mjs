@@ -4,7 +4,7 @@
 // its own copy in public/js/core/i18n.js because a page cannot import server
 // code without a build step this project deliberately does not run. Drift
 // between the two is silent, so compare them here, and make sure every locale
-// actually ships the four files it needs.
+// actually ships the three files it needs.
 
 import { repoPath, read, existsExact } from './lib.mjs';
 
