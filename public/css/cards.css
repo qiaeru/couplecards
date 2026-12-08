@@ -1,5 +1,7 @@
 /* Draw screen: full-screen overlay */
 #screen-draw.screen {
+  /* The stage stays dark in both themes: the lights go down for the reveal. */
+  color-scheme: dark;
   max-width: none;
   padding: 0;
   margin: 0;
@@ -17,6 +19,7 @@
 }
 
 body:has(#screen-draw) .toast {
+  color-scheme: dark;
   top: calc(env(safe-area-inset-top, 0px) + 68px);
   bottom: auto;
 }
@@ -213,6 +216,11 @@ body:has(#screen-draw) .floating-sides {
 /* Gentle levitation once revealed; the ground shadow breathes in sync. */
 .card-flip.settled.floaty {
   animation: card-float 4.5s ease-in-out 0.6s infinite;
+}
+/* A held card stops floating: the swipe labels are siblings of .card-flip
+   inside .card-tilt, so the float would make them bob against the card. */
+.card-tilt.dragging .card-flip.settled.floaty {
+  animation: none;
 }
 @keyframes card-float {
   0%,

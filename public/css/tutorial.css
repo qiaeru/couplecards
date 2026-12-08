@@ -1,0 +1,126 @@
+/* SPDX-License-Identifier: MIT */
+/* Guided tour overlay: a dimmed screen with a spotlight hole over the
+   current target, plus the parchment step bubble. Sits above the bottom nav
+   and the toast, below the modal dialog. */
+
+.tutorial {
+  position: fixed;
+  inset: 0;
+  z-index: 1500;
+}
+
+.tutorial-spotlight {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: var(--radius-lg);
+  box-shadow:
+    0 0 0 2px var(--gold),
+    0 0 24px color-mix(in srgb, var(--gold) 45%, transparent),
+    0 0 0 200vmax color-mix(in srgb, var(--ink) 72%, transparent);
+  transition:
+    transform 0.35s var(--ease-out),
+    width 0.35s var(--ease-out),
+    height 0.35s var(--ease-out);
+  pointer-events: none;
+}
+/* No target (welcome and choices steps): the whole screen dims, no ring. */
+.tutorial-spotlight-bare {
+  box-shadow: 0 0 0 200vmax color-mix(in srgb, var(--ink) 72%, transparent);
+}
+/* The first geometry of a run lands in place instead of animating in. */
+.tutorial-spotlight-instant {
+  transition: none;
+}
+
+.tutorial-bubble {
+  position: fixed;
+  max-width: 360px;
+  width: calc(100% - 32px);
+  background-image: var(--tile-surface);
+  background-color: var(--surface-solid);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: 18px 20px;
+  color: var(--text);
+  font-size: var(--text-base);
+  line-height: 1.5;
+}
+
+.tutorial-bubble-enter {
+  animation: tutorial-bubble-in 0.25s var(--ease-out);
+}
+@keyframes tutorial-bubble-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tutorial-content p {
+  margin: 0 0 10px;
+}
+.tutorial-content p:last-child {
+  margin-bottom: 0;
+}
+.tutorial-title {
+  margin: 0 0 8px;
+  font-size: var(--text-md);
+  font-weight: 700;
+}
+/* Pile steps: the tag pill and its lowercase sentence share one line, like
+   the old Rules page did. */
+.tutorial-line {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.tutorial-line > span:last-child {
+  flex: 1;
+}
+.tutorial-list {
+  margin: 6px 0 10px;
+  padding-left: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tutorial-footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+}
+.tutorial-dots {
+  display: flex;
+  gap: 6px;
+}
+.tutorial-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--text-muted) 35%, transparent);
+}
+.tutorial-dot-current {
+  background: var(--accent);
+}
+.tutorial-actions {
+  margin-inline-start: auto;
+  display: flex;
+  gap: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tutorial-spotlight {
+    transition: none;
+  }
+  .tutorial-bubble-enter {
+    animation: none;
+  }
+}

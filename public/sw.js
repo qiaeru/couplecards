@@ -8,7 +8,7 @@
 // behind, since the page got the stale copy while the revalidation stored the
 // fresh one, and left the admin card list one edit behind for good.
 
-const VERSION = 'couplecards-v91';
+const VERSION = 'couplecards-v92';
 const SHELL = [
   '/',
   '/index.html',
@@ -23,9 +23,11 @@ const SHELL = [
   '/css/style.css',
   '/css/cards.css',
   '/css/app.css',
+  '/css/tutorial.css',
   '/css/auth.css',
   '/css/admin.css',
   '/js/app.js',
+  '/js/theme-boot.js',
   '/js/login.js',
   '/js/register.js',
   '/js/forgot-password.js',
@@ -58,6 +60,7 @@ const SHELL = [
   '/js/ui/password-strength.js',
   '/js/ui/scroll-to-top.js',
   '/js/ui/sound.js',
+  '/js/ui/tutorial.js',
   '/views/home.html',
   '/views/draw.html',
   '/views/history.html',

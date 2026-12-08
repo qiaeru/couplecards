@@ -117,6 +117,9 @@ export async function mount() {
     on('state:banned-changed', refreshHomeCounts),
     on('i18n:change', refreshHomeCounts),
   ];
+
+  // First visit only: the guided tour that replaced the old Rules page.
+  import('../../ui/tutorial.js').then(({ maybeStartTutorial }) => maybeStartTutorial());
 }
 
 export function unmount() {

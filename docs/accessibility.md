@@ -7,14 +7,14 @@ Audience: maintainers and contributors. This page summarizes what the app implem
 - Meet WCAG 2.1 AA contrast ratios for text and interactive elements.
 - Guarantee full keyboard operability. No screen in the app relies on a mouse-only interaction path.
 - Respect `prefers-reduced-motion` by disabling the 3D tilt, the gold-dust and ember particles, the card levitation, the screen transitions, and every other decorative animation.
-- The app ships a single dark theme by design; there is no light variant, and `prefers-color-scheme` is intentionally not consulted. The global `color-scheme: dark` declaration keeps native form controls and scrollbars consistent with it.
+- Dark is the default theme. Settings also offers Light and Auto, which follows `prefers-color-scheme`. The choice sets `data-theme` on `<html>` before the first paint (`js/theme-boot.js`), and from there `color-scheme`, which the `light-dark()` tokens of `themes.css` follow, along with native form controls and scrollbars. Text tokens keep at least 4.5:1 in both themes; the accent pink gets a darker `--accent-text` for text on the light page. The draw screen stays dark in both.
 - Announce important state changes to screen readers through `aria-live` regions.
 
 ## Implementation notes
 
 ### Global
 
-The `<html lang>` attribute is updated whenever the i18n locale changes, and the new locale's native name is pushed to a shared `#screen-announce` live region so screen-reader users hear feedback after picking a language. The Collection search pushes its result count to the same region, since the grid rebuild is otherwise silent. Every interactive control is focusable and exposes a visible ring through `:focus-visible`. The first tab stop on both the SPA shell and the admin page is a "Skip to main content" link: on the SPA it moves focus to `<main id="main-content" tabindex="-1">` (and focus is moved to that same element after every route change so the new view is announced to screen readers), on admin it jumps past the tablist to the default users panel. Toasts, card announcements, and the empty-pile notice on Home live in `role="status"` regions. A toast that carries an action (Undo) has no timer: it stays until the user acts on it, closes it, or leaves the screen. `prefers-reduced-motion` disables decorative animations including the parallax card tilt.
+The `<html lang>` attribute is updated whenever the i18n locale changes, and the new locale's native name is pushed to a shared `#screen-announce` live region so screen-reader users hear feedback after picking a language. The Collection search pushes its result count to the same region, since the grid rebuild is otherwise silent. Every interactive control is focusable and exposes a visible ring through `:focus-visible`. The first tab stop on both the SPA shell and the admin page is a "Skip to main content" link: on the SPA it moves focus to `<main id="main-content" tabindex="-1">` (and focus is moved to that same element after every route change so the new view is announced to screen readers), on admin it jumps past the tablist to the default users panel. Toasts, card announcements, and the empty-pile notice on Home live in `role="status"` regions. A toast that carries an action (Undo) has no timer: it stays until the user acts on it, closes it, or leaves the screen. Any toast can also be swiped sideways to dismiss it. `prefers-reduced-motion` disables decorative animations including the parallax card tilt.
 
 ### Forms
 
@@ -43,7 +43,7 @@ No automated accessibility tooling ships with the repo; contributor tooling is k
 - `/#/history`
 - `/#/collection`
 - `/#/settings`
-- `/#/rules`
+- the guided tour (Rules in the navigation)
 - `/login.html` (both the login and forced-change stages)
 - `/admin.html` (each tab)
 

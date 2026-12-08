@@ -33,14 +33,23 @@ function createIcon(
   slug,
   left,
   top,
-  { maxSize, minSize, nearOpacity, farOpacity, centered = false },
+  {
+    maxSize,
+    minSize,
+    nearOpacity,
+    farOpacity,
+    centered = false,
+    depth: givenDepth,
+    curve = 1,
+    maxBlur = 3.5,
+  },
 ) {
   const item = document.createElement('span');
   item.className = 'floating-icon';
 
-  const depth = Math.random();
-  const size = Math.round(maxSize - depth * (maxSize - minSize));
-  const blur = (depth * 3.5).toFixed(2);
+  const depth = givenDepth ?? Math.random();
+  const size = Math.round(minSize + Math.pow(1 - depth, curve) * (maxSize - minSize));
+  const blur = (depth * maxBlur).toFixed(2);
   const baseOpacity = (nearOpacity - depth * (nearOpacity - farOpacity)).toFixed(2);
   const duration = 14 + depth * 20;
   const delay = -Math.random() * duration;
@@ -204,17 +213,26 @@ export function mountSideBackground(perSide = 6) {
   };
   const points = spreadPoints(perSide * 2, sample, gap);
 
+  // Depths spread on purpose instead of random: every screen keeps some near
+  // (large, sharp) icons and some far (small, blurred) ones.
+  const depthCount = perSide * 2;
+  const depths = Array.from({ length: depthCount }, (_, i) => (i + Math.random()) / depthCount);
+  depths.sort(() => Math.random() - 0.5);
+
   const items = [];
   for (const side of ['left', 'right']) {
     const band = document.createElement('div');
     band.className = `floating-band floating-band-${side}`;
     for (const { x: left, y: top } of points.filter((pt) => pt.side === side)) {
       const item = createIcon(slugs[items.length % slugs.length], left, top, {
-        maxSize: 120,
-        minSize: 50,
+        maxSize: 208,
+        minSize: 68,
         nearOpacity: 0.24,
         farOpacity: 0.08,
         centered: true,
+        depth: depths[items.length],
+        curve: 1.6,
+        maxBlur: 12,
       });
       band.appendChild(item);
       items.push(item);

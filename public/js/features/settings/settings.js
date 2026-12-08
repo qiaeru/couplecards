@@ -10,6 +10,8 @@ import {
   triggerInstall,
   toast,
   showConfirm,
+  getTheme,
+  setTheme,
   withModal,
 } from '../../ui/shell.js';
 import {
@@ -56,6 +58,14 @@ export async function mount() {
       try {
         await setPreferences({ locale: langSelect.value });
       } catch {}
+    });
+  }
+
+  const current = getTheme();
+  for (const radio of document.querySelectorAll('input[name="theme"]')) {
+    radio.checked = radio.value === current;
+    radio.addEventListener('change', () => {
+      if (radio.checked) setTheme(radio.value);
     });
   }
 

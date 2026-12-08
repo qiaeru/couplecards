@@ -28,7 +28,7 @@
   bottom: 0;
   border-top: 1px solid var(--surface-border);
   background-image: var(--tile-surface);
-  background-color: color-mix(in srgb, var(--ink) 88%, transparent);
+  background-color: color-mix(in srgb, var(--chrome) 88%, transparent);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   font-size: var(--text-xs);
@@ -125,7 +125,7 @@
 @media (hover: hover) {
   .app-bottom-nav a:hover {
     color: var(--text);
-    background-color: color-mix(in srgb, white 5%, transparent);
+    background-color: color-mix(in srgb, var(--wash) 5%, transparent);
   }
   .app-bottom-nav a:hover .nav-icon {
     transform: translateY(-2px);
@@ -136,7 +136,7 @@
 }
 
 .app-bottom-nav a[aria-current="page"] {
-  color: var(--accent);
+  color: var(--accent-text);
   background: radial-gradient(
     ellipse 70% 110% at 50% 0%,
     color-mix(in srgb, var(--accent) 10%, transparent),
@@ -183,7 +183,7 @@
   font-weight: 600;
   color: var(--text);
   background-image: var(--tile-surface);
-  background-color: color-mix(in srgb, var(--ink) 92%, transparent);
+  background-color: color-mix(in srgb, var(--chrome) 92%, transparent);
   border: 1px solid var(--surface-border);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);

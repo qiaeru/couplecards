@@ -6,9 +6,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- A light theme, and an automatic one that follows the system, in Settings. Dark stays the default, and the draw screen stays dark in every theme.
+- The Rules page becomes a short guided tour: the screen dims and each part of the app lights up in turn with a word of explanation. It opens on the first visit and again from Rules.
+- A toast can be swiped left or right to dismiss it.
+
 ### Changed
 
 - Returning a card to the pile no longer offers Undo, since nothing changed that needs undoing. Banning keeps it.
+- The emojis floating beside the piles are bigger, vary more in size, and blur with distance.
+- On a phone, the two piles share the free height evenly instead of sitting close together in the middle.
+
+### Fixed
+
+- The "Ban" and "Return to the pile" labels no longer bob up and down while a revealed card is held to one side.
 
 ## [1.19.0] - 2026-12-07
 

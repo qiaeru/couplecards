@@ -6,13 +6,20 @@
 
 :root {
   /* Page and surfaces. The tiles are glass over the page gradient. */
-  --bg-0: #0f0820;
-  --bg-1: #1a0f35;
-  --bg-2: #2a1450;
+  /* Theme-dependent tokens read light-dark(light, dark): the color-scheme set
+     on :root by data-theme picks the side (see the end of this block). The
+     cards, piles, foil and gold stay the same in both themes. */
+  --bg-0: light-dark(#fff4f7, #0f0820);
+  --bg-1: light-dark(#f5e4f0, #1a0f35);
+  --bg-2: light-dark(#f0d3e6, #2a1450);
   --ink: #140a24;
-  --surface: rgba(50, 30, 84, 0.72);
-  --surface-solid: #261447;
-  --surface-border: rgba(255, 255, 255, 0.16);
+  --surface: light-dark(rgba(255, 255, 255, 0.7), rgba(50, 30, 84, 0.72));
+  --surface-solid: light-dark(#fffafc, #261447);
+  --surface-border: light-dark(rgba(43, 22, 56, 0.12), rgba(255, 255, 255, 0.16));
+  /* Floating chrome (navigation, toasts, banners), and the washes and
+     hairlines drawn over the page: light on dark, dark on light. */
+  --chrome: light-dark(#fff9fc, #140a24);
+  --wash: light-dark(#2b1638, #ffffff);
   /* Parchment wash shared by every tile: image layers only, so each consumer
      picks its own base color. */
   --tile-surface:
@@ -27,11 +34,13 @@
       color-mix(in srgb, white 1.5%, transparent)
     );
 
-  --text: #f7f2ff;
-  --text-soft: #d2c6ef;
-  --text-muted: #a89dcc;
+  --text: light-dark(#2b1638, #f7f2ff);
+  --text-soft: light-dark(#574068, #d2c6ef);
+  --text-muted: light-dark(#7a6390, #a89dcc);
 
   --accent: #ec5a9e;
+  /* The accent as text: the fill pink is under 4.5:1 on the light page. */
+  --accent-text: light-dark(#c2357a, #ec5a9e);
   --accent-2: #f49cc5;
   --accent-contrast: #1a0730;
   --violet: #9b7aff;
@@ -43,10 +52,10 @@
   --outdoor-2: #9b7aff;
   --outdoor-glow: rgba(130, 160, 255, 0.55);
 
-  --danger: #ff6677;
-  --danger-bright: #ff6680;
+  --danger: light-dark(#cc3350, #ff6677);
+  --danger-bright: light-dark(#cc3350, #ff6680);
   --success: #2fcf8a;
-  --success-bright: #4ee09a;
+  --success-bright: light-dark(#16875a, #4ee09a);
   --warning: #ffb050;
   --warning-text: #ffd089;
 
@@ -89,9 +98,9 @@
   /* The developer lockup in the auth footer mirrors qiaeru.com. */
   --qiaeru-blob: #e3a282;
 
-  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
-  --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.55);
+  --shadow-sm: 0 2px 10px light-dark(rgba(60, 20, 80, 0.1), rgba(0, 0, 0, 0.3));
+  --shadow-md: 0 8px 24px light-dark(rgba(60, 20, 80, 0.14), rgba(0, 0, 0, 0.45));
+  --shadow-lg: 0 20px 50px light-dark(rgba(60, 20, 80, 0.18), rgba(0, 0, 0, 0.55));
   --shadow-color-pink: 0 14px 40px rgba(236, 90, 158, 0.35);
 
   --radius-sm: 12px;
@@ -126,4 +135,13 @@
   --nav-height: 76px;
 
   color-scheme: dark;
+}
+
+/* Dark is the app's own look and the default; js/theme-boot.js sets
+   data-theme before the first paint from the choice saved in Settings. */
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="system"] {
+  color-scheme: light dark;
 }

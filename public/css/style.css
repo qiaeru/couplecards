@@ -188,12 +188,16 @@ body::before {
   animation:
     float-y var(--duration, 22s) ease-in-out infinite,
     float-fade var(--duration, 22s) ease-in-out infinite;
-  filter: blur(var(--blur, 0.3px));
   transition: opacity 0.3s ease;
   will-change: transform, opacity;
 }
+/* The blur sits on the static img, not on the animated span: a filter on the
+   animated element is re-applied by the compositor every frame, while a blur
+   on the img is rasterized once. --blur is in px of the full-size icon, so
+   --icon-scale shrinks it along with the art. */
 .floating-icon > img {
   display: block;
+  filter: blur(calc(var(--blur, 0.3px) * var(--icon-scale, 1)));
   transform: translate3d(var(--repel-x, 0), var(--repel-y, 0), 0);
   transition: transform 0.25s var(--ease-out);
 }
@@ -255,8 +259,8 @@ body::before {
   }
 }
 /* Phones: only home has room, in the strips beside the stacked piles (at most
-   186 px wide, see .piles). Half the icons, fainter, and no blur, which costs
-   a phone GPU on every frame. */
+   186 px wide, see .piles). Half the icons, fainter; the depth blur stays
+   affordable because it lives on the static img, rasterized once. */
 @media (width < 540px) {
   body:has(#view .piles) .floating-sides {
     display: block;
@@ -264,9 +268,6 @@ body::before {
   }
   .floating-band {
     width: calc(50% - 105px);
-  }
-  .floating-band .floating-icon {
-    filter: none;
   }
   /* The first icons of a band are already spread (see spreadPoints in
      floating-bg.js), so keep those rather than every other one. */
@@ -410,7 +411,7 @@ body::before {
   font-size: clamp(var(--icon-sm), 7vw, var(--icon-md));
   font-weight: 400;
   letter-spacing: -0.025em;
-  color: var(--accent);
+  color: var(--accent-text);
   font-optical-sizing: auto;
   font-variation-settings:
     "SOFT" 100,
@@ -654,7 +655,7 @@ body::before {
   grid-template-columns: 1fr;
   gap: 24px;
   flex: 1;
-  align-content: center;
+  align-content: space-evenly;
   padding: 8px 0;
   max-width: 186px;
   margin: 0 auto;
@@ -1136,7 +1137,7 @@ body::before {
   gap: 10px;
 }
 .setting-select {
-  background: color-mix(in srgb, white 8%, transparent);
+  background: color-mix(in srgb, var(--wash) 8%, transparent);
   color: var(--text);
   border: 1px solid var(--surface-border);
   padding: 7px 10px;
@@ -1205,6 +1206,46 @@ body::before {
   font-weight: 500;
 }
 
+.segmented {
+  display: inline-flex;
+  flex-shrink: 0;
+  padding: 3px;
+  gap: 2px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--wash) 8%, transparent);
+  border: 1px solid var(--surface-border);
+}
+.segmented label {
+  position: relative;
+  cursor: pointer;
+}
+.segmented input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.segmented span {
+  display: block;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-soft);
+  transition:
+    background-color 0.18s var(--ease-out),
+    color 0.18s var(--ease-out);
+}
+.segmented input:checked + span {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: var(--accent-contrast);
+}
+.segmented input:focus-visible + span {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 .switch {
   position: relative;
   display: inline-block;
@@ -1230,7 +1271,7 @@ body::before {
 .slider {
   position: absolute;
   inset: 0;
-  background: color-mix(in srgb, white 15%, transparent);
+  background: color-mix(in srgb, var(--wash) 15%, transparent);
   border-radius: 999px;
   pointer-events: none;
   transition: background 0.2s;
@@ -1348,7 +1389,7 @@ body::before {
   width: max-content;
   margin: 0 auto;
   background-image: var(--tile-surface);
-  background-color: color-mix(in srgb, var(--ink) 92%, transparent);
+  background-color: color-mix(in srgb, var(--chrome) 92%, transparent);
   color: var(--text);
   border: 1px solid var(--surface-border);
   backdrop-filter: blur(10px);
@@ -1362,6 +1403,10 @@ body::before {
     var(--shadow-lg);
   z-index: 1000;
   animation: toast-in 0.22s var(--ease-out);
+  /* Horizontal swipes dismiss the toast (bindToastSwipe in shell.js); keep
+     vertical scrolling and text selection away from the drag. */
+  touch-action: pan-y;
+  user-select: none;
   max-width: calc(100% - 24px);
   text-align: center;
   display: inline-flex;
@@ -1402,12 +1447,27 @@ body::before {
     transform: translateY(12px);
   }
 }
+/* Swipe dismissal (shell.js): --swipe-from-x/-o carry the release position
+   into the keyframes so the slide starts where the finger let go. */
+.toast.swipe-leaving {
+  animation: toast-swipe-out 0.18s var(--ease-out) forwards;
+}
+@keyframes toast-swipe-out {
+  from {
+    transform: translateX(var(--swipe-from-x, 0px));
+    opacity: var(--swipe-from-o, 1);
+  }
+  to {
+    transform: translateX(calc(var(--swipe-x, 1) * 120%));
+    opacity: 0;
+  }
+}
 
 .toast-action {
   appearance: none;
   background: transparent;
   border: none;
-  color: var(--accent);
+  color: var(--accent-text);
   font-family: inherit;
   font-size: var(--text-sm);
   font-weight: 700;
@@ -1673,7 +1733,7 @@ body::before {
   gap: 12px;
   padding: 10px 10px 10px 18px;
   background-image: var(--tile-surface);
-  background-color: color-mix(in srgb, var(--ink) 92%, transparent);
+  background-color: color-mix(in srgb, var(--chrome) 92%, transparent);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border: 1px solid var(--surface-border);
@@ -1707,7 +1767,7 @@ body::before {
 .collection-search input,
 .admin-search input {
   width: 100%;
-  background-color: color-mix(in srgb, white 6%, transparent);
+  background-color: color-mix(in srgb, var(--wash) 6%, transparent);
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff80' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='11' cy='11' r='8'/><line x1='21' y1='21' x2='16.65' y2='16.65'/></svg>");
   background-repeat: no-repeat;
   background-position: 14px center;
@@ -1753,7 +1813,7 @@ body::before {
 .card-form textarea,
 .card-form select,
 .auth-form input {
-  background: color-mix(in srgb, white 6%, transparent);
+  background: color-mix(in srgb, var(--wash) 6%, transparent);
   border: 1px solid var(--surface-border);
   color: var(--text);
   padding: 10px 12px;
@@ -1861,7 +1921,7 @@ select option:hover {
 }
 .pw-strength-bar {
   height: 6px;
-  background: color-mix(in srgb, white 8%, transparent);
+  background: color-mix(in srgb, var(--wash) 8%, transparent);
   border-radius: 999px;
   overflow: hidden;
 }
@@ -1960,7 +2020,8 @@ select option:hover {
   .update-banner {
     animation: none;
   }
-  .toast.leaving {
+  .toast.leaving,
+  .toast.swipe-leaving {
     animation: none;
     opacity: 0;
   }

@@ -47,6 +47,108 @@ export function setSoundsEnabled(on) {
   } catch {}
 }
 
+// Swipe a toast left or right to dismiss it, as in most mobile apps. Bound
+// once on the single #toast element: repeated toast() calls repaint it and
+// must not stack listeners.
+let toastSwipeBound = false;
+function bindToastSwipe(el) {
+  let pointerId = null;
+  let dragging = false;
+  let startX = 0;
+  let startY = 0;
+  let dx = 0;
+  let samples = [];
+
+  el.addEventListener('pointerdown', (e) => {
+    // The Undo and close buttons keep their taps.
+    if (e.target.closest('button')) return;
+    pointerId = e.pointerId;
+    startX = e.clientX;
+    startY = e.clientY;
+    dx = 0;
+    dragging = false;
+    samples = [{ x: e.clientX, t: e.timeStamp }];
+    el.style.transition = '';
+    try {
+      el.setPointerCapture(e.pointerId);
+    } catch {}
+  });
+
+  el.addEventListener('pointermove', (e) => {
+    if (e.pointerId !== pointerId) return;
+    const moveX = e.clientX - startX;
+    const moveY = e.clientY - startY;
+    if (!dragging) {
+      // Only a clearly horizontal move takes the gesture: past 8 px and
+      // beating the vertical travel, or a tap stays a tap.
+      if (Math.abs(moveX) <= 8 || Math.abs(moveX) <= Math.abs(moveY)) return;
+      dragging = true;
+      // From here the swipe owns the toast: the auto-hide timer is cancelled
+      // and never restarted, so a dismissed toast stays dismissed.
+      clearTimeout(toast._timer);
+    }
+    samples.push({ x: e.clientX, t: e.timeStamp });
+    samples = samples.filter((s) => e.timeStamp - s.t < 120);
+    dx = moveX;
+    el.style.transform = `translateX(${dx}px)`;
+    el.style.opacity = String(Math.max(0.2, 1 - Math.abs(dx) / 240));
+  });
+
+  const release = (e) => {
+    if (e.pointerId !== pointerId) return;
+    pointerId = null;
+    const wasDragging = dragging;
+    const recent = samples;
+    samples = [];
+    dragging = false;
+    if (!wasDragging) return;
+    const first = recent[0];
+    const last = recent[recent.length - 1];
+    const velocity =
+      first && last && last.t > first.t ? (last.x - first.x) / (last.t - first.t) : 0;
+    if (Math.abs(dx) <= 72 && Math.abs(velocity) <= 0.5) {
+      el.style.transition = 'transform 0.18s var(--ease-out), opacity 0.18s var(--ease-out)';
+      el.style.transform = '';
+      el.style.opacity = '';
+      return;
+    }
+    // Dismiss: hand the release position to the swipe-out keyframes so the
+    // slide starts where the finger let go, then run the shared dismissal.
+    el.style.setProperty('--swipe-from-x', `${dx}px`);
+    el.style.setProperty('--swipe-from-o', el.style.opacity || '1');
+    el.style.setProperty('--swipe-x', dx >= 0 ? '1' : '-1');
+    el.style.transition = '';
+    el.style.transform = '';
+    el.style.opacity = '';
+    toast._current('swipe-leaving', 180);
+    toast._dismiss = null;
+  };
+
+  el.addEventListener('pointerup', release);
+  el.addEventListener('pointercancel', release);
+}
+
+// The theme is read before the first paint by js/theme-boot.js, which uses
+// the same key and the same default.
+const THEME_KEY = 'couplecards.theme';
+const THEMES = ['dark', 'light', 'system'];
+
+export function getTheme() {
+  try {
+    const stored = localStorage.getItem(THEME_KEY);
+    if (THEMES.includes(stored)) return stored;
+  } catch {}
+  return 'dark';
+}
+
+export function setTheme(theme) {
+  if (!THEMES.includes(theme)) return;
+  document.documentElement.dataset.theme = theme;
+  try {
+    localStorage.setItem(THEME_KEY, theme);
+  } catch {}
+}
+
 // Optional `action` is { label, onClick } and renders a trailing button;
 // clicking it dismisses the toast and invokes onClick. A toast with an action
 // has no timer: it stays until the user reacts, closes it, or another toast
@@ -56,17 +158,32 @@ export function toast(message, options = {}) {
   if (!el) return;
   clearTimeout(toast._timer);
   clearTimeout(toast._hideTimer);
-  el.classList.remove('leaving');
+  el.classList.remove('leaving', 'swipe-leaving');
+  el.style.transition = '';
+  el.style.transform = '';
+  el.style.opacity = '';
   // Animated dismissal; the timeout (not animationend) hides the element so
   // reduced motion, where the animation is disabled, still ends hidden.
-  const dismiss = () => {
+  const dismiss = (exitClass = 'leaving', hideDelay = 200) => {
     clearTimeout(toast._timer);
-    el.classList.add('leaving');
+    el.classList.add(exitClass);
     toast._hideTimer = setTimeout(() => {
       el.hidden = true;
-      el.classList.remove('leaving');
-    }, 200);
+      el.classList.remove('leaving', 'swipe-leaving');
+      el.style.transform = '';
+      el.style.opacity = '';
+      el.style.removeProperty('--swipe-from-x');
+      el.style.removeProperty('--swipe-from-o');
+      el.style.removeProperty('--swipe-x');
+    }, hideDelay);
   };
+  // The swipe handler is bound once but the dismiss closure is fresh on every
+  // toast: keep the latest one reachable from there.
+  toast._current = dismiss;
+  if (!toastSwipeBound) {
+    toastSwipeBound = true;
+    bindToastSwipe(el);
+  }
   const action = options.action || null;
   const duration = options.duration ?? (action ? 0 : 1800);
   el.replaceChildren(document.createTextNode(message));
@@ -98,7 +215,7 @@ export function toast(message, options = {}) {
     >
       <path d="M6 6l12 12M18 6L6 18" />
     </svg>`;
-    close.addEventListener('click', dismiss);
+    close.addEventListener('click', () => dismiss());
     el.appendChild(close);
   }
   el.hidden = false;
