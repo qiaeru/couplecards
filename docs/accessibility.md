@@ -7,7 +7,7 @@ Audience: maintainers and contributors. This page summarizes what the app implem
 - Meet WCAG 2.1 AA contrast ratios for text and interactive elements.
 - Guarantee full keyboard operability. No screen in the app relies on a mouse-only interaction path.
 - Respect `prefers-reduced-motion` by disabling the 3D tilt, the gold-dust and ember particles, the card levitation, the screen transitions, and every other decorative animation.
-- Dark is the default theme. Settings also offers Light and Auto, which follows `prefers-color-scheme`. The choice sets `data-theme` on `<html>` before the first paint (`js/theme-boot.js`), and from there `color-scheme`, which the `light-dark()` tokens of `themes.css` follow, along with native form controls and scrollbars. Text tokens keep at least 4.5:1 in both themes; the accent pink gets a darker `--accent-text` for text on the light page. The draw screen stays dark in both.
+- Auto is the default theme: it follows `prefers-color-scheme`. Settings also offers Light and Dark. The choice sets `data-theme` on `<html>` before the first paint (`js/theme-boot.js`), and from there `color-scheme`, which the `light-dark()` tokens of `themes.css` follow, along with native form controls and scrollbars. Text tokens keep at least 4.5:1 in both themes; the accent pink gets a darker `--accent-text` for text on the light page. The cards, the piles and the draw screen follow the theme too, with their own tokens (`--card-*`, `--shade`, `--pile-*`).
 - Announce important state changes to screen readers through `aria-live` regions.
 
 ## Implementation notes

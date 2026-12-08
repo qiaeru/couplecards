@@ -27,7 +27,7 @@ A hosted demo is available at **<https://couplecards.qiaeru.com/>**. Sign in wit
 - **Two piles.** The deck splits into a "Home" pile and an "Outdoor" pile. Tap a pile, the top card flips with a foil-shimmer reveal, and a swipe sends it back to the deck or bans it from future draws.
 - **Personal deck memory.** Each player gets their own history, their own ban list, and a low-pile warning when a stack runs thin. Banned cards can be restored with one tap. Drawing a second time from the same pile returns the previous card so the deck stays balanced.
 - **Accounts.** The built-in admin creates accounts for each player, or opens public registration so people sign up themselves from the login page. The admin also manages the shared card library (create, edit, ban, export, import, sync from JSON), sets the activity language, and can sweep away accounts left inactive for months. No third-party identity provider.
-- **Responsive PWA, five languages.** French, English, German, Italian, and Spanish all ship out of the box. Works on phone, tablet, and desktop with a dark theme (light and automatic ones too), a foil-and-glow visual language, full keyboard and screen-reader support, install-to-home-screen on iOS and Android, and offline use after the first load.
+- **Responsive PWA, five languages.** French, English, German, Italian, and Spanish all ship out of the box. Works on phone, tablet, and desktop with light and dark themes that follow the device by default, a foil-and-glow visual language, full keyboard and screen-reader support, install-to-home-screen on iOS and Android, and offline use after the first load.
 
 ### Under the hood
 

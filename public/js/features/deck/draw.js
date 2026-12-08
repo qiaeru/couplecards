@@ -17,7 +17,7 @@ import { createEmojiImg } from '../../ui/emoji.js';
 import { t } from '../../core/i18n.js';
 import { on } from '../../core/events.js';
 import { CONFIG } from '../../config.js';
-import { vibrate, requestWakeLock, releaseWakeLock, toast } from '../../ui/shell.js';
+import { vibrate, requestWakeLock, releaseWakeLock, toast, isLightTheme } from '../../ui/shell.js';
 import { playDraw, playReveal, playBan, playReturn, playRedraw } from '../../ui/sound.js';
 import { navigate } from '../../core/router.js';
 import { refreshHomeCounts } from '../home/home.js';
@@ -37,12 +37,15 @@ const $ = (id) => document.getElementById(id);
 // shockwave + ember fallout replace the old white flash at landing, and a
 // thin ambient dust keeps drifting up while the revealed card floats.
 const DUST_COLORS = ['#ffe2ad', '#ffd3e4', '#fff3d6', '#ffcf8f', '#f7e6ff'];
+// The pale dust vanishes on the light page: deeper golds and pinks there.
+const DUST_COLORS_LIGHT = ['#f0b545', '#f08bb4', '#e9a23b', '#d68fd6', '#f5c46a'];
 // Halve the particle counts on low-core phones; the choreography reads the
 // same, only the density changes.
 const DUST_DENSITY = (navigator.hardwareConcurrency || 8) <= 4 ? 0.5 : 1;
 
 function dustColor() {
-  return DUST_COLORS[Math.floor(Math.random() * DUST_COLORS.length)];
+  const colors = isLightTheme() ? DUST_COLORS_LIGHT : DUST_COLORS;
+  return colors[Math.floor(Math.random() * colors.length)];
 }
 
 function spawnFx(host, className, vars, lifetime) {

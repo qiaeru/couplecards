@@ -7,8 +7,7 @@
 :root {
   /* Page and surfaces. The tiles are glass over the page gradient. */
   /* Theme-dependent tokens read light-dark(light, dark): the color-scheme set
-     on :root by data-theme picks the side (see the end of this block). The
-     cards, piles, foil and gold stay the same in both themes. */
+     on :root by data-theme picks the side (see the end of this block). */
   --bg-0: light-dark(#fff4f7, #0f0820);
   --bg-1: light-dark(#f5e4f0, #1a0f35);
   --bg-2: light-dark(#f0d3e6, #2a1450);
@@ -54,33 +53,57 @@
 
   --danger: light-dark(#cc3350, #ff6677);
   --danger-bright: light-dark(#cc3350, #ff6680);
+  /* Fill behind dark text (the Ban button): the deeper light-theme red is
+     for text and fails under dark text. */
+  --danger-fill: #ff6677;
   --success: #2fcf8a;
   --success-bright: light-dark(#16875a, #4ee09a);
   --warning: #ffb050;
   --warning-text: #ffd089;
 
-  /* Gold: the card's own metal. */
+  /* Gold: the card's own metal. Glows use --gold in both themes; lines and
+     lettering on a card use --card-gold, deepened to old gold on the light
+     paper so they keep 4.5:1. */
   --gold: #ffd37a;
   --gold-pale: #ffe2ad;
-  --card-title: #fff7e2;
-  --card-text: #e8dcff;
+  --card-gold: light-dark(#8a5a10, #ffd37a);
+  --card-title: light-dark(#2b1638, #fff7e2);
+  --card-text: light-dark(#47305a, #e8dcff);
 
-  /* Card faces. */
-  --card-back-1: #3a1768;
-  --card-back-2: #1b0840;
-  --card-back-3: #2a0f50;
-  --card-front-1: #2d1560;
-  --card-front-2: #180838;
-  --card-front-3: #1f0d48;
-  --card-home-1: #5a1a3a;
-  --card-home-2: #2a0a28;
-  --card-home-3: #3e0f30;
-  --card-outdoor-1: #1c2d66;
-  --card-outdoor-2: #0c1236;
-  --card-outdoor-3: #181e50;
-  --card-foil-1: #2a1a4a;
-  --card-foil-2: #12082c;
-  --card-foil-3: #1a0f3a;
+  /* Card faces: candlelit velvet in the dark theme, ivory paper tinted by
+     the pile in the light one. */
+  --card-back-1: light-dark(#f8ecf6, #3a1768);
+  --card-back-2: light-dark(#ecdcf0, #1b0840);
+  --card-back-3: light-dark(#f2e3f2, #2a0f50);
+  --card-front-1: light-dark(#fffaf3, #2d1560);
+  --card-front-2: light-dark(#f7ece3, #180838);
+  --card-front-3: light-dark(#f9efe8, #1f0d48);
+  --card-home-1: light-dark(#fff4ec, #5a1a3a);
+  --card-home-2: light-dark(#fde6de, #2a0a28);
+  --card-home-3: light-dark(#fbe2e2, #3e0f30);
+  --card-outdoor-1: light-dark(#f3f4ff, #1c2d66);
+  --card-outdoor-2: light-dark(#e6e9fb, #0c1236);
+  --card-outdoor-3: light-dark(#ece6fb, #181e50);
+  --card-foil-1: light-dark(#fff8fd, #2a1a4a);
+  --card-foil-2: light-dark(#f2eaf9, #12082c);
+  --card-foil-3: light-dark(#f8f0ff, #1a0f3a);
+  /* Shadows and inner shading on cards and piles: black on the dark page, a
+     soft plum on the light one, where black reads as dirt. */
+  --shade: light-dark(rgba(107, 45, 92, 0.42), #000000);
+  /* The veil that turns the bright pile colors into tinted leather on the
+     dark page, or into a lighter sugar-paper on the light one. */
+  --pile-veil: light-dark(rgba(255, 255, 255, 0.5), #140a24);
+  --pile-ink: light-dark(#2b1638, #ffffff);
+  --pile-chip: light-dark(rgba(255, 255, 255, 0.62), rgba(0, 0, 0, 0.28));
+  --liner: light-dark(rgba(43, 22, 56, 0.3), rgba(255, 255, 255, 0.35));
+  /* The inner rim between the two gold lines of a card face. */
+  --card-rim: light-dark(rgba(255, 255, 255, 0.7), rgba(0, 0, 0, 0.55));
+  /* Undiscovered Collection tiles and the draw stage's edges. */
+  --locked: light-dark(#efdeeb, #140a24);
+  --locked-mark: light-dark(rgba(43, 22, 56, 0.55), rgba(255, 255, 255, 0.4));
+  --stage-edge: light-dark(#ecd2e3, #140a24);
+  /* Gold dust of the reveal: the pale gold vanishes on the light page. */
+  --dust: light-dark(#f0b545, #ffe2ad);
   --foil-1: #ff8aa3;
   --foil-2: #ffce8a;
   --foil-3: #fff0a3;
@@ -94,6 +117,10 @@
   --grain-size: 200px;
   /* Lighter still on the home piles, whose brighter faces show dark specks more. */
   --grain-soft: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='d'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.6 0 0 0 -0.22'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23d)'/%3E%3C/svg%3E");
+  /* The same grain, fainter, for the light paper: dark specks read as dust
+     on a pale face. */
+  --grain-light: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='d'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.3 0 0 0 -0.14'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23d)'/%3E%3C/svg%3E");
+  --grain-soft-light: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='d'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.22 0 0 0 -0.1'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23d)'/%3E%3C/svg%3E");
 
   /* The developer lockup in the auth footer mirrors qiaeru.com. */
   --qiaeru-blob: #e3a282;
@@ -137,11 +164,20 @@
   color-scheme: dark;
 }
 
-/* Dark is the app's own look and the default; js/theme-boot.js sets
-   data-theme before the first paint from the choice saved in Settings. */
+/* Auto (data-theme="system") is the default and follows the device;
+   js/theme-boot.js sets data-theme before the first paint from the choice
+   saved in Settings. Without the script, the page stays dark. */
 :root[data-theme="light"] {
   color-scheme: light;
+  --grain: var(--grain-light);
+  --grain-soft: var(--grain-soft-light);
 }
 :root[data-theme="system"] {
   color-scheme: light dark;
+}
+@media (prefers-color-scheme: light) {
+  :root[data-theme="system"] {
+    --grain: var(--grain-light);
+    --grain-soft: var(--grain-soft-light);
+  }
 }

@@ -1,7 +1,5 @@
 /* Draw screen: full-screen overlay */
 #screen-draw.screen {
-  /* The stage stays dark in both themes: the lights go down for the reveal. */
-  color-scheme: dark;
   max-width: none;
   padding: 0;
   margin: 0;
@@ -10,7 +8,7 @@
   background: radial-gradient(
     ellipse at center,
     color-mix(in srgb, var(--bg-2) 70%, transparent),
-    color-mix(in srgb, var(--ink) 98%, transparent)
+    color-mix(in srgb, var(--stage-edge) 98%, transparent)
   );
   z-index: 100;
   justify-content: center;
@@ -19,7 +17,6 @@
 }
 
 body:has(#screen-draw) .toast {
-  color-scheme: dark;
   top: calc(env(safe-area-inset-top, 0px) + 68px);
   bottom: auto;
 }
@@ -291,10 +288,10 @@ body:has(#screen-draw) .floating-sides {
   border-radius: 22px;
   overflow: hidden;
   box-shadow:
-    0 30px 60px color-mix(in srgb, black 60%, transparent),
-    0 0 0 1.5px color-mix(in srgb, var(--gold) 40%, transparent) inset,
-    0 0 0 4px color-mix(in srgb, black 55%, transparent) inset,
-    0 0 0 5.5px color-mix(in srgb, var(--gold) 60%, transparent) inset;
+    0 30px 60px color-mix(in srgb, var(--shade) 60%, transparent),
+    0 0 0 1.5px color-mix(in srgb, var(--card-gold) 40%, transparent) inset,
+    0 0 0 4px var(--card-rim) inset,
+    0 0 0 5.5px color-mix(in srgb, var(--card-gold) 60%, transparent) inset;
 }
 
 /* ===== CARD BACK ===== */
@@ -307,7 +304,7 @@ body:has(#screen-draw) .floating-sides {
       transparent 65%
     ),
     linear-gradient(145deg, var(--card-back-1) 0%, var(--card-back-2) 50%, var(--card-back-3) 100%);
-  color: var(--gold);
+  color: var(--card-gold);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -333,8 +330,8 @@ body:has(#screen-draw) .floating-sides {
     ),
     linear-gradient(
       145deg,
-      color-mix(in srgb, var(--ink) 48%, transparent),
-      color-mix(in srgb, var(--ink) 55%, transparent)
+      color-mix(in srgb, var(--pile-veil) 48%, transparent),
+      color-mix(in srgb, var(--pile-veil) 55%, transparent)
     ),
     linear-gradient(145deg, var(--home-1), var(--home-2));
 }
@@ -353,8 +350,8 @@ body:has(#screen-draw) .floating-sides {
     ),
     linear-gradient(
       145deg,
-      color-mix(in srgb, var(--ink) 52%, transparent),
-      color-mix(in srgb, var(--ink) 58%, transparent)
+      color-mix(in srgb, var(--pile-veil) 52%, transparent),
+      color-mix(in srgb, var(--pile-veil) 58%, transparent)
     ),
     linear-gradient(145deg, var(--outdoor-1), var(--outdoor-2));
 }
@@ -362,7 +359,7 @@ body:has(#screen-draw) .floating-sides {
   position: absolute;
   inset: 14px;
   /* Same liner as the top card of the home piles, which this face repeats. */
-  border: 1.5px dashed color-mix(in srgb, white 35%, transparent);
+  border: 1.5px dashed var(--liner);
   border-radius: 14px;
   display: flex;
   flex-direction: column;
@@ -373,7 +370,7 @@ body:has(#screen-draw) .floating-sides {
 .card-back-crest {
   font-size: var(--icon-xl);
   line-height: 1;
-  filter: drop-shadow(0 6px 14px color-mix(in srgb, black 30%, transparent));
+  filter: drop-shadow(0 6px 14px color-mix(in srgb, var(--shade) 30%, transparent));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -558,7 +555,7 @@ body:has(#screen-draw) .floating-sides {
 
 /* Golden "Rare" tag */
 .card-front.is-foil .card-pile-label {
-  color: var(--gold);
+  color: var(--card-gold);
   font-weight: 800;
   text-shadow: 0 0 10px color-mix(in srgb, var(--gold) 50%, transparent);
 }
@@ -576,10 +573,10 @@ body:has(#screen-draw) .floating-sides {
     linear-gradient(
       160deg,
       color-mix(in srgb, var(--gold-pale) 15%, transparent),
-      color-mix(in srgb, black 35%, transparent)
+      color-mix(in srgb, var(--shade) 35%, transparent)
     );
   box-shadow:
-    inset 0 2px 10px color-mix(in srgb, black 40%, transparent),
+    inset 0 2px 10px color-mix(in srgb, var(--shade) 40%, transparent),
     inset 0 0 0 1.5px color-mix(in srgb, var(--gold) 75%, transparent),
     0 0 24px color-mix(in srgb, var(--gold) 30%, transparent);
 }
@@ -588,7 +585,7 @@ body:has(#screen-draw) .floating-sides {
 .card-front.is-foil .card-title {
   color: var(--card-title);
   text-shadow:
-    0 1px 3px color-mix(in srgb, black 50%, transparent),
+    0 1px 3px color-mix(in srgb, var(--shade) 50%, transparent),
     0 0 16px color-mix(in srgb, var(--gold) 45%, transparent);
 }
 
@@ -733,10 +730,10 @@ body:has(#screen-draw) .floating-sides {
   padding: 18px 22px 16px;
   background: linear-gradient(
     180deg,
-    color-mix(in srgb, var(--gold) 4%, transparent),
+    color-mix(in srgb, var(--card-gold) 4%, transparent),
     transparent 25%,
     transparent 80%,
-    color-mix(in srgb, var(--gold) 4%, transparent)
+    color-mix(in srgb, var(--card-gold) 4%, transparent)
   );
 }
 .card-frame::before {
@@ -747,10 +744,10 @@ body:has(#screen-draw) .floating-sides {
   pointer-events: none;
   background: linear-gradient(
     180deg,
-    color-mix(in srgb, var(--gold) 45%, transparent),
-    color-mix(in srgb, var(--gold) 15%, transparent) 8%,
-    color-mix(in srgb, var(--gold) 10%, transparent) 92%,
-    color-mix(in srgb, var(--gold) 45%, transparent)
+    color-mix(in srgb, var(--card-gold) 45%, transparent),
+    color-mix(in srgb, var(--card-gold) 15%, transparent) 8%,
+    color-mix(in srgb, var(--card-gold) 10%, transparent) 92%,
+    color-mix(in srgb, var(--card-gold) 45%, transparent)
   );
   mask:
     linear-gradient(black, black) content-box,
@@ -766,7 +763,7 @@ body:has(#screen-draw) .floating-sides {
   font-weight: 700;
   letter-spacing: 0.32em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--card-gold);
   margin-bottom: 12px;
   text-shadow: 0 0 10px color-mix(in srgb, var(--gold) 40%, transparent);
 }
@@ -792,7 +789,7 @@ body:has(#screen-draw) .floating-sides {
     linear-gradient(
       160deg,
       color-mix(in srgb, white 8%, transparent),
-      color-mix(in srgb, black 25%, transparent)
+      color-mix(in srgb, var(--shade) 25%, transparent)
     );
   display: flex;
   align-items: center;
@@ -800,8 +797,8 @@ body:has(#screen-draw) .floating-sides {
   position: relative;
   overflow: hidden;
   box-shadow:
-    inset 0 2px 10px color-mix(in srgb, black 35%, transparent),
-    inset 0 0 0 1px color-mix(in srgb, var(--gold) 35%, transparent);
+    inset 0 2px 10px color-mix(in srgb, var(--shade) 35%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, var(--card-gold) 35%, transparent);
 }
 .card-art::before {
   content: "";
@@ -817,7 +814,7 @@ body:has(#screen-draw) .floating-sides {
 }
 .card-art-emoji {
   font-size: var(--icon-xl);
-  filter: drop-shadow(0 6px 14px color-mix(in srgb, black 50%, transparent));
+  filter: drop-shadow(0 6px 14px color-mix(in srgb, var(--shade) 50%, transparent));
   z-index: 1;
 }
 #screen-draw .card-flip.glow-home .card-art {
@@ -830,7 +827,7 @@ body:has(#screen-draw) .floating-sides {
     linear-gradient(
       160deg,
       color-mix(in srgb, var(--home-1) 20%, transparent),
-      color-mix(in srgb, black 25%, transparent)
+      color-mix(in srgb, var(--shade) 25%, transparent)
     );
 }
 #screen-draw .card-flip.glow-outdoor .card-art {
@@ -843,7 +840,7 @@ body:has(#screen-draw) .floating-sides {
     linear-gradient(
       160deg,
       color-mix(in srgb, var(--outdoor-1) 20%, transparent),
-      color-mix(in srgb, black 25%, transparent)
+      color-mix(in srgb, var(--shade) 25%, transparent)
     );
 }
 
@@ -858,7 +855,7 @@ body:has(#screen-draw) .floating-sides {
   color: var(--card-title);
   text-align: center;
   text-wrap: balance;
-  text-shadow: 0 1px 3px color-mix(in srgb, black 40%, transparent);
+  text-shadow: 0 1px 3px color-mix(in srgb, var(--shade) 40%, transparent);
   font-variation-settings: "opsz" 60;
 }
 
@@ -879,7 +876,7 @@ body:has(#screen-draw) .floating-sides {
   background: linear-gradient(
     90deg,
     transparent,
-    color-mix(in srgb, var(--gold) 55%, transparent),
+    color-mix(in srgb, var(--card-gold) 55%, transparent),
     transparent
   );
 }
@@ -910,7 +907,7 @@ body:has(#screen-draw) .floating-sides {
   margin-top: auto;
   padding-top: 10px;
   text-align: center;
-  color: color-mix(in srgb, var(--gold) 50%, transparent);
+  color: color-mix(in srgb, var(--card-gold) 50%, transparent);
   font-size: var(--text-xs);
   letter-spacing: 0.6em;
 }
@@ -1068,8 +1065,8 @@ body:has(#screen-draw) .floating-sides {
   width: var(--s, 4px);
   height: var(--s, 4px);
   border-radius: 50%;
-  background: var(--c, var(--gold-pale));
-  box-shadow: 0 0 8px var(--c, var(--gold-pale));
+  background: var(--c, var(--dust));
+  box-shadow: 0 0 8px var(--c, var(--dust));
   opacity: 0;
   filter: blur(var(--b, 0px));
   animation: mote-in var(--t, 1.4s) var(--ease-in) var(--d, 0s) forwards;
@@ -1128,8 +1125,8 @@ body:has(#screen-draw) .floating-sides {
   width: var(--s, 4px);
   height: var(--s, 4px);
   border-radius: 50%;
-  background: var(--c, var(--gold-pale));
-  box-shadow: 0 0 10px var(--c, var(--gold-pale));
+  background: var(--c, var(--dust));
+  box-shadow: 0 0 10px var(--c, var(--dust));
   opacity: 0;
   animation: ember var(--t, 2.4s) var(--ease-out) var(--d, 0s) forwards;
 }
@@ -1199,8 +1196,8 @@ body:has(#screen-draw) .floating-sides {
   width: var(--s, 3px);
   height: var(--s, 3px);
   border-radius: 50%;
-  background: var(--c, var(--gold-pale));
-  box-shadow: 0 0 6px var(--c, var(--gold-pale));
+  background: var(--c, var(--dust));
+  box-shadow: 0 0 6px var(--c, var(--dust));
   opacity: 0;
   filter: blur(var(--b, 0px));
   animation: drift var(--t, 5s) linear var(--d, 0s) forwards;
@@ -1230,7 +1227,11 @@ body:has(#screen-draw) .floating-sides {
   width: 68%;
   height: 22px;
   border-radius: 50%;
-  background: radial-gradient(ellipse, color-mix(in srgb, black 55%, transparent), transparent 70%);
+  background: radial-gradient(
+    ellipse,
+    color-mix(in srgb, var(--shade) 55%, transparent),
+    transparent 70%
+  );
   transform: translateX(-50%);
   opacity: 0;
   transition: opacity 0.6s;
@@ -1310,9 +1311,9 @@ body:has(#screen-draw) .floating-sides {
 
 .draw-actions #action-redraw {
   grid-column: 1 / -1;
-  background: color-mix(in srgb, white 10%, transparent);
+  background: color-mix(in srgb, var(--wash) 10%, transparent);
   color: var(--text);
-  border-color: color-mix(in srgb, white 18%, transparent);
+  border-color: color-mix(in srgb, var(--wash) 18%, transparent);
 }
 .draw-actions .btn {
   padding: 12px 14px;
@@ -1546,7 +1547,7 @@ body:has(#screen-draw) .floating-sides {
 }
 .collection-filters .chip {
   border: 1px solid var(--surface-border);
-  background: color-mix(in srgb, white 4%, transparent);
+  background: color-mix(in srgb, var(--wash) 4%, transparent);
   color: var(--text-soft);
   padding: 8px 14px;
   min-height: 36px;
@@ -1623,7 +1624,7 @@ body:has(#screen-draw) .floating-sides {
   width: 100%;
   height: 6px;
   border-radius: 999px;
-  background: color-mix(in srgb, white 8%, transparent);
+  background: color-mix(in srgb, var(--wash) 8%, transparent);
   overflow: hidden;
 }
 .collection-progress-fill {
@@ -1669,7 +1670,7 @@ body:has(#screen-draw) .floating-sides {
   aspect-ratio: 5 / 7;
   border-radius: 12px;
   isolation: isolate;
-  box-shadow: 0 4px 14px color-mix(in srgb, black 35%, transparent);
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--shade) 35%, transparent);
   transition:
     transform 0.18s ease,
     box-shadow 0.18s ease;
@@ -1683,7 +1684,7 @@ a.coll-tile {
 @media (hover: hover) {
   a.coll-tile:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 22px color-mix(in srgb, black 45%, transparent);
+    box-shadow: 0 8px 22px color-mix(in srgb, var(--shade) 45%, transparent);
   }
 }
 /* Tap feedback: the native highlight is disabled above, so give touch users
@@ -1792,8 +1793,8 @@ a.coll-tile:focus-visible {
   border-radius: inherit;
   background: radial-gradient(
     ellipse at center,
-    color-mix(in srgb, var(--ink) 85%, transparent),
-    color-mix(in srgb, var(--ink) 95%, transparent)
+    color-mix(in srgb, var(--locked) 85%, transparent),
+    color-mix(in srgb, var(--locked) 95%, transparent)
   );
   pointer-events: none;
   z-index: 0;
@@ -1807,7 +1808,7 @@ a.coll-tile:focus-visible {
   font-family: var(--font);
   font-size: var(--icon-md);
   font-weight: 700;
-  color: color-mix(in srgb, white 40%, transparent);
+  color: var(--locked-mark);
   z-index: 1;
 }
 
@@ -1918,14 +1919,14 @@ a.coll-tile:focus-visible {
     outline-offset: 1px;
     box-shadow:
       0 0 0 0 color-mix(in srgb, var(--gold) 0%, transparent),
-      0 4px 14px color-mix(in srgb, black 35%, transparent);
+      0 4px 14px color-mix(in srgb, var(--shade) 35%, transparent);
   }
   50% {
     outline: 2px solid color-mix(in srgb, var(--gold) 95%, transparent);
     outline-offset: 3px;
     box-shadow:
       0 0 18px 4px color-mix(in srgb, var(--gold) 55%, transparent),
-      0 4px 14px color-mix(in srgb, black 35%, transparent);
+      0 4px 14px color-mix(in srgb, var(--shade) 35%, transparent);
   }
 }
 

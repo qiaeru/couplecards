@@ -138,7 +138,15 @@ export function getTheme() {
     const stored = localStorage.getItem(THEME_KEY);
     if (THEMES.includes(stored)) return stored;
   } catch {}
-  return 'dark';
+  return 'system';
+}
+
+// Whether the light palette is showing right now (Auto follows the system).
+export function isLightTheme() {
+  const theme = document.documentElement.dataset.theme;
+  return (
+    theme === 'light' || (theme === 'system' && matchMedia('(prefers-color-scheme: light)').matches)
+  );
 }
 
 export function setTheme(theme) {

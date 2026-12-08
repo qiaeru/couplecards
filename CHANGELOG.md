@@ -6,6 +6,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+
+### Changed
+
+- The light theme now covers the cards, the piles, the draw screen and the card previews, which stayed dark until now.
+- The automatic theme, which follows the device, is the default. A theme already chosen in Settings is kept.
+- The browser bar takes the color of the theme.
+
+### Fixed
+
+- In the light theme, undiscovered Collection cards are no longer near black, and the Ban button text has enough contrast.
+
 ## [1.20.0] - 2026-12-08
 
 ### Added
