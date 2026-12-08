@@ -61,6 +61,7 @@ const SHELL = [
   '/js/ui/scroll-to-top.js',
   '/js/ui/sound.js',
   '/js/ui/tutorial.js',
+  '/js/ui/android-hint.js',
   '/views/home.html',
   '/views/draw.html',
   '/views/history.html',

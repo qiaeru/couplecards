@@ -78,6 +78,8 @@
   "home.pile.empty.allBanned": "La pioche « {{pile}} » est vide : toutes ses cartes sont bannies. Restaurez-en dans la Collection pour rejouer.",
   "home.pile.empty.noCards": "La pioche « {{pile}} » est vide : elle ne contient aucune carte. Demandez à l’administrateur d’en ajouter.",
   "home.pile.empty.restore": "Restaurer des cartes",
+  "home.androidApp": "Il existe aussi une appli Android. Elle fonctionne hors ligne sur un seul téléphone, sans ce compte ni son historique.",
+  "home.androidApp.action": "Voir",
   "draw.title": "Couplecards",
   "draw.action.ban": "Bannir",
   "draw.action.return": "Remettre dans la pioche",

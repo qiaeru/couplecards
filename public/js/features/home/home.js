@@ -119,7 +119,12 @@ export async function mount() {
   ];
 
   // First visit only: the guided tour that replaced the old Rules page.
-  import('../../ui/tutorial.js').then(({ maybeStartTutorial }) => maybeStartTutorial());
+  import('../../ui/tutorial.js').then(({ maybeStartTutorial }) => {
+    if (maybeStartTutorial()) return;
+    import('../../ui/android-hint.js').then(({ maybeSuggestAndroidApp }) =>
+      maybeSuggestAndroidApp(),
+    );
+  });
 }
 
 export function unmount() {

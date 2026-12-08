@@ -78,6 +78,8 @@
   "home.pile.empty.allBanned": "El montón «{{pile}}» está vacío: todas sus cartas están vetadas. Restaura algunas desde la Colección para volver a jugar.",
   "home.pile.empty.noCards": "El montón «{{pile}}» está vacío: no contiene ninguna carta. Pide al administrador que añada algunas.",
   "home.pile.empty.restore": "Restaurar cartas",
+  "home.androidApp": "También hay una app para Android. Funciona sin conexión en un solo móvil, sin esta cuenta ni su historial.",
+  "home.androidApp.action": "Ver",
   "draw.title": "Couplecards",
   "draw.action.ban": "Vetar",
   "draw.action.return": "Devolver al montón",

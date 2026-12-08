@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Added
 
 - Settings can replay the guided tour, which still opens on the first visit.
+- In an Android browser, Home mentions the Android app once, with a link to its download page.
 
 ### Changed
 

@@ -78,6 +78,8 @@
   "home.pile.empty.allBanned": "Il mazzo «{{pile}}» è vuoto: tutte le sue carte sono escluse. Ripristinane qualcuna dalla Collezione per rigiocare.",
   "home.pile.empty.noCards": "Il mazzo «{{pile}}» è vuoto: non contiene nessuna carta. Chiedi all'amministratore di aggiungerne.",
   "home.pile.empty.restore": "Ripristina le carte",
+  "home.androidApp": "Esiste anche un'app Android. Funziona offline su un solo telefono, senza questo account né la sua cronologia.",
+  "home.androidApp.action": "Vedi",
   "draw.title": "Couplecards",
   "draw.action.ban": "Escludi",
   "draw.action.return": "Rimetti nel mazzo",

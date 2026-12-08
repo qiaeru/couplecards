@@ -78,6 +78,8 @@
   "home.pile.empty.allBanned": "Der Stapel „{{pile}}“ ist leer: Alle seine Karten sind verbannt. Stelle einige aus der Sammlung wieder her, um weiterzuspielen.",
   "home.pile.empty.noCards": "Der Stapel „{{pile}}“ ist leer: Er enthält überhaupt keine Karte. Frag den Administrator nach neuen Karten.",
   "home.pile.empty.restore": "Karten wiederherstellen",
+  "home.androidApp": "Es gibt auch eine Android-App. Sie läuft offline auf einem Handy, ohne dieses Konto und seinen Verlauf.",
+  "home.androidApp.action": "Ansehen",
   "draw.title": "Couplecards",
   "draw.action.ban": "Verbannen",
   "draw.action.return": "Auf den Stapel zurücklegen",
