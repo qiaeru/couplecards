@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
-// App chrome: toast, modal dialogs, vibration preference, inactivity timer,
-// PWA install prompt, service worker registration and update banner.
+// App chrome: toast, modal dialogs, vibration preference, theme, PWA install
+// prompt, service worker registration, and the update and sync banners.
 
 import { t } from '../core/i18n.js';
 import { on } from '../core/events.js';
