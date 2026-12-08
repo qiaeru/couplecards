@@ -177,7 +177,9 @@ function renderOrReport(options) {
 
 export function startRouter() {
   window.addEventListener('hashchange', () => renderOrReport());
-  if (!location.hash) {
+  // An unknown hash (a stale bookmark, a #fragment) would leave the view
+  // empty: start from Home instead.
+  if (!location.hash || !features.has(parsePath().segment)) {
     location.replace('#/home');
   } else {
     renderOrReport();

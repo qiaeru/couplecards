@@ -101,8 +101,9 @@ export async function mount() {
       if (!btn.isConnected) return;
       btn.classList.add('launching');
       const pile = btn.dataset.pile;
+      // The class stays on until Home unmounts: removed before navigate, it
+      // would snap the pile back into view for the screen transition.
       pileLaunchTimer = setTimeout(() => {
-        btn.classList.remove('launching');
         pileLaunching = false;
         navigate('draw', { pile });
       }, CONFIG.pileLaunchDuration);

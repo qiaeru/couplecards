@@ -51,6 +51,12 @@ async function boot() {
   document.getElementById('app')?.removeAttribute('hidden');
 
   wireBottomNav();
+  // The hash belongs to the router: following the link's #main-content would
+  // leave the route, so the skip link only moves the focus.
+  document.querySelector('.skip-link')?.addEventListener('click', (event) => {
+    event.preventDefault();
+    document.getElementById('main-content')?.focus();
+  });
   if (user.isDemo) {
     const banner = document.getElementById('demo-banner');
     if (banner) banner.hidden = false;
