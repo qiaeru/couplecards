@@ -17,7 +17,7 @@ import { run as cssTokens } from './checks/css-tokens.mjs';
 const CHECKS = { locales, i18n, 'sw-shell': swShell, cards, references, 'css-tokens': cssTokens };
 
 const requested = process.argv.slice(2);
-const unknown = requested.filter((name) => !(name in CHECKS));
+const unknown = requested.filter((name) => !Object.hasOwn(CHECKS, name));
 if (unknown.length > 0) {
   console.error(`unknown check(s): ${unknown.join(', ')}`);
   console.error(`available: ${Object.keys(CHECKS).join(', ')}`);
