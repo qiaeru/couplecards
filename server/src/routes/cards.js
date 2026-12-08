@@ -166,7 +166,7 @@ export default async function cardRoutes(app) {
           INSERT INTO cards (id, pile, foil, emoji, sort_order)
           VALUES (?, ?, ?, ?, ?)
         `,
-          ).run(id, pile, foil ? 1 : 0, emoji ?? null, sortOrder ?? Date.now());
+          ).run(id, pile, foil ? 1 : 0, emoji, sortOrder ?? Date.now());
           writeTranslations(db, id, translations);
         })();
       } catch (err) {
@@ -223,7 +223,7 @@ export default async function cardRoutes(app) {
       }
       if (request.body.emoji !== undefined) {
         updates.push('emoji = ?');
-        args.push(request.body.emoji ?? null);
+        args.push(request.body.emoji);
       }
       if (request.body.sortOrder !== undefined) {
         updates.push('sort_order = ?');
