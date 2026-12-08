@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.21.0] - 2026-12-08
+
 ### Added
 
 - Settings can replay the guided tour, which still opens on the first visit.
