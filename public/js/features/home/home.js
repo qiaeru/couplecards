@@ -98,7 +98,9 @@ export async function mount() {
       await requestOrientationIfNeeded();
       // The user left Home while the module loaded or the motion permission
       // prompt was open: unmount already reset the launch, don't navigate.
-      if (!btn.isConnected) return;
+      // The router unmounts before it swaps the DOM, so the button can still
+      // be connected at that point.
+      if (!pileLaunching || !btn.isConnected) return;
       btn.classList.add('launching');
       const pile = btn.dataset.pile;
       // The class stays on until Home unmounts: removed before navigate, it
