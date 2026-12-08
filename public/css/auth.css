@@ -1,9 +1,5 @@
 /* SPDX-License-Identifier: MIT */
 
-body {
-  font-family: var(--font);
-}
-
 .auth-shell {
   position: relative;
   z-index: 1;
@@ -17,10 +13,6 @@ body {
 .auth-shell .auth-card {
   margin-top: auto;
   margin-bottom: auto;
-}
-
-.brand-title {
-  margin: 0;
 }
 
 .auth-card {

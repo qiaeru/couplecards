@@ -105,11 +105,9 @@ function repelFromPointer(items) {
         const force = (1 - dist / REPEL_RADIUS) * REPEL_MAX;
         el.style.setProperty('--repel-x', `${((dx / dist) * force).toFixed(1)}px`);
         el.style.setProperty('--repel-y', `${((dy / dist) * force).toFixed(1)}px`);
-        el.style.setProperty('--repel-opacity', '0.55');
       } else {
         el.style.setProperty('--repel-x', '0px');
         el.style.setProperty('--repel-y', '0px');
-        el.style.setProperty('--repel-opacity', '');
       }
     });
   };

@@ -4,7 +4,7 @@
   box-sizing: border-box;
 }
 
-/* Emojis Fluent UI rendus comme des glyphes inline */
+/* Fluent UI emoji rendered as inline glyphs */
 .emoji {
   display: inline-block;
   width: 1em;
@@ -184,11 +184,10 @@ body::before {
 }
 .floating-icon {
   position: absolute;
-  opacity: var(--repel-opacity, var(--base-opacity, 0.25));
+  opacity: var(--base-opacity, 0.25);
   animation:
-    float-y var(--duration, 22s) ease-in-out infinite,
-    float-fade var(--duration, 22s) ease-in-out infinite;
-  transition: opacity 0.3s ease;
+    float-y 22s ease-in-out infinite,
+    float-fade 22s ease-in-out infinite;
   will-change: transform, opacity;
 }
 /* The blur sits on the static img, not on the animated span: a filter on the
@@ -1294,88 +1293,6 @@ body::before {
 }
 .switch input:checked + .slider::before {
   transform: translateX(20px);
-}
-
-/* Rules view container: the parchment-like panel the user liked. Its
-   background and border have been promoted to a reusable custom property
-   (--tile-surface) so every tile across the app can adopt the same finish. */
-.manual {
-  max-width: 620px;
-  margin: 8px auto 0;
-  padding: 18px clamp(18px, 5vw, 36px);
-  background-image: var(--tile-surface);
-  background-color: var(--surface);
-  border: 1px solid var(--surface-border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-lg);
-  position: relative;
-  font-family: var(--font);
-  color: var(--text);
-  line-height: 1.5;
-  font-size: var(--text-base);
-  overflow: hidden;
-}
-
-.manual > p {
-  margin: 0 0 10px;
-}
-.manual > p:first-of-type {
-  margin-top: 0;
-}
-.manual > p:last-child {
-  margin-bottom: 0;
-}
-
-.manual-piles {
-  list-style: none;
-  padding: 0;
-  margin: 12px 0 0;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.manual-piles li {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-}
-.manual-piles li > span:last-child {
-  flex: 1;
-}
-.manual-piles .pile-badge {
-  flex-shrink: 0;
-  align-self: center;
-}
-
-.manual-choices {
-  padding-left: 22px;
-  margin: 6px 0 0;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.manual-divider {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  margin: 14px 0;
-}
-.manual-divider-rule {
-  flex: 1;
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    color-mix(in srgb, var(--gold) 30%, transparent),
-    transparent
-  );
-}
-.manual-divider-heart {
-  width: 16px;
-  height: 16px;
-  opacity: 0.75;
 }
 
 /* Toast: same dark-glass recipe as the other floating surfaces (update and

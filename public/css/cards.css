@@ -1170,7 +1170,7 @@ body:has(#screen-draw) .floating-sides {
   8% {
     opacity: 1;
     transform: scale(1.18);
-  } /* premier battement */
+  } /* first beat */
   18% {
     opacity: 0.7;
     transform: scale(1);
@@ -1178,7 +1178,7 @@ body:has(#screen-draw) .floating-sides {
   28% {
     opacity: 0.95;
     transform: scale(1.14);
-  } /* second battement */
+  } /* second beat */
   38% {
     opacity: 0.6;
     transform: scale(0.96);
@@ -1186,7 +1186,7 @@ body:has(#screen-draw) .floating-sides {
   100% {
     opacity: 0.55;
     transform: scale(0.92);
-  } /* repos */
+  } /* rest */
 }
 
 /* Thin ambient dust drifting up around the settled card. */
@@ -1416,12 +1416,6 @@ body:has(#screen-draw) .floating-sides {
   }
   .card-art {
     min-height: 0;
-  }
-  .card-art-emoji {
-    font-size: var(--icon-lg);
-  }
-  .card-title {
-    font-size: var(--text-md);
   }
   .card-description {
     font-size: var(--text-sm);
@@ -1699,7 +1693,8 @@ a.coll-tile:focus-visible {
 }
 
 /* Mini card front embedded in a tile: same markup as the draw screen, but
-   neutralised (no flip transform, scaled-down typography, no animations). */
+   neutralised (no flip transform, scaled-down typography, and no animation
+   but the slow heart slide of foil cards, see below). */
 .coll-tile .card-front {
   position: absolute;
   inset: 0;
@@ -1765,14 +1760,8 @@ a.coll-tile:focus-visible {
   padding-top: 2px;
 }
 @media (width >= 720px) {
-  .coll-tile .card-pile-label {
-    font-size: var(--text-xs);
-  }
   .coll-tile .card-art-emoji {
     font-size: var(--icon-md);
-  }
-  .coll-tile .card-title {
-    font-size: var(--text-xs);
   }
   .coll-tile .card-description {
     display: -webkit-box;
