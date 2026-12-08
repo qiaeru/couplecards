@@ -23,6 +23,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - The last step of the tour no longer shows a second navigation bar under the highlighted one.
 - In the light theme, undiscovered Collection cards are no longer near black, and the Ban button text has enough contrast.
+- In the light theme, the Couplecards wordmark takes the same pink as its heart again.
 
 ## [1.20.0] - 2026-12-08
 

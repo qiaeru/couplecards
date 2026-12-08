@@ -411,7 +411,9 @@ body::before {
   font-size: clamp(var(--icon-sm), 7vw, var(--icon-md));
   font-weight: 400;
   letter-spacing: -0.025em;
-  color: var(--accent-text);
+  /* The heart's own pink in both themes: a logotype is exempt from the
+     contrast minimum, and the darker text pink split it from its icon. */
+  color: var(--accent);
   font-optical-sizing: auto;
   font-variation-settings:
     "SOFT" 100,
