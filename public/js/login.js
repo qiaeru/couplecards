@@ -6,6 +6,7 @@ import {
   login,
   me,
   changePassword,
+  getCachedUser,
   getPasswordPolicy,
   registrationEnabled,
   redirectAfterAuth,
@@ -66,8 +67,8 @@ function showChangeStep(user, policy) {
     try {
       await changePassword($('change-current').value, next);
       unbind();
-      const refreshed = await me();
-      redirectAfterAuth(refreshed || user);
+      // changePassword() already reloaded the user.
+      redirectAfterAuth(getCachedUser() || user);
     } catch (err) {
       const code = err.code || 'generic';
       const field = code === 'INVALID_CREDENTIALS' ? 'change-current' : 'change-new';

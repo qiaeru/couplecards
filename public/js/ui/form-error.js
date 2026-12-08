@@ -23,5 +23,6 @@ export function applyFieldError(errorElId, fieldIds, code, extra = {}) {
   }
   const key = code.includes('.') ? code : `errors.${code}`;
   const fallback = t('errors.generic');
-  el.textContent = t(key, extra) === key ? fallback : t(key, extra);
+  const message = t(key, extra);
+  el.textContent = message === key ? fallback : message;
 }
