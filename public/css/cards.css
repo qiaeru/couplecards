@@ -20,13 +20,14 @@ body:has(#screen-draw) .toast {
   top: calc(env(safe-area-inset-top, 0px) + 68px);
   bottom: auto;
 }
-/* The overlay covers the bottom navigation, the scroll-to-top button and the
-   demo banner, but all three stay in the DOM: pull them out of the tab order
-   and the accessibility tree so a keyboard user cannot land on an invisible
-   control, and so the banner stops showing through the translucent stage. */
+/* The overlay covers the fixed chrome, which stays in the DOM: pull it out of
+   the tab order and the accessibility tree so a keyboard user cannot land on
+   an invisible control, and so the banners stop showing through the
+   translucent stage. */
 body:has(#screen-draw) .app-bottom-nav,
 body:has(#screen-draw) .scroll-to-top,
 body:has(#screen-draw) .demo-banner,
+body:has(#screen-draw) .sync-banner,
 body:has(#screen-draw) .floating-sides {
   visibility: hidden;
 }

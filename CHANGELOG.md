@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Fixed
 
+- In the light theme, the search fields show their magnifier icon, which was white on white.
+- In the light theme, the pile counter no longer ends its pop on a dark patch.
+- On narrow phones, the navigation icons take their smaller size as intended.
+- The sync banner no longer shows through the draw screen.
 - A server error while opening a page shows the localized error page instead of raw JSON.
 
 ## [1.21.0] - 2026-12-08

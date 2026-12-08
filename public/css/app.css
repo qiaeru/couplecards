@@ -96,6 +96,13 @@
   hyphens: manual;
   text-wrap: balance;
 }
+.app-bottom-nav a .nav-icon {
+  width: 26px;
+  height: 26px;
+  color: currentColor;
+  flex-shrink: 0;
+  transition: transform 0.18s ease;
+}
 /* Narrow phones: the longer locale labels (e.g. "Bannissements",
    "Verbannte Karten", "Cartas vetadas") need a smaller font and tighter
    gutters to fit the four-column grid without pushing into neighbours. */
@@ -114,13 +121,6 @@
     width: 24px;
     height: 24px;
   }
-}
-.app-bottom-nav a .nav-icon {
-  width: 26px;
-  height: 26px;
-  color: currentColor;
-  flex-shrink: 0;
-  transition: transform 0.18s ease;
 }
 @media (hover: hover) {
   .app-bottom-nav a:hover {

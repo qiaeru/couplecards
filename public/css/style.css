@@ -1012,7 +1012,6 @@ body::before {
   }
   100% {
     transform: scale(1);
-    background: color-mix(in srgb, black 28%, transparent);
   }
 }
 
@@ -1770,7 +1769,7 @@ body::before {
 .admin-search input {
   width: 100%;
   background-color: color-mix(in srgb, var(--wash) 6%, transparent);
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff80' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='11' cy='11' r='8'/><line x1='21' y1='21' x2='16.65' y2='16.65'/></svg>");
+  background-image: var(--search-icon);
   background-repeat: no-repeat;
   background-position: 14px center;
   background-size: 16px 16px;
