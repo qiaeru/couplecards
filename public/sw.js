@@ -153,7 +153,11 @@ async function cacheFirst(request) {
     const resp = await fetch(request);
     if (resp.ok) {
       const copy = resp.clone();
-      caches.open(VERSION).then((c) => c.put(request, copy));
+      // A full quota only loses the copy, not the response.
+      caches
+        .open(VERSION)
+        .then((c) => c.put(request, copy))
+        .catch(() => {});
     }
     return resp;
   } catch {
