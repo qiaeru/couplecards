@@ -15,7 +15,7 @@ export default fp(async function staticPlugin(app) {
     setHeaders(reply, path) {
       if (path.endsWith('.html')) {
         reply.header('Cache-Control', 'no-cache');
-      } else if (path.includes('/vendor/') || path.includes('/fonts/')) {
+      } else if (/[\\/](?:vendor|fonts)[\\/]/.test(path)) {
         reply.header('Cache-Control', 'public, max-age=31536000, immutable');
       } else {
         reply.header('Cache-Control', 'public, max-age=3600');
