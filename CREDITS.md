@@ -1,8 +1,8 @@
 # Credits
 
-Couplecards is released under the [MIT License](./LICENSE), its cards included. Every third-party asset and library it ships is open source. The full license texts of the bundled fonts and icons ship inside the app, in `app/src/main/assets/licenses/`.
+Couplecards is released under the [GNU General Public License, version 3 or later](./LICENSE), its cards included. Every third-party asset and library it ships is open source. The full license texts of the app, its font and its emoji ship inside the app, in `app/src/main/assets/licenses/`.
 
-## Fonts
+## Font
 
 - **Google Sans Flex.** Copyright © The Google Sans Flex Authors, licensed under the [SIL Open Font License 1.1](https://openfontlicense.org/). Source: <https://github.com/googlefonts/googlesans-flex>. Shipped as a variable font subset to Latin, with its weight, width, optical size and roundness axes. The optional `HVAR` table is removed because Android 8 spaces letters unevenly with it.
 

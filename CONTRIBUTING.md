@@ -59,6 +59,10 @@ The script needs `curl` and ImageMagick built with librsvg. When a card stops us
 
 Interface strings live in `app/src/main/res/values*/strings.xml`: English in `values/`, the others in `values-fr/`, `values-de/`, `values-it/` and `values-es/`. French is the reference wording, and every string must exist in all five files. The store listings in `fastlane/metadata/android/` follow the same five languages.
 
+## License
+
+Couplecards is under the [GNU General Public License, version 3 or later](./LICENSE), and so is what you contribute to it.
+
 ## Commits
 
-Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `docs:` and so on), in English, with one concern per commit. User-facing changes get a line under `[Unreleased]` in [CHANGELOG.md](./CHANGELOG.md).
+Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `docs:` and so on), in English, with one concern per commit. Changes that users will notice get a line under `[Unreleased]` in [CHANGELOG.md](./CHANGELOG.md).
