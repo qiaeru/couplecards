@@ -32,7 +32,7 @@ save() { adb shell "kill -USR1 \$(pidof $package)"; sleep 1.5; }
 
 launch() {
   adb shell am force-stop "$package"
-  adb shell am start -W -n "$package/.MainActivity" >/dev/null
+  adb shell am start -W -n "$package/.IconCouplecards" >/dev/null
   sleep 2
 }
 

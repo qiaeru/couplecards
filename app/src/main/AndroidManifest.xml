@@ -18,11 +18,9 @@
             android:name=".CouplecardsActivity"
             android:exported="false" />
 
-        <!-- One launcher entry per icon; Settings enables the chosen one. The
-             default keeps the activity name of earlier versions, so existing
-             home screen shortcuts still work. -->
+        <!-- One launcher entry per icon; Settings enables the chosen one. -->
         <activity-alias
-            android:name=".MainActivity"
+            android:name=".IconCouplecards"
             android:targetActivity=".CouplecardsActivity"
             android:enabled="true"
             android:exported="true"

@@ -9,7 +9,8 @@ import com.qiaeru.couplecards.state.PaletteChoice
 
 /**
  * The launcher icons, one activity alias each in the manifest. Android keeps
- * which alias is enabled, so the choice needs no storage of its own.
+ * which alias is enabled, so the choice needs no storage of its own. Home screen
+ * shortcuts point to an alias by name: never rename one.
  */
 internal enum class AppIconChoice(
   private val alias: String,
@@ -17,9 +18,7 @@ internal enum class AppIconChoice(
   @ColorRes val background: Int,
   @ColorRes val foreground: Int
 ) {
-  // Bears the name of the activity of earlier versions, so the shortcuts
-  // already on home screens keep working.
-  COUPLECARDS("MainActivity", PaletteChoice.COUPLECARDS, R.color.icon_couplecards_background, R.color.icon_couplecards_foreground),
+  COUPLECARDS("IconCouplecards", PaletteChoice.COUPLECARDS, R.color.icon_couplecards_background, R.color.icon_couplecards_foreground),
   SUNSET("IconSunset", PaletteChoice.SUNSET, R.color.icon_sunset_background, R.color.icon_sunset_foreground),
   LAGOON("IconLagoon", PaletteChoice.LAGOON, R.color.icon_lagoon_background, R.color.icon_lagoon_foreground),
   MEADOW("IconMeadow", PaletteChoice.MEADOW, R.color.icon_meadow_background, R.color.icon_meadow_foreground),
