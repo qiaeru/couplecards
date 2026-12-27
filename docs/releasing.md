@@ -25,14 +25,27 @@ The workflow also checks the APK's certificate against the SHA-256 written in `.
 
 ## Cutting a release
 
-1. Set the new version in `gradle.properties` (`couplecards.version=X.Y.Z`). The build derives `versionName` (`X.Y.Z`) and `versionCode` (`X * 10000 + Y * 100 + Z`) from it.
-2. In `CHANGELOG.md`, rename `[Unreleased]` to `[X.Y.Z] - YYYY-MM-DD` and open a new empty `[Unreleased]` above it.
-3. Add the store changelogs: `fastlane/metadata/android/<locale>/changelogs/<versionCode>.txt`, at most 500 characters, in each of the five languages.
-4. Commit, tag `vX.Y.Z`, and push the commit and the tag.
+1. If the screens or the animations changed since the last release, record the baseline profile again (see below).
+2. Set the new version in `gradle.properties` (`couplecards.version=X.Y.Z`). The build derives `versionName` (`X.Y.Z`) and `versionCode` (`X * 10000 + Y * 100 + Z`) from it.
+3. In `CHANGELOG.md`, rename `[Unreleased]` to `[X.Y.Z] - YYYY-MM-DD` and open a new empty `[Unreleased]` above it.
+4. Add the store changelogs: `fastlane/metadata/android/<locale>/changelogs/<versionCode>.txt`, at most 500 characters, in each of the five languages.
+5. Commit, tag `vX.Y.Z`, and push the commit and the tag.
 
 The tag starts `.github/workflows/release.yml`. It refuses a tag that doesn't match `couplecards.version`, runs the unit tests, builds and signs the APK, checks the certificate, and publishes a GitHub Release named "Couplecards X.Y.Z" with `couplecards-X.Y.Z.apk` attached and the CHANGELOG section as notes.
 
 Obtainium and IzzyOnDroid read that Release, so keep it to this one APK, never mark it as a pre-release, and never move or reuse a tag.
+
+## The baseline profile
+
+`app/src/main/baseline-prof.txt` lists the code that Android compiles when the app is installed. Without it, the first animations after an install stutter. An outdated profile breaks nothing, it only helps less.
+
+To record it again, start an English emulator of 1080 by 2400 pixels at 420 dpi, with a Google APIs image (a Google Play one doesn't allow the root access it needs), and run:
+
+```sh
+scripts/baseline-profile.sh
+```
+
+The script uninstalls Couplecards from that emulator, installs a release build, plays through the screens and writes the file. Commit the result.
 
 ## Reproducible builds
 
@@ -54,8 +67,8 @@ The store texts and images live in `fastlane/metadata/android/`, one folder per 
 - `images/icon.png` (512 by 512) and `images/phoneScreenshots/`, in `en-US` only; the other languages fall back to it.
 - `changelogs/<versionCode>.txt`, one per release.
 
-The listings declare the NSFW anti-feature, because the rare cards are sexual.
+The descriptions say that the rare cards are suggestive and that the app is meant for adults. Declare the same in each store's content rating.
 
-IzzyOnDroid takes apps that publish APKs on GitHub. Ask for inclusion by opening an issue on its [data repository](https://gitlab.com/IzzyOnDroid/repo), with the link to this repository and a mention of the NSFW content. After that, new Releases are picked up on their own.
+IzzyOnDroid takes apps that publish APKs on GitHub. Ask for inclusion by opening an issue on its [data repository](https://gitlab.com/IzzyOnDroid/repo), with the link to this repository and a mention of the suggestive cards. After that, new Releases are picked up on their own.
 
 F-Droid builds the app itself from a recipe in [fdroiddata](https://gitlab.com/fdroid/fdroiddata). The recipe points to this repository, builds each tag, and lists the certificate above under `AllowedAPKSigningKeys` so F-Droid ships the developer-signed APK once its own build matches it.

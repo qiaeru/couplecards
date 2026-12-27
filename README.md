@@ -8,11 +8,11 @@ Couplecards is a deck of activity cards for couples who want to break the routin
 The deck has two piles. "Home" holds things to do at home, "Outdoor" things to do outside. Some cards are rare: they're spicier, come up less often, and shimmer when they're revealed.
 
 > [!WARNING]
-> The rare cards are explicitly sexual. The app is meant for adults.
+> The rare cards are suggestive, though never explicit. The app is meant for adults.
 
 | Home | Draw | Collection |
 | :--: | :--: | :--: |
-| <img src="./docs/assets/home.png" width="260" alt="The home screen with the Home and Outdoor piles"> | <img src="./docs/assets/reveal.webp" width="260" alt="A card from the Outdoor pile charging with gold dust, flipping over and revealing its activity"> | <img src="./docs/assets/collection.png" width="260" alt="The Collection showing discovered cards as small card fronts, one rare and one banned"> |
+| <img src="./docs/assets/home.png" width="260" alt="The home screen with the Home and Outdoor piles"> | <img src="./docs/assets/reveal.webp" width="260" alt="The Outdoor pile growing to fill the screen, then a card shaking, flipping over and revealing its activity in a burst of confetti"> | <img src="./docs/assets/collection.png" width="260" alt="The Collection showing discovered cards as small colored tiles, one rare and one banned"> |
 | *Two piles, one tap* | *The reveal* | *Every card found so far* |
 
 ## Install
@@ -33,7 +33,7 @@ D9:82:71:2F:72:56:73:86:59:0D:D2:05:CC:F1:CD:B2:E6:12:9F:05:22:12:A3:8E:09:EE:FE
 
 ## How to play
 
-1. Tap the Home or Outdoor pile. The top card lifts, gathers light and flips over.
+1. Tap the Home or Outdoor pile. A card springs out, shakes and flips over.
 2. Read it together. Do it now, later, or never.
 3. Return it to the pile so it can come back another day, or ban it if it isn't for you. You can also swipe the card: right to return it, left to ban it.
 
@@ -41,11 +41,15 @@ A banned card leaves the draws for good, until you restore it from the Collectio
 
 Couplecards speaks French, English, German, Italian and Spanish. It follows your phone's language, and you can pick another one in Settings or in Android's per-app language settings.
 
+Settings also has a light and a dark theme, five color palettes and a matching app icon for each. On Android 12 and later, the Material You palette and icon take their colors from your wallpaper.
+
+<img src="./docs/assets/palettes.png" width="700" alt="The home screen in the Sunset, Lagoon and Meadow palettes, then in the dark theme">
+
 ## Privacy
 
 The app asks for no permission besides vibration. It has no internet permission, so it can't send anything anywhere: no account, no analytics, no ads, no crash reports.
 
-Your bans, history and settings live in the app's private storage on the phone. If Android backup is turned on in your system settings, Android includes them in your device backup like any other app's data. Uninstalling the app or using Settings > Reset my data deletes them.
+Your bans, history and settings live in the app's private storage on the phone. If Android backup is turned on in your system settings, they join it only when your phone encrypts the backup with your screen lock, which takes Android 9 or later. A direct transfer to a new phone includes them too. On Android 13 and later, the list of recent apps doesn't show what's on screen. Uninstalling the app deletes them all; Settings > Reset my data deletes the bans and the history, and keeps your settings.
 
 ## Build from source
 
@@ -55,12 +59,12 @@ You need JDK 21 and the Android SDK with platform `android-37.2` and build tools
 ./gradlew assembleDebug
 ```
 
-The APK lands in `app/build/outputs/apk/debug/`. [CONTRIBUTING.md](./CONTRIBUTING.md) covers the checks, the project layout and how the deck is synced from the web app, and [docs/releasing.md](./docs/releasing.md) covers signed releases.
+The APK lands in `app/build/outputs/apk/debug/`. [CONTRIBUTING.md](./CONTRIBUTING.md) covers the checks, the project layout and how to add a card, and [docs/releasing.md](./docs/releasing.md) covers signed releases.
 
-## Related
+## Origin
 
-Couplecards started as a [self-hosted web app](https://github.com/qiaeru/couplecards) with accounts and an admin panel. The Android app keeps its player side and its look, and takes its deck from it.
+Couplecards started as a [self-hosted web app](https://github.com/qiaeru/couplecards), with accounts and an admin panel. The cards and the draw rules come from there; the Android app now stands on its own.
 
 ## License
 
-MIT, see [LICENSE](./LICENSE). The fonts, emoji and libraries the app ships are listed with their licenses in [CREDITS.md](./CREDITS.md).
+MIT, see [LICENSE](./LICENSE). The font, emoji and libraries the app ships are listed with their licenses in [CREDITS.md](./CREDITS.md).

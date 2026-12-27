@@ -1,0 +1,7 @@
+- A new design from top to bottom, with solid colors and moving shapes.
+- Five color palettes, Material You included, and an app icon to match.
+- Rare cards have an iridescent finish that moves with the phone.
+- The rare cards are toned down: suggestive, no longer explicit.
+- Smoother animations and new sounds.
+- Android backup includes your data only when it is encrypted.
+- The list of recent apps no longer shows the card on screen (Android 13+).
