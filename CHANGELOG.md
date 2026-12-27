@@ -6,6 +6,53 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-27
+
+### Added
+
+- Settings offers five color palettes: Couplecards, Sunset, Lagoon, Meadow, and Material You, which follows the phone's wallpaper on Android 12 and later.
+- The app icon can be changed in Settings to match a palette, Material You included. Android's themed icons are supported too.
+
+### Changed
+
+- The whole app has a new design built on Material 3 Expressive: solid colors, large rounded type, and shapes that turn and morph. It replaces the ornate look inherited from the web app.
+- A pile grows into the draw screen, and a Collection tile into its card. Going back, by swipe or by button, plays the same movement in reverse. Every draw ends in confetti.
+- Rare cards have an iridescent finish that moves with the phone.
+- The texts of 27 rare cards are toned down in all five languages: suggestive, no longer explicit. History, bans and the Collection are kept.
+- A floating bar replaces the bottom navigation, and the screens lose their back button: Android's Back gesture still returns to Home.
+- The Language and License lists open in bottom sheets.
+- Animations run more smoothly, above all in the first days after an install or an update, when Android has not optimized the app yet.
+- New sounds, played on a soft marimba: notes climb while the card shakes, and a chord lands with the confetti. Rare cards get a longer one, with bells.
+- Vibrations are short and crisp on phones with a precise motor.
+- On Android 15 and later, the reveal uses the full refresh rate of a 90 or 120 Hz screen instead of 60 Hz.
+- A swipe counts whatever its speed: letting go once the verdict shows is enough, and flicking the card back cancels it.
+
+### Fixed
+
+- A swiped card follows the finger closely instead of lagging behind it and trembling.
+- A double tap on a pile or a card no longer opens it twice.
+- The offer to undo a ban and the dialogs of Settings survive a rotation.
+- The Collection stays scrollable above the keyboard during a search.
+- With the largest system font, texts and buttons fit the draw screen, the piles, the guided tour and the navigation.
+- TalkBack no longer reaches the screen behind the guided tour, and no longer says a card was drawn when it is only previewed.
+- "Draw another" followed at once by Back, a swipe or a second tap no longer draws twice or records the card twice.
+- Opening a card from the banned cards and coming back keeps the filter chosen meanwhile.
+- The title of a banned card is easy to read in the Collection, and long titles shrink before they or their words get cut.
+- Card titles and buttons no longer break a word in the middle on a narrow phone, and a very large font no longer pushes the text off the card.
+- On a tablet, the piles sit side by side in landscape, and History and Settings keep a readable width.
+- History moves its entries to Yesterday when the day changes, even if the app stayed open overnight.
+- The logo faces the letters of the Couplecards name instead of hanging below them.
+- TalkBack says how many cards a pile has left in full words, and reads the Collection count again when a filter changes it.
+- Messages stay on screen longer when Android is set to give more time to read.
+- The app follows "Remove animations" as soon as it is switched on, without a restart.
+- The guided tour works with a keyboard.
+
+### Security
+
+- Android backup includes your bans, history and settings only when the phone encrypts it with your screen lock. Until now, they could reach your Google account without that protection. Android 8 cannot do it, so it no longer backs them up.
+- On Android 13 and later, the list of recent apps no longer shows the card on screen. Screenshots still work.
+- The Collection search asks the keyboard not to learn what you type.
+
 ## [1.2.1] - 2026-12-08
 
 ### Changed
