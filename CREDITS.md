@@ -1,19 +1,14 @@
 # Credits
 
-Couplecards for Android is released under the [MIT License](./LICENSE). Every third-party asset and library it ships is open source. The full license texts of the bundled fonts and icons ship inside the app, in `app/src/main/assets/licenses/`.
-
-## Cards
-
-The deck comes from [Couplecards](https://github.com/qiaeru/couplecards) (MIT License), copied from a pinned release by `scripts/sync-cards.sh`.
+Couplecards is released under the [MIT License](./LICENSE), its cards included. Every third-party asset and library it ships is open source. The full license texts of the bundled fonts and icons ship inside the app, in `app/src/main/assets/licenses/`.
 
 ## Fonts
 
-- **Inter.** Copyright © The Inter Project Authors, licensed under the [SIL Open Font License 1.1](https://openfontlicense.org/). Source: <https://github.com/rsms/inter>. Shipped as the variable font of release 4.1, subset to Latin, Latin Extended and Vietnamese.
-- **Fraunces.** Copyright © The Fraunces Project Authors, licensed under the [SIL Open Font License 1.1](https://openfontlicense.org/). Source: <https://github.com/undercasetype/Fraunces>, through [Google Fonts](https://github.com/google/fonts/tree/main/ofl/fraunces). Shipped as the upright and italic variable fonts, subset to Latin, Latin Extended and Vietnamese.
+- **Google Sans Flex.** Copyright © The Google Sans Flex Authors, licensed under the [SIL Open Font License 1.1](https://openfontlicense.org/). Source: <https://github.com/googlefonts/googlesans-flex>. Shipped as a variable font subset to Latin, with its weight, width, optical size and roundness axes. The optional `HVAR` table is removed because Android 8 spaces letters unevenly with it.
 
 ## Icons
 
-- **Fluent UI Emoji (Color).** Copyright © Microsoft Corporation, licensed under the [MIT License](https://github.com/microsoft/fluentui-emoji/blob/main/LICENSE). Source: <https://github.com/microsoft/fluentui-emoji>. The SVGs used by the deck are rasterized to WebP by `scripts/sync-cards.sh`.
+- **Fluent UI Emoji (Color).** Copyright © Microsoft Corporation, licensed under the [MIT License](https://github.com/microsoft/fluentui-emoji/blob/main/LICENSE). Source: <https://github.com/microsoft/fluentui-emoji>. The SVGs used by the deck are rasterized to WebP by `scripts/add-emoji.sh`.
 
 ## Libraries
 
