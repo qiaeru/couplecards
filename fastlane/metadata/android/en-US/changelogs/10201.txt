@@ -1,5 +1,0 @@
-- Collection search ignores accents.
-- Less work on each frame, which saves battery.
-- A drawn card's text appears line by line again.
-- Drawing again from a pile down to its last card no longer leaves the screen without buttons.
-- Smoother card and pile animations.

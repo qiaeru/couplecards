@@ -1,6 +1,0 @@
-- The light theme now covers the cards, the piles and the draw.
-- Auto, which follows the system, is the default theme.
-- A Home tab replaces Rules. Replay the tour from Settings.
-- A friendlier tour.
-- Pile shadows are no longer cut off in the light theme.
-- Fixed the last step of the tour.

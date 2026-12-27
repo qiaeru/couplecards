@@ -1,7 +1,0 @@
-- Un tout nouveau design, avec des couleurs franches et des formes en mouvement.
-- Cinq palettes de couleurs, dont Material You, et une icône assortie.
-- Les cartes rares ont un fini irisé qui bouge avec le téléphone.
-- Les cartes rares sont adoucies : suggestives, sans être explicites.
-- Des animations plus fluides et de nouveaux sons.
-- La sauvegarde Android n'inclut vos données que si elle est chiffrée.
-- La liste des applis récentes ne montre plus la carte affichée (Android 13 et plus).

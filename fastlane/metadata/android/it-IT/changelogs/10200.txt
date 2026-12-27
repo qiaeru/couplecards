@@ -1,6 +1,0 @@
-- Il tema chiaro ora vale anche per carte, mazzi e pesca.
-- Il tema automatico, che segue il sistema, è ora quello predefinito.
-- Home sostituisce Regole. Il tutorial si rivede dalle Impostazioni.
-- Un tutorial più leggero.
-- Le ombre dei mazzi non sono più tagliate nel tema chiaro.
-- Corretto l'ultimo passo del tutorial.

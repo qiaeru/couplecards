@@ -1,5 +1,0 @@
-- La ricerca nella Collezione ignora gli accenti.
-- Meno lavoro a ogni fotogramma, per risparmiare batteria.
-- Il testo della carta pescata compare di nuovo riga per riga.
-- Dopo l'ultima carta di un mazzo i pulsanti non spariscono più.
-- Animazioni di carte e mazzi più fluide.

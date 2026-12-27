@@ -1,5 +1,0 @@
-- Die Suche in der Sammlung ignoriert Akzente.
-- Weniger Arbeit pro Bild, das schont den Akku.
-- Der Text einer gezogenen Karte erscheint wieder Zeile für Zeile.
-- Nach der letzten Karte eines Stapels fehlen die Knöpfe nicht mehr.
-- Flüssigere Animationen von Karten und Stapeln.

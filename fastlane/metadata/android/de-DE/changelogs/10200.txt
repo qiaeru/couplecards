@@ -1,6 +1,0 @@
-- Das helle Design gilt jetzt auch für Karten, Stapel und das Ziehen.
-- Auto, das dem System folgt, ist jetzt das Standard-Design.
-- Start ersetzt den Tab Regeln. Das Tutorial lässt sich in den Einstellungen wiederholen.
-- Ein lockereres Tutorial.
-- Die Schatten der Stapel sind im hellen Design nicht mehr abgeschnitten.
-- Der letzte Schritt des Tutorials ist behoben.

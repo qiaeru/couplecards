@@ -1,7 +1,0 @@
-- Un diseño totalmente nuevo, con colores vivos y formas en movimiento.
-- Cinco paletas de colores, incluida Material You, y un icono a juego.
-- Las cartas raras tienen un acabado iridiscente que se mueve con el móvil.
-- Las cartas raras se suavizan: sugerentes, ya no explícitas.
-- Animaciones más fluidas y sonidos nuevos.
-- La copia de seguridad de Android solo incluye vuestros datos si está cifrada.
-- La lista de apps recientes ya no muestra la carta en pantalla (desde Android 13).

@@ -1,5 +1,0 @@
-- La recherche de la Collection ignore les accents.
-- Moins de travail à chaque image, pour économiser la batterie.
-- Le texte de la carte tirée apparaît de nouveau ligne par ligne.
-- Repiocher dans une pioche réduite à sa dernière carte ne laisse plus l'écran sans boutons.
-- Animations des cartes et des pioches plus fluides.

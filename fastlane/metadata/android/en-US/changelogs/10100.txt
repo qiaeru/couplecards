@@ -1,8 +1,0 @@
-- Light and Auto themes in Settings. Dark stays the default; the draw screen stays dark.
-- The Rules tab opens a short guided tour.
-- Swipe a message sideways to dismiss it.
-- New dialogs, with flags in the language picker.
-- In landscape, the navigation moves to the left edge.
-- Returning a card no longer offers Undo.
-- Bigger floating emojis, with depth blur.
-- The swipe labels no longer bob while a card is held.

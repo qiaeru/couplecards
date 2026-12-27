@@ -1,6 +1,0 @@
-- Le thème clair s'applique aussi aux cartes, aux pioches et au tirage.
-- Le thème auto, qui suit le système, devient le thème par défaut.
-- L'onglet Accueil remplace Règles. Le tutoriel se revoit depuis les Paramètres.
-- Un tutoriel plus détendu.
-- Les ombres des pioches ne sont plus coupées en thème clair.
-- La dernière étape du tutoriel est corrigée.

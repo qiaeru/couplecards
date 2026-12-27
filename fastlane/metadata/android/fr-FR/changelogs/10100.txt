@@ -1,8 +1,0 @@
-- Thèmes clair et auto dans les Paramètres. Le sombre reste par défaut, le tirage reste sombre.
-- L'onglet Règles ouvre une courte visite guidée.
-- Glissez un message sur le côté pour le fermer.
-- Nouvelles fenêtres, avec des drapeaux pour la langue.
-- En paysage, la navigation passe à gauche.
-- Remettre une carte ne propose plus d'annuler.
-- Émojis flottants plus grands, avec un flou de profondeur.
-- Les étiquettes ne tressautent plus quand vous tenez une carte.

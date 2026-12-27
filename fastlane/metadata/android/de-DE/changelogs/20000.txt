@@ -1,7 +1,0 @@
-- Ein komplett neues Design mit kräftigen Farben und bewegten Formen.
-- Fünf Farbpaletten, auch Material You, und ein passendes App-Symbol.
-- Seltene Karten schillern und reagieren auf die Bewegung des Handys.
-- Die seltenen Karten sind entschärft: anzüglich, nicht mehr explizit.
-- Flüssigere Animationen und neue Töne.
-- Eure Daten kommen nur in die Android-Sicherung, wenn sie verschlüsselt ist.
-- Die Übersicht der letzten Apps zeigt die geöffnete Karte nicht mehr (ab Android 13).

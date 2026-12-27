@@ -1,8 +1,0 @@
-- Temas claro y auto en Ajustes. El oscuro sigue por defecto, el robo sigue oscuro.
-- La pestaña Reglas abre un breve recorrido guiado.
-- Desliza un mensaje a un lado para cerrarlo.
-- Nuevos diálogos, con banderas para el idioma.
-- En horizontal, la navegación pasa a la izquierda.
-- Devolver una carta ya no ofrece Deshacer.
-- Emojis flotantes más grandes, con desenfoque de profundidad.
-- Las etiquetas ya no se balancean al sostener una carta.

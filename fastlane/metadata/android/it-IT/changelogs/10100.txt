@@ -1,8 +1,0 @@
-- Temi chiaro e auto nelle Impostazioni. Lo scuro resta predefinito, la pesca resta scura.
-- La scheda Regole apre un breve tour guidato.
-- Scorri un messaggio di lato per chiuderlo.
-- Nuove finestre, con le bandiere per la lingua.
-- In orizzontale, la navigazione passa a sinistra.
-- Rimettere una carta non propone più Annulla.
-- Emoji fluttuanti più grandi, con sfocatura di profondità.
-- Le etichette non ondeggiano più mentre tieni una carta.

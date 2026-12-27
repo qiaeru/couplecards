@@ -1,6 +1,0 @@
-- El tema claro ahora cubre también las cartas, los montones y el robo.
-- El tema automático, que sigue al sistema, es el predeterminado.
-- Inicio sustituye a Reglas. El tutorial se repite desde Ajustes.
-- Un tutorial más desenfadado.
-- Las sombras de los montones ya no se cortan en el tema claro.
-- Corregido el último paso del tutorial.

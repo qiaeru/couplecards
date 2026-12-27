@@ -1,8 +1,0 @@
-- Helles und automatisches Design in den Einstellungen. Dunkel bleibt Standard, das Ziehen bleibt dunkel.
-- Der Tab „Regeln“ öffnet eine kurze geführte Tour.
-- Meldungen lassen sich seitlich wegwischen.
-- Neue Dialoge, mit Flaggen bei der Sprachwahl.
-- Im Querformat sitzt die Navigation links.
-- Eine Karte zurücklegen bietet kein Rückgängig mehr an.
-- Größere schwebende Emojis mit Tiefenunschärfe.
-- Die Wisch-Labels wippen nicht mehr, wenn eine Karte gehalten wird.

@@ -1,5 +1,0 @@
-- La búsqueda de la Colección ignora los acentos.
-- Menos trabajo en cada fotograma, para ahorrar batería.
-- El texto de la carta robada vuelve a aparecer línea a línea.
-- Tras la última carta de un montón ya no faltan los botones.
-- Animaciones de cartas y montones más fluidas.
