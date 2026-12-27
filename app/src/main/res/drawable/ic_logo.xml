@@ -6,11 +6,11 @@
     tools:ignore="VectorPath"
     android:width="44dp"
     android:height="44dp"
-    android:viewportWidth="2582.7"
-    android:viewportHeight="2582.7">
+    android:viewportWidth="2674.7"
+    android:viewportHeight="2674.7">
   <group
-      android:translateX="-300.4"
-      android:translateY="-294.6">
+      android:translateX="-254.4"
+      android:translateY="-248.6">
     <path
         android:fillColor="#FFEC5A9E"
         android:pathData="@string/logo_path_1" />
