@@ -1,13 +1,48 @@
-node_modules/
-.env
-.env.local
-.env.*.local
-var/
-dist/
-*.log
-.DS_Store
-.vscode/
-.idea/
-public/vendor/
+# Claude Code working files, local to the dev machine.
 CLAUDE.md
 .claude/
+
+# Local secrets and private keys.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Operating systems.
+.DS_Store
+._*
+Thumbs.db
+desktop.ini
+ehthumbs.db
+$RECYCLE.BIN/
+.directory
+
+# Editors and IDEs.
+.vscode/
+.idea/
+.zed/
+*.swp
+*.swo
+*.swn
+*~
+
+# Backups and temporary files.
+*.bak
+*.tmp
+*.orig
+
+# Android and Gradle build outputs.
+.gradle/
+.kotlin/
+build/
+captures/
+.externalNativeBuild/
+.cxx/
+*.iml
+local.properties
+
+# Release signing: keystores and their passwords never leave the dev machine.
+*.jks
+*.keystore
+keystore.properties

@@ -1,54 +1,89 @@
 name: Release
 
+# Pushing a vX.Y.Z tag publishes the GitHub Release with one signed APK,
+# couplecards-X.Y.Z.apk, which is what Obtainium and IzzyOnDroid pick up.
 on:
   push:
-    tags:
-      - "v*.*.*"
+    tags: ["v*"]
 
 permissions:
   contents: read
 
 jobs:
-  # A tag must never ship a commit that fails the checks: main is not
-  # protected, so nothing else guarantees CI passed on it.
-  ci:
-    uses: ./.github/workflows/ci.yml
-
-  publish:
-    needs: ci
-    runs-on: ubuntu-latest
+  release:
+    runs-on: ubuntu-24.04
     permissions:
-      contents: read
-      packages: write
+      contents: write
+    env:
+      # Every release must carry this signature, or installed apps refuse
+      # the update. It is the certificate of the key the owner backs up.
+      SIGNING_CERT_SHA256: d982712f72567386590dd205ccf1cdb2e6129f052212a38e09eefed7af74f242
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
+        with:
+          packages: platforms;android-37.2 build-tools;37.0.0
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+        with:
+          cache-disabled: true
 
-      - name: Derive version
-        id: meta
+      - name: Check the tag against the app version
         run: |
-          VERSION="${GITHUB_REF_NAME#v}"
-          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
-          echo "image=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
+          version="$(sed -n 's/^couplecards\.version=//p' gradle.properties)"
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match couplecards.version=$version"
+            exit 1
+          fi
+          echo "VERSION=$version" >> "$GITHUB_ENV"
 
-      - uses: docker/setup-qemu-action@v4
-      - uses: docker/setup-buildx-action@v4
-      - uses: docker/login-action@v4
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
+      # Before the key is on disk: the tests have no use for it.
+      - name: Test
+        run: ./gradlew testDebugUnitTest
 
-      - name: Build and push multi-arch image
-        uses: docker/build-push-action@v7
-        with:
-          context: .
-          platforms: linux/amd64,linux/arm64
-          push: true
-          build-args: |
-            VERSION=${{ steps.meta.outputs.version }}
-            REVISION=${{ github.sha }}
-          tags: |
-            ${{ steps.meta.outputs.image }}:${{ github.ref_name }}
-            ${{ steps.meta.outputs.image }}:latest
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+      - name: Restore the signing key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+          echo "COUPLECARDS_KEYSTORE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+
+      - name: Build the release APK
+        env:
+          COUPLECARDS_STORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          COUPLECARDS_KEY_ALIAS: couplecards
+          COUPLECARDS_KEY_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+        run: ./gradlew assembleRelease
+
+      - name: Check the signature
+        run: |
+          apk=app/build/outputs/apk/release/app-release.apk
+          signer="$("$ANDROID_HOME/build-tools/37.0.0/apksigner" verify --print-certs "$apk" \
+            | sed -n 's/.*certificate SHA-256 digest: //p' | sort -u)"
+          if [ "$signer" != "$SIGNING_CERT_SHA256" ]; then
+            echo "::error::The APK is signed with $signer, not the release key"
+            exit 1
+          fi
+          cp "$apk" "couplecards-$VERSION.apk"
+
+      - name: Remove the signing key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/release.jks"
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # The notes are the CHANGELOG section of this version.
+          awk -v v="$VERSION" '
+            index($0, "## [" v "]") == 1 { on = 1; next }
+            on && /^## \[/ { exit }
+            on { print }
+          ' CHANGELOG.md > notes.md
+          gh release create "$GITHUB_REF_NAME" "couplecards-$VERSION.apk" \
+            --verify-tag --title "Couplecards $VERSION" --notes-file notes.md

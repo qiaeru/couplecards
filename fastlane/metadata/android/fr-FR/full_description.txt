@@ -1,0 +1,13 @@
+Couplecards est un jeu de cartes d'activités pour les couples qui veulent sortir de la routine. Choisissez une pioche, tirez une carte et faites ce qu'elle propose, ou remettez-la.
+
+Le jeu compte deux pioches : « Domicile » pour les activités à faire chez soi, « Extérieur » pour celles à faire dehors. Chaque carte surgit, tremble et se retourne pour révéler son activité. Certaines cartes sont rares : plus coquines et tirées moins souvent, elles brillent à la révélation.
+
+Une fois la carte révélée, remettez-la dans la pioche pour qu'elle puisse revenir un autre jour, ou bannissez-la si elle ne vous plaît pas. Un glissement fait la même chose : à droite pour la remettre, à gauche pour la bannir. Une carte bannie se restaure à tout moment.
+
+La Collection garde toutes les cartes découvertes, et l'Historique liste chaque tirage avec votre choix.
+
+Couplecards est pensé pour un couple qui partage un seul téléphone. Pas de compte à créer, rien à quoi se connecter. L'application n'a pas l'autorisation d'accéder à Internet : ni statistiques, ni publicité, ni pistage. Votre historique reste sur votre téléphone. Si vous utilisez la sauvegarde Android, il n'y figure que si elle est chiffrée.
+
+Disponible en français, anglais, allemand, italien et espagnol.
+
+À savoir : les cartes rares sont un peu plus taquines que les autres. L'application s'adresse aux adultes.

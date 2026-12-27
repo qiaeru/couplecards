@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12 and later. The history is intimate: it goes to the cloud backup
+     only when the phone encrypts it with the screen lock. With no section for
+     device transfer, a move to a new phone takes everything. -->
+<data-extraction-rules>
+    <cloud-backup disableIfNoEncryptionCapabilities="true" />
+</data-extraction-rules>

@@ -1,85 +1,78 @@
 # Couplecards
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
-[![Release](https://img.shields.io/github/v/release/qiaeru/couplecards)](https://github.com/qiaeru/couplecards/releases)
-[![Docker image](https://img.shields.io/badge/ghcr.io-qiaeru%2Fcouplecards-blue)](https://github.com/qiaeru/couplecards/pkgs/container/couplecards)
-[![GitHub stars](https://img.shields.io/github/stars/qiaeru/couplecards?style=social)](https://github.com/qiaeru/couplecards/stargazers)
+[![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg)](./LICENSE)
+[![Release](https://img.shields.io/github/v/release/qiaeru/couplecards)](https://github.com/qiaeru/couplecards/releases/latest)
 
-A self-hosted web app that lets couples draw activity cards to break the routine and spice up their daily lives.
+Couplecards is a deck of activity cards for couples who want to break the routine. Pick a pile, draw a card, and do what it says, or put it back. It's an Android app for one couple on one phone, free, with no ads, no account and no internet connection.
 
-The deck is split into two piles, "Home" and "Outdoor". Each instance has one administrator and as many player accounts as you want. The admin can create accounts directly, or open public registration so anyone can sign up from the login page. In practice a couple often shares a single account.
+The deck has two piles. "Home" holds things to do at home, "Outdoor" things to do outside. Some cards are rare: they're spicier, come up less often, and shimmer when they're revealed.
 
-The app works offline once loaded, with no telemetry and no external network call at runtime.
-
-## Try the demo
-
-A hosted demo is available at **<https://couplecards.qiaeru.com/>**. Sign in with `demo` / `demo`. The demo account's state is wiped on every sign-in, so feel free to click anything.
+> [!WARNING]
+> The rare cards are suggestive, though never explicit. The app is meant for adults.
 
 | Home | Draw | Collection |
 | :--: | :--: | :--: |
-| <img src="./docs/assets/home.png" width="260" alt="Couplecards home screen with the Home and Outdoor piles"> | <img src="./docs/assets/reveal.webp" width="260" alt="Tapping the Outdoor pile flips a rare card with the full reveal animation"> | <img src="./docs/assets/collection.png" width="260" alt="The Collection grid with discovered, banned and still hidden cards"> |
-| *Two piles, one tap* | *A rare card revealed* | *Every card found so far* |
+| <img src="./docs/assets/home.png" width="260" alt="The home screen with the Home and Outdoor piles"> | <img src="./docs/assets/reveal.webp" width="260" alt="The Outdoor pile growing to fill the screen, then a card shaking, flipping over and revealing its activity in a burst of confetti"> | <img src="./docs/assets/collection.png" width="260" alt="The Collection showing discovered cards as small colored tiles, one rare and one banned"> |
+| *Two piles, one tap* | *The reveal* | *Every card found so far* |
 
-## Highlights
+## Install
 
-### What it does
+Couplecards runs on Android 8.0 and later.
 
-- **Two piles.** The deck splits into a "Home" pile and an "Outdoor" pile. Tap a pile, the top card flips with a foil-shimmer reveal, and a swipe sends it back to the deck or bans it from future draws.
-- **Personal deck memory.** Each player gets their own history, their own ban list, and a low-pile warning when a stack runs thin. Banned cards can be restored with one tap. Drawing a second time from the same pile returns the previous card so the deck stays balanced.
-- **Accounts.** The built-in admin creates accounts for each player, or opens public registration so people sign up themselves from the login page. The admin also manages the shared card library (create, edit, ban, export, import, sync from JSON), sets the activity language, and can sweep away accounts left inactive for months. No third-party identity provider.
-- **Responsive PWA, five languages.** French, English, German, Italian, and Spanish all ship out of the box. Works on phone, tablet, and desktop with light and dark themes that follow the device by default, a foil-and-glow visual language, full keyboard and screen-reader support, install-to-home-screen on iOS and Android, and offline use after the first load.
+Download `couplecards-X.Y.Z.apk` from the [latest release](https://github.com/qiaeru/couplecards/releases/latest) and open it on your phone. Android asks once for permission to install apps from your browser or file manager.
 
-### Under the hood
+To get each new version as soon as it's published, [add Couplecards to Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/qiaeru/couplecards) instead. Listings on IzzyOnDroid and F-Droid are planned.
 
-- **Backend.** Node.js 24 and Fastify 5, with SQLite through the built-in `node:sqlite` module. The entire database is a single file on disk (`var/couplecards.db`). Password hashing uses `hash-wasm` (pure WebAssembly), so nothing is compiled at install time: the only native module, `sodium-native` (session encryption), installs from a prebuilt binary.
-- **Authentication.** Argon2id password hashes, session cookies flagged `HttpOnly` and `SameSite=Strict`, CSRF protection, per-route rate limiting, account lockout after repeated failures, and a forced password change on first sign-in for admin-created accounts.
-- **Frontend.** Vanilla ES modules organized into `core`, `features`, and `ui`. No client-side build step is required to edit a feature. Two vendor bundles produced by esbuild during the Docker build (zxcvbn for password strength, fflate for the deck export/import) are the only artifacts that need a build step.
-- **Offline first.** IndexedDB caches the deck, an outbox replays mutations on reconnect, and a Service Worker precaches the app shell so the app still opens with no network.
-- **Internationalized.** Five locales ship out of the box (French is the source of truth, English is the fallback, German, Italian, and Spanish are full naturalizations). Every user-facing string lives in `public/locales/<locale>.json`. The bundled fonts (Inter and Fraunces) cover Latin Extended and Vietnamese; Greek and Cyrillic fall back to the system fonts.
-- **Ready for public release.** MIT licensed, no CDN, no analytics, strict CSP, `X-Robots-Tag: noindex`, SPDX headers on every source file, `security.txt`, Dependabot, GitHub Actions CI, and GHCR releases.
+Every release is signed with the same key, so an update installs over the previous version and keeps your history and bans. The certificate's SHA-256 fingerprint is:
 
-## Quick start
-
-```bash
-cp .env.example .env
-# Generate a secret with: openssl rand -base64 48
-# Paste it into .env as SESSION_SECRET
-# Linux only: the container runs as UID 999 and must own its data directory
-mkdir -p var && sudo chown 999:999 var
-docker compose up -d --build
+```text
+D9:82:71:2F:72:56:73:86:59:0D:D2:05:CC:F1:CD:B2:E6:12:9F:05:22:12:A3:8E:09:EE:FE:D7:AF:74:F2:42
 ```
 
-Open <http://localhost:3000>. On the first boot:
+[AppVerifier](https://github.com/soupslurpr/AppVerifier) can check a downloaded APK against it.
 
-1. Read the admin password the server generated, with `docker compose logs couplecards`: it sits between two lines of `=` signs.
-2. Sign in with `couplecards` and that password.
-3. Pick a strong admin password when prompted.
-4. From the admin panel, create accounts for the players, or open public registration so they can sign up themselves from the login page. Admin-created accounts show their initial password exactly once; copy it somewhere safe.
+## How to play
 
-## Documentation
+1. Tap the Home or Outdoor pile. A card springs out, shakes and flips over.
+2. Read it together. Do it now, later, or never.
+3. Return it to the pile so it can come back another day, or ban it if it isn't for you. You can also swipe the card: right to return it, left to ban it.
 
-- [Deployment guide](./docs/deployment.md) covers environment variables, volumes, backups, emergency reset, and the GHCR image.
-- [Admin guide](./docs/administration.md) explains user and card management, the deck maintenance tools, and the role model.
-- [Configuration reference](./docs/configuration.md) lists every environment variable.
-- [Security model](./docs/security.md) details the threat model and hardening choices.
-- [Architecture](./docs/architecture.md) describes how the backend and frontend fit together.
-- [Internationalization](./docs/i18n.md) walks through adding a new language.
-- [Accessibility](./docs/accessibility.md) tracks the checklist and audit results.
-- [Contributing](./CONTRIBUTING.md) describes the contributor workflow.
-- [Changelog](./CHANGELOG.md) tracks released versions.
+A banned card leaves the draws for good, until you restore it from the Collection. The Collection keeps every card you've drawn, with a counter of how many you've found, and the History lists each draw with what you decided. A short guided tour of the app opens on the first launch, and Settings can replay it.
 
-## HTTPS deployments
+Couplecards speaks French, English, German, Italian and Spanish. It follows your phone's language, and you can pick another one in Settings or in Android's per-app language settings.
 
-Three ready-to-use Compose variants live in [`deploy/`](./deploy/):
+Settings also has a light and a dark theme, five color palettes and a matching app icon for each. On Android 12 and later, the Material You palette and icon take their colors from your wallpaper.
 
-- [Caddy](./deploy/caddy/README.md) is the simplest option, with automatic Let's Encrypt certificates.
-- [Traefik](./deploy/traefik/README.md) uses label-based routing and fits well alongside other services.
-- [nginx](./deploy/nginx/README.md) is for hosts that already run nginx with their own certbot pipeline.
+<img src="./docs/assets/palettes.png" width="700" alt="The home screen in the Sunset, Lagoon and Meadow palettes, then in the dark theme">
 
-## Credits
+## Privacy
 
-Every third-party asset ships locally under a permissive open-source license. The project uses the Inter and Fraunces fonts (SIL OFL 1.1), the Fluent UI Emoji icon set (MIT), Fastify, hash-wasm, zxcvbn-ts, and esbuild. See [CREDITS.md](./CREDITS.md) for the full attribution list.
+The app asks for no permission besides vibration. It has no internet permission, so it can't send anything anywhere: no account, no analytics, no ads, no crash reports.
+
+Your bans, history and settings live in the app's private storage on the phone. If Android backup is turned on in your system settings, they join it only when your phone encrypts the backup with your screen lock, which takes Android 9 or later. A direct transfer to a new phone includes them too. On Android 13 and later, the list of recent apps doesn't show what's on screen. Uninstalling the app deletes them all; Settings > Reset my data deletes the bans and the history, and keeps your settings. The [privacy policy](./PRIVACY.md) says the same in full.
+
+## Build from source
+
+You need JDK 21 and the Android SDK with platform `android-37.2` and build tools 37.0.0. Then, from the repository root:
+
+```sh
+./gradlew assembleDebug
+```
+
+The APK lands in `app/build/outputs/apk/debug/`. [CONTRIBUTING.md](./CONTRIBUTING.md) covers the checks, the project layout and how to add a card, and [docs/releasing.md](./docs/releasing.md) covers signed releases.
+
+## Report a problem
+
+To report a bug or suggest a card, [open an issue](https://github.com/qiaeru/couplecards/issues/new/choose). The app's version is under Settings > Licenses.
+
+## Support
+
+Couplecards is free, with no ads, no telemetry and nothing to buy. Keeping it going still costs money, starting with the fees to publish it on an app store. If you enjoy it, a donation on [Ko-fi](https://ko-fi.com/qiaeru) helps pay for its upkeep and for the improvements to come.
+
+## Origin
+
+Couplecards started in 2026 as a self-hosted web app, with accounts and an admin panel. The Android app took its place and carries on its cards and draw rules. The web app is no longer maintained.
 
 ## License
 
-Released under the MIT License. See [LICENSE](./LICENSE) for the full text.
+Copyright © 2026 Qiaeru. Couplecards is free software under the GNU General Public License, version 3 or any later version; see [LICENSE](./LICENSE). You can use, change and share it, and an app built on it must stay free software, with its source code available. The font, emoji and libraries the app ships are listed with their licenses in [CREDITS.md](./CREDITS.md).

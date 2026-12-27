@@ -1,116 +1,68 @@
-# Contributing to Couplecards
+# Contributing
 
-Thank you for considering a contribution. The project is intentionally small and must stay approachable to non-technical maintainers who run their own instance. Changes that keep it simple are the ones most likely to land.
+Bug reports and pull requests are welcome. For anything bigger than a fix, open an issue first so we can agree on the change before you spend time on it.
 
 ## Ground rules
 
-- **English everywhere in the source tree.** This applies to comments, commit messages, pull request descriptions, documentation, identifiers (variables, functions, route paths, SQL columns), and anything else a reviewer reads. The only French strings allowed in the codebase live in `public/locales/fr.json`.
-- **No external network calls at runtime.** The app is self-contained and a fresh install must work offline after the initial boot.
-- **No tooling a maintainer has to run.** The repo ships ESLint, Prettier, a set of consistency checks, and a test suite, but running an instance never touches any of them: `docker compose up` builds and boots without them, and CI enforces them on every pull request. Build-time tools like esbuild stay invisible inside the Docker build.
-- **No telemetry, no analytics, no third-party trackers.**
+These keep the app installable from F-Droid and IzzyOnDroid, and they aren't negotiable:
 
-## Development setup
+- No `INTERNET` permission, and no other permission beyond vibration without a discussion first.
+- No Google Play Services, Firebase, analytics, ads or crash reporter, and no dependency that isn't open source and published on Maven Central or Google Maven.
+- Every card, font and image ships inside the APK.
 
-Prerequisites:
+The design is built on Material 3 Expressive, and the shapes, the colors and the reveal matter as much as any feature. Take colors from `MaterialTheme.colorScheme` or `pileColors()` so that every palette works, and check a screen in light, in dark and with the Material You palette when you touch it.
 
-- Node.js 24 or later (the `.nvmrc` file pins `24` for tools such as `nvm`, `fnm`, or `volta`).
-- Docker with the Compose plugin, optional for frontend-only work.
-- A modern browser.
+[docs/spec.md](./docs/spec.md) describes every product rule. Update it along with the code when you change how the game behaves.
 
-The backend compiles nothing at install time. It runs on `node:sqlite` (built into Node since version 24) and on `hash-wasm` (Argon2id compiled to WebAssembly). The one native module, `sodium-native` (pulled in by `@fastify/secure-session`), ships prebuilt binaries for glibc, which is why the Docker image stays on Debian slim rather than Alpine. There is no toolchain to install beyond Node itself.
+## Setup
 
-```bash
-# Clone
-git clone https://github.com/qiaeru/couplecards.git
-cd couplecards
+You need:
 
-# Install backend dependencies (only needed to run the server outside Docker)
-cd server && npm install && cd ..
+- JDK 21. Gradle picks it up from `JAVA_HOME` or from `org.gradle.java.home` in `~/.gradle/gradle.properties`.
+- The Android SDK with platform `android-37.2` and build tools 37.0.0, located by `ANDROID_HOME` or by `sdk.dir` in a `local.properties` file at the repository root.
+- An emulator or a phone on Android 8.0 or later to try the app.
 
-# Install the root devDependencies (esbuild and the zxcvbn packages used by the vendor bundle)
-npm install
-
-# Build the zxcvbn vendor bundle (outputs public/vendor/zxcvbn.js)
-npm run build:vendor
-
-# Option A. Run the backend directly on the host
-cd server
-SESSION_SECRET="$(openssl rand -base64 48)" node src/index.js
-
-# Option B. Run the full Docker stack
-cp .env.example .env
-# paste a SESSION_SECRET into .env
-docker compose up -d --build
-```
-
-Open <http://localhost:3000>, then sign in with `couplecards` and the password printed in the logs (`docker compose logs couplecards`). With `npm run dev`, it appears in the terminal.
-
-## Project layout
-
-See [docs/architecture.md](./docs/architecture.md) for the full breakdown.
+Then `./gradlew installDebug` builds the debug app and installs it on the connected device.
 
 ## Checks
 
-Install the root dependencies once (`npm install`), then run everything with `npm run check`. CI runs the same four commands on every push to `main` and every pull request, so a green local run means a green CI run. A version tag publishes the Docker image only after these checks pass on the tagged commit.
+Run this before opening a pull request. CI runs the same tasks plus a release build:
 
-| Command | What it covers |
-| --- | --- |
-| `npm run format:check` | Prettier over JS, CSS, JSON, and YAML. `npm run format` rewrites in place. HTML and Markdown are excluded on purpose: Prettier explodes inline SVGs and pads Markdown tables. |
-| `npm run lint` | ESLint over the browser modules, the service worker, and the server. `npm run lint:fix` applies what it can. |
-| `npm run check:repo` | The invariants no linter knows about, described below. |
-| `npm test` | The server suite, on Node's built-in test runner. No framework to install. |
-
-`npm run check:repo` runs six checks, and you can run one alone by naming it, for example `node scripts/check.mjs i18n`:
-
-- `locales` compares the supported-locale list the server holds against the copy in `public/js/core/i18n.js`, and confirms each locale ships its catalogue, its web manifest, and its card file.
-- `i18n` confirms every locale carries the same keys as English with none left empty, that every key the source tree asks for exists, and that no key sits unused.
-- `sw-shell` confirms the service worker precaches every file under `public/js`, `public/css`, `public/views`, and `public/locales`, and that it lists nothing that no longer exists.
-- `cards` reads `data/cards.<locale>.json` through the server's own deck reader, so a deck that passes here is a deck the server accepts at boot. It also confirms every emoji slug has its SVG.
-- `references` resolves every relative and root-absolute import, plus the `src` and `href` attributes of the HTML pages. The comparison is case-sensitive, since Windows and macOS serve `core/API.js` for `core/api.js` and the Linux container does not.
-- `css-tokens` keeps every stylesheet on the design tokens declared in `public/css/themes.css`: a raw color, a `font-size` in rem or px, or a `cubic-bezier()` anywhere else fails. Add the value as a token first, then use it.
-
-One check needs a diff base and therefore runs only in CI (against the target branch of a pull request, or the previous tip of `main` for a direct push), or by hand against a base branch:
-
-```bash
-node scripts/check-sw-version.mjs origin/main
+```sh
+./gradlew testDebugUnitTest lintDebug assembleDebug
 ```
 
-It fails when a change touches a precached asset without moving the `VERSION` constant in `public/sw.js`. Browsers keep serving the old cached shell until that string changes, so the fix ships and nobody sees it. Deck emoji under `public/icons/emoji/` are exempt, because the service worker caches them at runtime on first fetch.
+## Project layout
 
-## Licenses and dependencies
+The code lives under `app/src/main/kotlin/com/qiaeru/couplecards/`:
 
-Only bring in dependencies that ship under a permissive license. The allowed list is:
+- `deck/` loads the cards from `assets/cards/` and resolves their text in the app's language.
+- `draw/` picks the next card from a pile.
+- `state/` stores bans, history and settings with DataStore.
+- `ui/` holds the screens, one package per screen, plus `card/` (the card faces), `common/` (shared components), `theme/` (palettes, type and shapes), `feedback/` (sounds, vibration, reduced motion) and `navigation/`.
 
-```text
-MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause, ISC, OFL-1.1, CC0-1.0, Unlicense, 0BSD, BlueOak-1.0.0
+Unit tests mirror that layout in `app/src/test/`.
+
+## The deck
+
+The cards live in `app/src/main/assets/cards/`, one JSON file per language. A card has the same `id`, `pile`, `foil`, `emoji` and position in all five files; only its `title` and `description` change. Never reuse or rename the `id` of a published card, since bans and history refer to it.
+
+A card's `emoji` names an image in `app/src/main/assets/emoji/`. To add one, give its name in [Fluent UI Emoji](https://github.com/microsoft/fluentui-emoji/tree/main/assets) to:
+
+```sh
+scripts/add-emoji.sh "Bottle with popping cork"
 ```
 
-Before adding a new package, run the license check from the project root and inside `server/`:
+The script needs `curl` and ImageMagick built with librsvg. When a card stops using an image, delete the file. `DeckFilesTest` fails if a language misses a card or a text, or if an image is missing or unused.
 
-```bash
-npx license-checker --production --onlyAllow 'MIT;Apache-2.0;BSD-2-Clause;BSD-3-Clause;ISC;OFL-1.1;CC0-1.0;Unlicense;0BSD;BlueOak-1.0.0'
-```
+## Translations
 
-The GitHub Actions workflow enforces this check automatically on every push and pull request.
+Interface strings live in `app/src/main/res/values*/strings.xml`: English in `values/`, the others in `values-fr/`, `values-de/`, `values-it/` and `values-es/`. French is the reference wording, and every string must exist in all five files. The store listings in `fastlane/metadata/android/` follow the same five languages.
 
-## Internationalization
+## License
 
-The full workflow lives in [docs/i18n.md](./docs/i18n.md). The short version:
+Couplecards is under the [GNU General Public License, version 3 or later](./LICENSE), and so is what you contribute to it.
 
-- Never hardcode a natural-language string inside code or HTML. Always go through a key from `public/locales/en.json`.
-- Any pull request that adds a string must add it to every locale file under `public/locales/` (currently `fr`, `en`, `de`, `it`, `es`). The files share the same key set in the same canonical order.
+## Commits
 
-## Fonts and non-Latin scripts
-
-The bundled fonts are Inter for the sans-serif stack and Fraunces for the serif and display stack. Inter covers Latin Extended, Cyrillic, Greek, and Vietnamese. Fraunces covers Latin Extended and Vietnamese; Greek and Cyrillic are not part of the Fraunces upstream, so locales using those scripts will fall back to Georgia / system serif on the wordmark, headings, and card text. Scripts outside the Latin and Vietnamese range (CJK, Arabic, Hebrew, Thai, the Indic family) require an additional font. Add a new `@font-face` entry in `public/css/fonts.css` along with the matching WOFF2 file in `public/fonts/`.
-
-## Commit and pull request style
-
-- Keep commits small and focused. One concern per pull request.
-- Write the commit subject as a [Conventional Commit](https://www.conventionalcommits.org/) in imperative English, for example `feat(sync): add the outbox`.
-- Reference related issues by number in the commit body when relevant.
-- Every new source file must carry an SPDX header on its first line (`// SPDX-License-Identifier: MIT`).
-
-## Security
-
-Private reports go through the GitHub security advisory link published in [`public/.well-known/security.txt`](./public/.well-known/security.txt). Please do not open a public issue for a vulnerability.
+Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `docs:` and so on), in English, with one concern per commit. Changes that users will notice get a line under `[Unreleased]` in [CHANGELOG.md](./CHANGELOG.md).

@@ -1,0 +1,1146 @@
+{
+  "version": 1,
+  "cards": [
+    {
+      "id": "home-001",
+      "pile": "home",
+      "emoji": "candle",
+      "title": "Aristocratie de salon",
+      "description": "Chandelles et airs hautains. Le premier qui rigole finit à la plonge comme un roturier."
+    },
+    {
+      "id": "home-002",
+      "pile": "home",
+      "emoji": "game-die",
+      "title": "Jeux de mauvaise foi",
+      "description": "Duel de plateau où tricher est un devoir. Le perdant devra une faveur déraisonnable."
+    },
+    {
+      "id": "home-003",
+      "pile": "home",
+      "emoji": "person-getting-massage",
+      "title": "Massage peu thérapeutique",
+      "description": "Massage qui dérape vite. Dès qu'un vêtement tombe, on passe carrément à autre chose."
+    },
+    {
+      "id": "home-004",
+      "pile": "home",
+      "foil": true,
+      "emoji": "clapper-board",
+      "title": "Cinématographie torride",
+      "description": "Un film torride pour « l'intrigue ». On parie combien de minutes avant de lâcher l'écran ?"
+    },
+    {
+      "id": "home-005",
+      "pile": "home",
+      "emoji": "person-in-steamy-room",
+      "title": "Dignité en pause",
+      "description": "Masques à l'argile et têtes de monstres. Le premier qui rit perd son sex-appeal pour la nuit."
+    },
+    {
+      "id": "home-006",
+      "pile": "home",
+      "emoji": "sleeping-face",
+      "title": "Lutte contre le sommeil",
+      "description": "Devant le film, le premier qui pique du nez prépare le petit-déjeuner au lit."
+    },
+    {
+      "id": "home-007",
+      "pile": "home",
+      "emoji": "musical-notes",
+      "title": "Battle de playback",
+      "description": "Mime ton tube culte avec une ferveur de rock star. Le moins crédible plie le linge."
+    },
+    {
+      "id": "home-008",
+      "pile": "home",
+      "emoji": "bathtub",
+      "title": "Sardines à l'huile",
+      "description": "Bain à deux avec genou dans le dos et savon dans l'œil. C'est inconfortable mais bon."
+    },
+    {
+      "id": "home-009",
+      "pile": "home",
+      "emoji": "see-no-evil-monkey",
+      "title": "Confiance aveugle",
+      "description": "Yeux bandés et bouche ouverte. Tu goûtes ce que je t'offre et tu assumes tes grimaces."
+    },
+    {
+      "id": "home-010",
+      "pile": "home",
+      "emoji": "bed",
+      "title": "Zone de non-droit",
+      "description": "Fort de coussins au salon. Un espace exigu pour des rapprochements peu catholiques."
+    },
+    {
+      "id": "home-011",
+      "pile": "home",
+      "foil": true,
+      "emoji": "camera",
+      "title": "Preuves compromettantes",
+      "description": "Séance photo improvisée. On commence par des portraits, on finit par des dossiers secrets."
+    },
+    {
+      "id": "home-012",
+      "pile": "home",
+      "emoji": "woman-dancing",
+      "title": "École du tibia",
+      "description": "Danse de salon entre la table basse et le canapé. On compte les bleus, pas les pas."
+    },
+    {
+      "id": "home-013",
+      "pile": "home",
+      "emoji": "headphone",
+      "title": "Blind-test punitif",
+      "description": "Devine l'artiste ou accepte le gage. Ton manque de culture musicale va se payer cher."
+    },
+    {
+      "id": "home-014",
+      "pile": "home",
+      "foil": true,
+      "emoji": "game-die",
+      "title": "Probabilités textiles",
+      "description": "Les dés décident qui perd une chaussette ou un pull. Les maths n'ont jamais autant captivé."
+    },
+    {
+      "id": "home-015",
+      "pile": "home",
+      "foil": true,
+      "emoji": "open-book",
+      "title": "Lecture pour adultes",
+      "description": "Lis-moi un texte osé avec le sérieux d'un notaire. Si tu ris, tu recommences avec un gage."
+    },
+    {
+      "id": "home-016",
+      "pile": "home",
+      "emoji": "tropical-drink",
+      "title": "Cocktails vexants",
+      "description": "Chacun invente un cocktail nommé d'après un défaut de l'autre. Le Ronfleur se boit cul sec."
+    },
+    {
+      "id": "home-017",
+      "pile": "home",
+      "emoji": "no-mobile-phones",
+      "title": "Sevrage digital",
+      "description": "Téléphones au fond d'un tiroir toute la soirée. On vérifie si on a encore des choses à se dire."
+    },
+    {
+      "id": "home-018",
+      "pile": "home",
+      "emoji": "pizza",
+      "title": "Pétrissage de pâte",
+      "description": "Pizza maison et farine partout. Le pire cuisinier devra compenser par sa souplesse."
+    },
+    {
+      "id": "home-019",
+      "pile": "home",
+      "emoji": "magnifying-glass-tilted-left",
+      "title": "Interrogatoire musclé",
+      "description": "Qui a fini le chocolat ? Un flic, un suspect, et un alibi qui doit tenir dix minutes."
+    },
+    {
+      "id": "home-020",
+      "pile": "home",
+      "foil": true,
+      "emoji": "person-in-lotus-position",
+      "title": "Nœuds pour débutants",
+      "description": "Yoga à deux, collés serrés. L'équilibre est en option, tomber l'un sur l'autre est obligatoire."
+    },
+    {
+      "id": "home-021",
+      "pile": "home",
+      "emoji": "candle",
+      "title": "Stratégie d'ambiance",
+      "description": "Dix minutes pour transformer la chambre en suite nuptiale avec ce qui traîne, Lego compris."
+    },
+    {
+      "id": "home-022",
+      "pile": "home",
+      "emoji": "two-hearts",
+      "title": "Miel et clichés",
+      "description": "Film romantique niais pour câlins excessifs. Préparez les mouchoirs (ou le seau)."
+    },
+    {
+      "id": "home-023",
+      "pile": "home",
+      "emoji": "teacup-without-handle",
+      "title": "Retraite anticipée",
+      "description": "Tisane et plaid en mode pépé et mémé. Le calme plat avant la tempête sous la couette."
+    },
+    {
+      "id": "home-024",
+      "pile": "home",
+      "emoji": "musical-notes",
+      "title": "Procès musical",
+      "description": "On écoute les tubes du moment et on les démolit. Tout était mieux avant, c'est prouvé."
+    },
+    {
+      "id": "home-026",
+      "pile": "home",
+      "emoji": "artist-palette",
+      "title": "Picasso sur peau",
+      "description": "Peinture au doigt et bataille de pinceaux. Plus la toile est ratée, mieux c'est."
+    },
+    {
+      "id": "home-027",
+      "pile": "home",
+      "emoji": "framed-picture",
+      "title": "Musée de la honte",
+      "description": "Vieilles photos en rafale. Rions de nos looks d'avant en mode anciens combattants."
+    },
+    {
+      "id": "home-029",
+      "pile": "home",
+      "emoji": "puzzle-piece",
+      "title": "Négociation de puzzle",
+      "description": "Patience et concentration. La dernière pièce se troque contre une faveur non négociable."
+    },
+    {
+      "id": "home-030",
+      "pile": "home",
+      "emoji": "takeout-box",
+      "title": "Saveurs lointaines",
+      "description": "Repas exotique commandé au hasard. Si on s'étouffe, c'est qu'on a voyagé pour de vrai."
+    },
+    {
+      "id": "home-031",
+      "pile": "home",
+      "foil": true,
+      "emoji": "man-cook",
+      "title": "Chef en tenue légère",
+      "description": "Cuisiner avec un tablier et un grand sourire. On évitera la friture."
+    },
+    {
+      "id": "home-033",
+      "pile": "home",
+      "foil": true,
+      "emoji": "lipstick",
+      "title": "Tatouages éphémères",
+      "description": "Ton dos est ma toile. Je dessine mes envies au rouge à lèvres, à toi de les deviner."
+    },
+    {
+      "id": "home-034",
+      "pile": "home",
+      "foil": true,
+      "emoji": "strawberry",
+      "title": "Dessert sans les mains",
+      "description": "Un dessert partagé du bout des lèvres. On savoure sans les mains, mais avec appétit."
+    },
+    {
+      "id": "home-035",
+      "pile": "home",
+      "emoji": "foot",
+      "title": "Podologue imposteur",
+      "description": "Massage des pieds et diagnostic très grave pour chaque orteil. Consultation non remboursée."
+    },
+    {
+      "id": "home-036",
+      "pile": "home",
+      "foil": true,
+      "emoji": "coin",
+      "title": "Lâcher-prise",
+      "description": "Une pièce décide qui mène ce soir et qui se laisse porter. On échange dès que l'un le demande."
+    },
+    {
+      "id": "home-037",
+      "pile": "home",
+      "foil": true,
+      "emoji": "feather",
+      "title": "Torture à la plume",
+      "description": "Sans bouger, les yeux fermés, à la merci d'une plume. Interdiction de rire ou de supplier."
+    },
+    {
+      "id": "home-038",
+      "pile": "home",
+      "foil": true,
+      "emoji": "shushing-face",
+      "title": "Confessions nocturnes",
+      "description": "Action ou vérité pour adultes, lumière tamisée. Un seul joker chacun, à garder précieusement."
+    },
+    {
+      "id": "home-040",
+      "pile": "home",
+      "foil": true,
+      "emoji": "crown",
+      "title": "Dévouement exclusif",
+      "description": "Ce soir, mes envies peuvent attendre. Ma seule mission est de te faire voir des étoiles."
+    },
+    {
+      "id": "home-041",
+      "pile": "home",
+      "emoji": "monkey",
+      "title": "Gratouilles de primates",
+      "description": "Câlinerie crânienne infinie. On perd toute humanité pour redevenir de petits singes."
+    },
+    {
+      "id": "home-042",
+      "pile": "home",
+      "emoji": "basket",
+      "title": "Bivouac au tapis",
+      "description": "Pique-nique au salon. Moins de confort et des miettes sur ton postérieur."
+    },
+    {
+      "id": "home-043",
+      "pile": "home",
+      "emoji": "ghost",
+      "title": "Frissons tactiques",
+      "description": "Film d'horreur dans le noir. Une excuse pour se serrer très fort l'un contre l'autre."
+    },
+    {
+      "id": "home-044",
+      "pile": "home",
+      "emoji": "video-game",
+      "title": "Duel de pixels",
+      "description": "Tournoi de jeu vidéo. Le vainqueur devient le roi, le perdant devient son humble serviteur."
+    },
+    {
+      "id": "home-045",
+      "pile": "home",
+      "emoji": "scissors",
+      "title": "Atelier d'art brut",
+      "description": "On fabrique un truc inutile ensemble. On finira par le jeter, mais on aura bien ri."
+    },
+    {
+      "id": "home-046",
+      "pile": "home",
+      "emoji": "bowl-with-spoon",
+      "title": "Top Chef des restes",
+      "description": "Improvisation totale avec le frigo. Si c'est mangeable, on a triché quelque part."
+    },
+    {
+      "id": "home-047",
+      "pile": "home",
+      "foil": true,
+      "emoji": "hourglass-done",
+      "title": "Lenteur insoutenable",
+      "description": "Se rapprocher au ralenti, façon documentaire animalier. Le premier qui accélère a perdu."
+    },
+    {
+      "id": "home-048",
+      "pile": "home",
+      "foil": true,
+      "emoji": "graduation-cap",
+      "title": "Leçon particulière",
+      "description": "Apprends-moi comment tu aimes qu'on t'embrasse. Examen pratique en fin de soirée."
+    },
+    {
+      "id": "home-049",
+      "pile": "home",
+      "foil": true,
+      "emoji": "kiss-mark",
+      "title": "Territoire conquis",
+      "description": "Baisers dans le cou, rouge à lèvres sur le col. Couvre-moi de preuves visibles."
+    },
+    {
+      "id": "home-050",
+      "pile": "home",
+      "foil": true,
+      "emoji": "speech-balloon",
+      "title": "Mots interdits",
+      "description": "Chuchote-moi à l'oreille ce que tu n'oserais jamais dire tout haut. Sans filtre, dans le noir."
+    },
+    {
+      "id": "home-051",
+      "pile": "home",
+      "emoji": "hamburger",
+      "title": "Critique de gras",
+      "description": "Notons un fast-food livré comme un palace étoilé. Mots pompeux obligatoires sur le cholestérol."
+    },
+    {
+      "id": "home-052",
+      "pile": "home",
+      "emoji": "balance-scale",
+      "title": "Jugement dernier",
+      "description": "Test de pureté foireux sur le net. L'occasion de mépriser ton passé avec humour."
+    },
+    {
+      "id": "home-053",
+      "pile": "home",
+      "emoji": "package",
+      "title": "Archéologie de tiroir",
+      "description": "On vide le tiroir à bazar et on rit de nos trésors cassés, périmés ou inutiles."
+    },
+    {
+      "id": "home-054",
+      "pile": "home",
+      "emoji": "red-question-mark",
+      "title": "Retour en primaire",
+      "description": "Quiz niveau primaire. Attention, ton ego risque de prendre un coup fatal."
+    },
+    {
+      "id": "home-055",
+      "pile": "home",
+      "emoji": "coin",
+      "title": "Pile, tu perds",
+      "description": "On parie des gages déraisonnables sur un pile ou face. Le perdant assume jusqu'au bout."
+    },
+    {
+      "id": "home-056",
+      "pile": "home",
+      "emoji": "bottle-with-popping-cork",
+      "title": "Mélanges mortels",
+      "description": "Vidons les fonds de bouteilles oubliés. Soit on découvre un classique, soit on s'évanouit."
+    },
+    {
+      "id": "home-057",
+      "pile": "home",
+      "emoji": "thumbs-up",
+      "title": "Combat de pouces",
+      "description": "Brutal et efficace. Le perdant débarrasse ou offre une faveur immédiate."
+    },
+    {
+      "id": "home-058",
+      "pile": "home",
+      "emoji": "performing-arts",
+      "title": "Molière en carton",
+      "description": "Joue une scène improbable, imperturbable. Le premier qui décroche a perdu son honneur."
+    },
+    {
+      "id": "home-059",
+      "pile": "home",
+      "emoji": "chess-pawn",
+      "title": "Duel de dames",
+      "description": "Chaque pion mangé est une excuse pour une petite exigence très personnelle."
+    },
+    {
+      "id": "home-060",
+      "pile": "home",
+      "emoji": "eyes",
+      "title": "Hypnose oculaire",
+      "description": "Le premier qui cille a perdu. Une tension inutile qui finit souvent en baiser."
+    },
+    {
+      "id": "home-061",
+      "pile": "home",
+      "emoji": "broom",
+      "title": "Ménage subversif",
+      "description": "Corvées chronométrées en duo. Chaque râle ou soupir devient un gage immédiat."
+    },
+    {
+      "id": "home-062",
+      "pile": "home",
+      "emoji": "microphone",
+      "title": "Karaoké de salon",
+      "description": "Micro improvisé sur YouTube. Le moins juste paie sa tournée d'eau."
+    },
+    {
+      "id": "home-063",
+      "pile": "home",
+      "emoji": "couple-with-heart",
+      "title": "Quiz de couple",
+      "description": "Questions pièges sur l'autre. Le moins bien renseigné prouve son amour en corvée."
+    },
+    {
+      "id": "home-064",
+      "pile": "home",
+      "emoji": "crystal-ball",
+      "title": "Astrologie foireuse",
+      "description": "Lecture de l'horoscope du jour, le visage grave. On descend chaque prédiction sans pitié."
+    },
+    {
+      "id": "home-065",
+      "pile": "home",
+      "emoji": "envelope",
+      "title": "Lettres anticipées",
+      "description": "Lettre au couple dans 10 ans. Lecture à voix haute obligatoire, prévoir le malaise."
+    },
+    {
+      "id": "home-066",
+      "pile": "home",
+      "emoji": "hammer",
+      "title": "Bricolage IKEA",
+      "description": "Montage d'un meuble en duo. Le couple qui survit aux notices peut survivre à tout."
+    },
+    {
+      "id": "home-067",
+      "pile": "home",
+      "emoji": "books",
+      "title": "Wikipedia roulette",
+      "description": "Page Wikipedia au hasard. On la présente à l'autre avec le sérieux d'un universitaire."
+    },
+    {
+      "id": "home-068",
+      "pile": "home",
+      "emoji": "rolling-on-the-floor-laughing",
+      "title": "Battle de mèmes",
+      "description": "Chacun crée 3 mèmes sur l'autre en 10 minutes. Le moins drôle paie le café du matin."
+    },
+    {
+      "id": "home-069",
+      "pile": "home",
+      "emoji": "writing-hand",
+      "title": "Roman à quatre mains",
+      "description": "Une histoire écrite à tour de phrases. Bonus pour chaque rebondissement absurde."
+    },
+    {
+      "id": "home-070",
+      "pile": "home",
+      "emoji": "clown-face",
+      "title": "Blagues nulles",
+      "description": "Chacun sort ses trois pires blagues. Interdiction de rire, même par pitié."
+    },
+    {
+      "id": "home-071",
+      "pile": "home",
+      "emoji": "clapper-board",
+      "title": "Doublage sauvage",
+      "description": "Film en muet, on improvise tous les dialogues. Le scénario devient vite inavouable."
+    },
+    {
+      "id": "home-072",
+      "pile": "home",
+      "emoji": "balance-scale",
+      "title": "Plaidoirie absurde",
+      "description": "Défends une cause ridicule avec une rigueur d'avocat. Le jury (moi) est corrompu."
+    },
+    {
+      "id": "home-073",
+      "pile": "home",
+      "emoji": "desert-island",
+      "title": "Vacances virtuelles",
+      "description": "Street View au hasard et budget imaginaire. On planifie des vacances qu'on ne prendra jamais."
+    },
+    {
+      "id": "home-074",
+      "pile": "home",
+      "foil": true,
+      "emoji": "love-letter",
+      "title": "Loterie des envies",
+      "description": "Chacun écrit trois envies qui font rougir, on en tire une au sort. Exécution immédiate."
+    },
+    {
+      "id": "home-075",
+      "pile": "home",
+      "foil": false,
+      "emoji": "face-with-steam-from-nose",
+      "title": "Engueulade chuchotée",
+      "description": "Dispute bidon sur le sens du rouleau de PQ, en chuchotant pour ne pas réveiller les petits."
+    },
+    {
+      "id": "home-076",
+      "pile": "home",
+      "foil": false,
+      "emoji": "clipboard",
+      "title": "AG extraordinaire",
+      "description": "Réunion de couple très officielle, vote à main levée. Premier point, qui sort les poubelles."
+    },
+    {
+      "id": "home-077",
+      "pile": "home",
+      "foil": false,
+      "emoji": "sparkling-heart",
+      "title": "Premier rencard, prise 2",
+      "description": "On rejoue notre premier rencard au salon, gêne comprise. Cette fois, retouches autorisées."
+    },
+    {
+      "id": "home-078",
+      "pile": "home",
+      "foil": true,
+      "emoji": "stopwatch",
+      "title": "Contre-la-montre",
+      "description": "Dix minutes rien qu'à nous, avant que le baby-phone ne crachote. Efficacité exigée."
+    },
+    {
+      "id": "home-079",
+      "pile": "home",
+      "foil": true,
+      "emoji": "bubbles",
+      "title": "Cycle essorage",
+      "description": "Un baiser contre la machine à laver, tout l'essorage durant. Enfin une corvée qu'on se dispute."
+    },
+    {
+      "id": "home-080",
+      "pile": "home",
+      "emoji": "clipboard",
+      "title": "PowerPoint du soir",
+      "description": "Trois diapos chacun sur un sujet qui n'intéresse personne. Questions du public obligatoires."
+    },
+    {
+      "id": "home-081",
+      "pile": "home",
+      "emoji": "eyes",
+      "title": "Attenborough amateur",
+      "description": "Commente l'autre qui vide le lave-vaisselle, voix feutrée de documentaire animalier."
+    },
+    {
+      "id": "home-082",
+      "pile": "home",
+      "emoji": "couch-and-lamp",
+      "title": "Duel d'inertie",
+      "description": "Câlin immobile sur le canapé. Le premier qui bouge se lève pour la vaisselle."
+    },
+    {
+      "id": "home-083",
+      "pile": "home",
+      "emoji": "musical-notes",
+      "title": "Bande originale",
+      "description": "Trois chansons pour résumer ta semaine. L'autre doit deviner ce qui s'est passé."
+    },
+    {
+      "id": "home-084",
+      "pile": "home",
+      "foil": true,
+      "emoji": "love-letter",
+      "title": "Bons de réduction",
+      "description": "Cinq bons pour des faveurs très tendres, à encaisser quand tu veux. Non cumulables."
+    },
+    {
+      "id": "out-001",
+      "pile": "outdoor",
+      "emoji": "spaghetti",
+      "title": "La Belle et le Clochard",
+      "description": "Resto italien et regards appuyés. On tente la scène du spaghetti, dignité non garantie."
+    },
+    {
+      "id": "out-002",
+      "pile": "outdoor",
+      "emoji": "popcorn",
+      "title": "Cinéma et mépris",
+      "description": "Film choisi au hasard. Le vrai plaisir est de le démolir ensuite comme des critiques aigris."
+    },
+    {
+      "id": "out-003",
+      "pile": "outdoor",
+      "emoji": "classical-building",
+      "title": "Docteurs en art abstrait",
+      "description": "Explications foireuses devant l'art abstrait du musée. Plus c'est prétentieux, mieux c'est."
+    },
+    {
+      "id": "out-004",
+      "pile": "outdoor",
+      "emoji": "sunrise",
+      "title": "Horizon cliché",
+      "description": "Grimper au plus beau point de vue du coin. On fait les profonds en pensant déjà au goûter."
+    },
+    {
+      "id": "out-005",
+      "pile": "outdoor",
+      "emoji": "shopping-bags",
+      "title": "Safari de l'immonde",
+      "description": "Trouver l'objet le plus moche en vitrine. Le juger avec un mépris royal et gratuit."
+    },
+    {
+      "id": "out-006",
+      "pile": "outdoor",
+      "emoji": "old-key",
+      "title": "Test de QI",
+      "description": "Une heure d'escape game pour ne pas paraître stupides, ou pour s'engueuler proprement."
+    },
+    {
+      "id": "out-007",
+      "pile": "outdoor",
+      "emoji": "baguette-bread",
+      "title": "Banquet de fourmis",
+      "description": "Du pain, du vin et de la terre. On mange par terre avec une classe insolente."
+    },
+    {
+      "id": "out-008",
+      "pile": "outdoor",
+      "emoji": "wrapped-gift",
+      "title": "Cadeau de la honte",
+      "description": "Budget minimal. Chacun cherche l'objet le plus ridicule, on échange en terrasse."
+    },
+    {
+      "id": "out-009",
+      "pile": "outdoor",
+      "emoji": "guitar",
+      "title": "Groupies d'un jour",
+      "description": "On devient les fans hystériques d'un musicien de rue. Rappel exigé, même à la flûte de Pan."
+    },
+    {
+      "id": "out-011",
+      "pile": "outdoor",
+      "emoji": "paintbrush",
+      "title": "Snobisme urbain",
+      "description": "Chasse aux graffitis. Analysons des gribouillis comme si c'était du grand art."
+    },
+    {
+      "id": "out-012",
+      "pile": "outdoor",
+      "emoji": "kitchen-knife",
+      "title": "Apprentis bouchers",
+      "description": "Cours de cuisine, évite de te trancher un doigt. On mangera le résultat par fierté."
+    },
+    {
+      "id": "out-013",
+      "pile": "outdoor",
+      "emoji": "bowling",
+      "title": "Bowling de la loose",
+      "description": "Duel en chaussures moches. Celui qui rate sa cible paie sa tournée et sa dignité."
+    },
+    {
+      "id": "out-014",
+      "pile": "outdoor",
+      "emoji": "hot-springs",
+      "title": "Vapeurs tropicales",
+      "description": "Spa et chaleur humide. On ressort tout mou avec l'envie pressante de finir au lit."
+    },
+    {
+      "id": "out-015",
+      "pile": "outdoor",
+      "emoji": "carrot",
+      "title": "Flânerie bobo",
+      "description": "Achetons des légumes oubliés au marché qu'on ne saura jamais cuisiner."
+    },
+    {
+      "id": "out-016",
+      "pile": "outdoor",
+      "emoji": "wine-glass",
+      "title": "Luxe de trottoir",
+      "description": "Un banc, une vue et une bouteille. La meilleure terrasse du monde pour quelques pièces."
+    },
+    {
+      "id": "out-017",
+      "pile": "outdoor",
+      "emoji": "grapes",
+      "title": "Notes de cuir",
+      "description": "Dégustation snob. Fais tourner ton verre et dis des mots compliqués avant l'ivresse."
+    },
+    {
+      "id": "out-018",
+      "pile": "outdoor",
+      "emoji": "chocolate-bar",
+      "title": "Overdose de cacao",
+      "description": "Tournée des chocolatiers. Empiffrons-nous comme des enfants mal élevés."
+    },
+    {
+      "id": "out-019",
+      "pile": "outdoor",
+      "emoji": "bicycle",
+      "title": "Tour de France",
+      "description": "Vélo en ville. On évite les bus, on chasse la terrasse la plus ensoleillée."
+    },
+    {
+      "id": "out-020",
+      "pile": "outdoor",
+      "emoji": "croissant",
+      "title": "Guerre du gluten",
+      "description": "Test ultime du croissant. On en goûte trois et on décrète qui est le roi du beurre."
+    },
+    {
+      "id": "out-021",
+      "pile": "outdoor",
+      "emoji": "cocktail-glass",
+      "title": "Cocktail en altitude",
+      "description": "Verre trop cher sur un rooftop ensoleillé. La vue justifie de payer le prix d'un rein."
+    },
+    {
+      "id": "out-022",
+      "pile": "outdoor",
+      "emoji": "potted-plant",
+      "title": "Tueur de plantes",
+      "description": "En jardinerie, on adopte une plante et on parie sur sa date de décès. Nom ridicule obligatoire."
+    },
+    {
+      "id": "out-023",
+      "pile": "outdoor",
+      "emoji": "water-wave",
+      "title": "Refaire le monde",
+      "description": "Marche au bord de l'eau et grands discours. On refait le monde sans pouvoir ni mandat."
+    },
+    {
+      "id": "out-024",
+      "pile": "outdoor",
+      "emoji": "amphora",
+      "title": "Poterie sensuelle",
+      "description": "On joue avec la terre comme dans Ghost. C'est moche, mais le contact est sexy."
+    },
+    {
+      "id": "out-027",
+      "pile": "outdoor",
+      "emoji": "world-map",
+      "title": "Chasse au trésor",
+      "description": "Geocaching avec le sérieux d'un détective. Cherchons des boîtes comme des adultes bizarres."
+    },
+    {
+      "id": "out-028",
+      "pile": "outdoor",
+      "emoji": "person-climbing",
+      "title": "Spider-couple",
+      "description": "Escalade en duo. Si tu tombes, je te tiens (après avoir ri de ta chute)."
+    },
+    {
+      "id": "out-029",
+      "pile": "outdoor",
+      "emoji": "soccer-ball",
+      "title": "Hooligans du dimanche",
+      "description": "Match local. On hurle pour une équipe inconnue, l'essentiel est de gueuler fort."
+    },
+    {
+      "id": "out-030",
+      "pile": "outdoor",
+      "emoji": "bikini",
+      "title": "Défilé de lingerie",
+      "description": "Je choisis, tu essaies. La vraie séance se fera de toute façon à la maison."
+    },
+    {
+      "id": "out-031",
+      "pile": "outdoor",
+      "emoji": "chess-pawn",
+      "title": "Règles maison",
+      "description": "Café-jeux. On ne comprend rien aux règles, alors on invente les nôtres."
+    },
+    {
+      "id": "out-032",
+      "pile": "outdoor",
+      "emoji": "hot-beverage",
+      "title": "Inconnu en terrasse",
+      "description": "Café au hasard, on arrive séparément. Drague-moi comme une cible riche et facile."
+    },
+    {
+      "id": "out-034",
+      "pile": "outdoor",
+      "foil": true,
+      "emoji": "microscope",
+      "title": "Curiosité scientifique",
+      "description": "Visite d'une boutique chic pour adultes. Regardons les rayons avec le sérieux d'un ingénieur."
+    },
+    {
+      "id": "out-035",
+      "pile": "outdoor",
+      "foil": true,
+      "emoji": "performing-arts",
+      "title": "Plumes et paillettes",
+      "description": "Soirée au cabaret, table au premier rang. On prend des notes pour le retour à la maison."
+    },
+    {
+      "id": "out-036",
+      "pile": "outdoor",
+      "foil": true,
+      "emoji": "fork-and-knife-with-plate",
+      "title": "Discrétion absolue",
+      "description": "Jeux de pieds sous la table du restaurant. Garde un visage de marbre devant le serveur."
+    },
+    {
+      "id": "out-037",
+      "pile": "outdoor",
+      "foil": true,
+      "emoji": "zipper-mouth-face",
+      "title": "Secret bien gardé",
+      "description": "Sortir avec ses plus beaux dessous, sans rien dire. Ce secret rend chaque regard brûlant."
+    },
+    {
+      "id": "out-039",
+      "pile": "outdoor",
+      "emoji": "axe",
+      "title": "Viking déchaîné",
+      "description": "Lancer de haches. Défoulons-nous avant de rentrer s'occuper de nos pulsions."
+    },
+    {
+      "id": "out-040",
+      "pile": "outdoor",
+      "emoji": "books",
+      "title": "Titre évocateur",
+      "description": "En librairie, choisis un livre dont le titre résume ce que tu veux me faire ce soir."
+    },
+    {
+      "id": "out-041",
+      "pile": "outdoor",
+      "emoji": "joystick",
+      "title": "Arcade rétro",
+      "description": "Pac-Man et baston. Retrouvons nos 10 ans et notre mauvaise foi légendaire."
+    },
+    {
+      "id": "out-042",
+      "pile": "outdoor",
+      "emoji": "hot-dog",
+      "title": "Gastronomie de rue",
+      "description": "Manger gras debout. C'est salissant, c'est bon, c'est zéro glamour et on adore."
+    },
+    {
+      "id": "out-043",
+      "pile": "outdoor",
+      "emoji": "bottle-with-popping-cork",
+      "title": "Roulette russe de caviste",
+      "description": "Caviste au hasard, on choisit la bouteille au nom le plus stupide. Advienne que pourra."
+    },
+    {
+      "id": "out-044",
+      "pile": "outdoor",
+      "emoji": "dress",
+      "title": "Police du style",
+      "description": "En terrasse, on juge le look des gens avec cruauté. On est méchants, mais ensemble."
+    },
+    {
+      "id": "out-045",
+      "pile": "outdoor",
+      "emoji": "playground-slide",
+      "title": "Récré des parents",
+      "description": "Pendant que les enfants sont à l'école, on squatte les balançoires du square. Honte assumée."
+    },
+    {
+      "id": "out-046",
+      "pile": "outdoor",
+      "emoji": "soft-ice-cream",
+      "title": "Léchouille glacée",
+      "description": "Glace en cornet, balade en ville. Lèche avec une application indécente."
+    },
+    {
+      "id": "out-047",
+      "pile": "outdoor",
+      "foil": true,
+      "emoji": "love-letter",
+      "title": "Drague à distance",
+      "description": "Pendant qu'on est dans la foule, envoie-moi un message osé. Ne rougis surtout pas."
+    },
+    {
+      "id": "out-048",
+      "pile": "outdoor",
+      "foil": true,
+      "emoji": "camera-with-flash",
+      "title": "Photomaton interdit",
+      "description": "Quatre poses, dont un très long baiser. On espère que la machine ne garde pas de copies."
+    },
+    {
+      "id": "out-049",
+      "pile": "outdoor",
+      "emoji": "fork-and-knife",
+      "title": "Destin subi",
+      "description": "Laisse le serveur choisir tout le repas. On accepte le risque du foie de morue."
+    },
+    {
+      "id": "out-050",
+      "pile": "outdoor",
+      "foil": true,
+      "emoji": "automobile",
+      "title": "Banquette arrière",
+      "description": "Garés en lisière de forêt, blottis à l'arrière. De la vue, il ne reste que la buée."
+    },
+    {
+      "id": "out-053",
+      "pile": "outdoor",
+      "emoji": "p-button",
+      "title": "Critique de stationnement",
+      "description": "Cherchons la voiture la plus mal garée pour se moquer. Un plaisir de gens aigris."
+    },
+    {
+      "id": "out-054",
+      "pile": "outdoor",
+      "emoji": "popcorn",
+      "title": "Séance buissonnière",
+      "description": "Ciné à 14h un mardi, salle vide. On se sent comme des ados qui sèchent les cours."
+    },
+    {
+      "id": "out-055",
+      "pile": "outdoor",
+      "emoji": "pancakes",
+      "title": "Brunch des rescapés",
+      "description": "Œufs, bacon, café à volonté après une nuit hachée par les petits. La récompense des guerriers."
+    },
+    {
+      "id": "out-056",
+      "pile": "outdoor",
+      "emoji": "takeout-box",
+      "title": "Nems à volonté",
+      "description": "Rentabilisons le buffet chinois. La dignité s'arrête au troisième service."
+    },
+    {
+      "id": "out-057",
+      "pile": "outdoor",
+      "emoji": "hiking-boot",
+      "title": "Rando symbolique",
+      "description": "Marcher 2 km pour justifier l'énorme apéro qui suit. Effort purement psychologique."
+    },
+    {
+      "id": "out-058",
+      "pile": "outdoor",
+      "emoji": "bullseye",
+      "title": "Fléchettes et whisky",
+      "description": "On vise le centre, on touche le mur. Le dernier au score paie sa tournée."
+    },
+    {
+      "id": "out-059",
+      "pile": "outdoor",
+      "emoji": "money-bag",
+      "title": "Rêves de millionnaires",
+      "description": "Juger les prix en agence immobilière. Rions de notre pauvreté avec élégance."
+    },
+    {
+      "id": "out-060",
+      "pile": "outdoor",
+      "emoji": "thinking-face",
+      "title": "Vies inventées",
+      "description": "Sur un banc, on invente la vie secrète des passants. Le plus glauque l'emporte."
+    },
+    {
+      "id": "out-061",
+      "pile": "outdoor",
+      "emoji": "shallow-pan-of-food",
+      "title": "Tournée des tapas",
+      "description": "Petits plats à partager, en théorie. Le dernier morceau se dispute à la fourchette."
+    },
+    {
+      "id": "out-062",
+      "pile": "outdoor",
+      "emoji": "fork-and-knife-with-plate",
+      "title": "Table gastronomique",
+      "description": "Sortons le grand jeu et le vocabulaire snob. On savoure avant de craquer le PEL."
+    },
+    {
+      "id": "out-063",
+      "pile": "outdoor",
+      "emoji": "oyster",
+      "title": "Huîtres et vin blanc",
+      "description": "On teste la légende aphrodisiaque avec un sérieux suspect. Iodé et sexy."
+    },
+    {
+      "id": "out-065",
+      "pile": "outdoor",
+      "emoji": "shortcake",
+      "title": "Défi haute pâtisserie",
+      "description": "Saccager un gâteau complexe à la petite cuillère. Le pâtissier serait insulté."
+    },
+    {
+      "id": "out-066",
+      "pile": "outdoor",
+      "emoji": "tropical-fish",
+      "title": "Parrains d'aquarium",
+      "description": "Tournée des poissons. Chacun invente le surnom le plus crétin pour chaque espèce."
+    },
+    {
+      "id": "out-067",
+      "pile": "outdoor",
+      "emoji": "t-shirt",
+      "title": "Relooking cruel",
+      "description": "On choisit la tenue la plus ridicule pour l'autre. Photo obligatoire en cabine."
+    },
+    {
+      "id": "out-068",
+      "pile": "outdoor",
+      "emoji": "water-pistol",
+      "title": "Laser game",
+      "description": "Combat à mort contre des inconnus. Si on se touche par accident, gage immédiat."
+    },
+    {
+      "id": "out-069",
+      "pile": "outdoor",
+      "emoji": "person-rowing-boat",
+      "title": "Pédalo synchronisé",
+      "description": "Pédaler en duo sans coordination. Le seul vrai risque est l'humiliation publique."
+    },
+    {
+      "id": "out-070",
+      "pile": "outdoor",
+      "emoji": "flag-in-hole",
+      "title": "Mini-golf bancal",
+      "description": "Putting hasardeux. Mauvaise foi exigée et triche acceptée si on rit ensemble."
+    },
+    {
+      "id": "out-071",
+      "pile": "outdoor",
+      "emoji": "shopping-bags",
+      "title": "Brocante stratégique",
+      "description": "Chaque trouvaille doit être plaidée à l'autre. Le moins convaincant rentre bredouille."
+    },
+    {
+      "id": "out-072",
+      "pile": "outdoor",
+      "emoji": "world-map",
+      "title": "Touristes paumés",
+      "description": "Visite de sa ville en touristes, mauvais accent obligatoire. Demander son chemin compris."
+    },
+    {
+      "id": "out-073",
+      "pile": "outdoor",
+      "emoji": "racing-car",
+      "title": "Vitesse et rancune",
+      "description": "Course de karting sans pitié. Le perdant rentre à pied et paie l'apéro du retour."
+    },
+    {
+      "id": "out-074",
+      "pile": "outdoor",
+      "emoji": "speedboat",
+      "title": "Bateau-mouche",
+      "description": "Tour en bateau au milieu des touristes. On salue chaque quai comme des stars en tournée."
+    },
+    {
+      "id": "out-075",
+      "pile": "outdoor",
+      "emoji": "selfie",
+      "title": "Influenceur d'un jour",
+      "description": "Poses ridicules en ville pour 10 photos style story. Air pénétré et flou artistique exigés."
+    },
+    {
+      "id": "out-076",
+      "pile": "outdoor",
+      "emoji": "coin",
+      "title": "Errance à pile ou face",
+      "description": "À chaque carrefour, la pièce décide. On assume les impasses comme les points de vue."
+    },
+    {
+      "id": "out-077",
+      "pile": "outdoor",
+      "emoji": "shushing-face",
+      "title": "Fous rires interdits",
+      "description": "En bibliothèque, faire craquer l'autre sans un bruit. L'expulsion vaut victoire commune."
+    },
+    {
+      "id": "out-078",
+      "pile": "outdoor",
+      "emoji": "ice-skate",
+      "title": "Bambi sur glace",
+      "description": "Patinoire en duo, chevilles en option. Le premier au sol paie le chocolat chaud."
+    },
+    {
+      "id": "out-079",
+      "pile": "outdoor",
+      "foil": true,
+      "emoji": "love-hotel",
+      "title": "Amants de passage",
+      "description": "Hôtel en pleine journée et faux noms à l'accueil. « Ne pas déranger » pendant deux heures."
+    },
+    {
+      "id": "out-080",
+      "pile": "outdoor",
+      "foil": false,
+      "emoji": "couch-and-lamp",
+      "title": "Couple témoin",
+      "description": "Au rayon meubles d'IKEA, on vit une vie parfaite de cinq minutes dans chaque pièce d'expo."
+    },
+    {
+      "id": "out-081",
+      "pile": "outdoor",
+      "foil": false,
+      "emoji": "woman-dancing",
+      "title": "Qui mène la danse",
+      "description": "Cours d'essai de tango. On découvre enfin qui commande vraiment dans ce couple."
+    },
+    {
+      "id": "out-082",
+      "pile": "outdoor",
+      "foil": false,
+      "emoji": "lion",
+      "title": "Portrait animalier",
+      "description": "Au zoo, chacun trouve l'animal qui ressemble le plus à l'autre. Argumentaire exigé."
+    },
+    {
+      "id": "out-083",
+      "pile": "outdoor",
+      "foil": false,
+      "emoji": "hot-pepper",
+      "title": "Larmes de piment",
+      "description": "Resto épicé, on monte d'un cran à chaque plat. Le premier qui pleure paie l'addition."
+    },
+    {
+      "id": "out-084",
+      "pile": "outdoor",
+      "emoji": "ferris-wheel",
+      "title": "Fête foraine en douce",
+      "description": "Manèges et barbe à papa pendant que les enfants sont à l'école. On ne leur dira rien."
+    },
+    {
+      "id": "out-085",
+      "pile": "outdoor",
+      "emoji": "telescope",
+      "title": "Constellations maison",
+      "description": "Au planétarium, chacun baptise une constellation d'après un défaut de l'autre."
+    },
+    {
+      "id": "out-086",
+      "pile": "outdoor",
+      "emoji": "bird",
+      "title": "Ornithos du dimanche",
+      "description": "Balade au parc, chacun nomme les oiseaux d'après un collègue qu'ils lui rappellent."
+    }
+  ]
+}

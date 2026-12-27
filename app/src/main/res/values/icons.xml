@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The launcher icons, one per palette. -->
+<resources>
+  <color name="icon_couplecards_background">#C91C50</color>
+  <color name="icon_couplecards_foreground">#FFE1E3</color>
+  <color name="icon_sunset_background">#B74100</color>
+  <color name="icon_sunset_foreground">#FFE2D8</color>
+  <color name="icon_lagoon_background">#007380</color>
+  <color name="icon_lagoon_foreground">#B1F3FF</color>
+  <color name="icon_meadow_background">#157921</color>
+  <color name="icon_meadow_foreground">#9EFF95</color>
+  <color name="icon_dynamic_background">#910034</color>
+  <color name="icon_dynamic_foreground">#FFB2BC</color>
+</resources>

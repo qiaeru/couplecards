@@ -1,0 +1,1146 @@
+{
+  "version": 1,
+  "cards": [
+    {
+      "id": "home-001",
+      "pile": "home",
+      "emoji": "candle",
+      "title": "Aristocracia de salón",
+      "description": "Velas y aires altivos. El primero que se ría termina fregando los platos como un plebeyo."
+    },
+    {
+      "id": "home-002",
+      "pile": "home",
+      "emoji": "game-die",
+      "title": "Juegos de mala fe",
+      "description": "Duelo de mesa donde hacer trampas es un deber. El perdedor deberá un favor irrazonable."
+    },
+    {
+      "id": "home-003",
+      "pile": "home",
+      "emoji": "person-getting-massage",
+      "title": "Masaje poco terapéutico",
+      "description": "Masaje que se descontrola rápido. En cuanto cae una prenda, pasamos a otra cosa."
+    },
+    {
+      "id": "home-004",
+      "pile": "home",
+      "foil": true,
+      "emoji": "clapper-board",
+      "title": "Cine tórrido",
+      "description": "Peli tórrida «por la trama». ¿Apostamos cuántos minutos aguantamos mirando la pantalla?"
+    },
+    {
+      "id": "home-005",
+      "pile": "home",
+      "emoji": "person-in-steamy-room",
+      "title": "Dignidad en pausa",
+      "description": "Mascarillas de arcilla y caras de monstruo. El que ría primero pierde su atractivo esta noche."
+    },
+    {
+      "id": "home-006",
+      "pile": "home",
+      "emoji": "sleeping-face",
+      "title": "Duelo de bostezos",
+      "description": "Viendo la peli, el primero que se quede frito prepara el desayuno en la cama."
+    },
+    {
+      "id": "home-007",
+      "pile": "home",
+      "emoji": "musical-notes",
+      "title": "Batalla de playback",
+      "description": "Playback de tu canción fetiche con fervor de rockero. El menos creíble dobla la ropa."
+    },
+    {
+      "id": "home-008",
+      "pile": "home",
+      "emoji": "bathtub",
+      "title": "Sardinas en aceite",
+      "description": "Baño compartido con rodilla en la espalda y jabón en el ojo. Incómodo pero rico."
+    },
+    {
+      "id": "home-009",
+      "pile": "home",
+      "emoji": "see-no-evil-monkey",
+      "title": "Confianza ciega",
+      "description": "Ojos vendados, boca abierta. Pruebas lo que te ofrezco y asumes cada mueca."
+    },
+    {
+      "id": "home-010",
+      "pile": "home",
+      "emoji": "bed",
+      "title": "Zona sin ley",
+      "description": "Fortín de cojines en el salón. Espacio estrecho para acercamientos poco santos."
+    },
+    {
+      "id": "home-011",
+      "pile": "home",
+      "foil": true,
+      "emoji": "camera",
+      "title": "Pruebas comprometedoras",
+      "description": "Sesión de fotos improvisada. Empezamos con retratos y acabamos con archivos secretos."
+    },
+    {
+      "id": "home-012",
+      "pile": "home",
+      "emoji": "woman-dancing",
+      "title": "Escuela de espinillas",
+      "description": "Baile en el salón entre la mesita y el sofá. Contamos golpes, no pasos."
+    },
+    {
+      "id": "home-013",
+      "pile": "home",
+      "emoji": "headphone",
+      "title": "Adivina la canción",
+      "description": "Adivina el artista o acepta el castigo. Tu incultura musical te va a salir cara."
+    },
+    {
+      "id": "home-014",
+      "pile": "home",
+      "foil": true,
+      "emoji": "game-die",
+      "title": "Probabilidad textil",
+      "description": "Los dados deciden quién pierde un calcetín o el jersey. Las mates nunca engancharon tanto."
+    },
+    {
+      "id": "home-015",
+      "pile": "home",
+      "foil": true,
+      "emoji": "open-book",
+      "title": "Lectura para adultos",
+      "description": "Léeme un texto subido de tono con cara de notario. Si te ríes, empiezas de nuevo con castigo."
+    },
+    {
+      "id": "home-016",
+      "pile": "home",
+      "emoji": "tropical-drink",
+      "title": "Cócteles con rencor",
+      "description": "Cada uno inventa un cóctel con el nombre de un defecto del otro. El Roncador va de un trago."
+    },
+    {
+      "id": "home-017",
+      "pile": "home",
+      "emoji": "no-mobile-phones",
+      "title": "Detox digital",
+      "description": "Teléfonos en un cajón toda la noche. A ver si todavía tenemos algo que decirnos."
+    },
+    {
+      "id": "home-018",
+      "pile": "home",
+      "emoji": "pizza",
+      "title": "Manos en la masa",
+      "description": "Pizza casera y harina por todas partes. El peor cocinero lo compensa con flexibilidad."
+    },
+    {
+      "id": "home-019",
+      "pile": "home",
+      "emoji": "magnifying-glass-tilted-left",
+      "title": "Interrogatorio duro",
+      "description": "¿Quién se acabó el chocolate? Un agente, un sospechoso y una coartada que aguante diez minutos."
+    },
+    {
+      "id": "home-020",
+      "pile": "home",
+      "foil": true,
+      "emoji": "person-in-lotus-position",
+      "title": "Nudos para torpes",
+      "description": "Yoga en pareja, bien pegados. El equilibrio es opcional, caerse encima del otro es obligatorio."
+    },
+    {
+      "id": "home-021",
+      "pile": "home",
+      "emoji": "candle",
+      "title": "Estrategia de ambiente",
+      "description": "Diez minutos para convertir el dormitorio en suite nupcial con lo que haya, Lego incluido."
+    },
+    {
+      "id": "home-022",
+      "pile": "home",
+      "emoji": "two-hearts",
+      "title": "Miel y tópicos",
+      "description": "Romanticona empalagosa y mimos excesivos. Pañuelos a mano (o un cubo)."
+    },
+    {
+      "id": "home-023",
+      "pile": "home",
+      "emoji": "teacup-without-handle",
+      "title": "Jubilación anticipada",
+      "description": "Infusión y manta, modo abuelitos. Calma chicha antes de la tormenta bajo el edredón."
+    },
+    {
+      "id": "home-024",
+      "pile": "home",
+      "emoji": "musical-notes",
+      "title": "Juicio musical",
+      "description": "Escuchamos los éxitos del momento y los destrozamos. Todo tiempo pasado fue mejor, probado."
+    },
+    {
+      "id": "home-026",
+      "pile": "home",
+      "emoji": "artist-palette",
+      "title": "Picasso sobre piel",
+      "description": "Pintura con los dedos y batalla de pinceles. Cuanto peor el lienzo, mejor."
+    },
+    {
+      "id": "home-027",
+      "pile": "home",
+      "emoji": "framed-picture",
+      "title": "Museo de la vergüenza",
+      "description": "Fotos antiguas una tras otra. Nos reímos de nuestros looks de antes como abuelos nostálgicos."
+    },
+    {
+      "id": "home-029",
+      "pile": "home",
+      "emoji": "puzzle-piece",
+      "title": "Negociación de puzle",
+      "description": "Paciencia y concentración. La última pieza se cambia por un favor no negociable."
+    },
+    {
+      "id": "home-030",
+      "pile": "home",
+      "emoji": "takeout-box",
+      "title": "Sabores lejanos",
+      "description": "Comida exótica pedida al azar. Si nos atragantamos, es que hemos viajado de verdad."
+    },
+    {
+      "id": "home-031",
+      "pile": "home",
+      "foil": true,
+      "emoji": "man-cook",
+      "title": "Uniforme ligero",
+      "description": "Cocinar con un delantal y una sonrisa. Mejor evitamos las frituras."
+    },
+    {
+      "id": "home-033",
+      "pile": "home",
+      "foil": true,
+      "emoji": "lipstick",
+      "title": "Tatuajes efímeros",
+      "description": "Tu espalda es mi lienzo. Dibujo mis deseos con pintalabios y te toca adivinarlos."
+    },
+    {
+      "id": "home-034",
+      "pile": "home",
+      "foil": true,
+      "emoji": "strawberry",
+      "title": "Postre sin manos",
+      "description": "Un postre compartido de boca en boca. Se saborea sin manos, pero con apetito."
+    },
+    {
+      "id": "home-035",
+      "pile": "home",
+      "emoji": "foot",
+      "title": "Podólogo impostor",
+      "description": "Masaje de pies con diagnóstico gravísimo para cada dedo. El seguro no lo cubre."
+    },
+    {
+      "id": "home-036",
+      "pile": "home",
+      "foil": true,
+      "emoji": "coin",
+      "title": "Dejarse llevar",
+      "description": "Una moneda decide quién manda esta noche y quién se deja llevar. Se cambia cuando uno lo pida."
+    },
+    {
+      "id": "home-037",
+      "pile": "home",
+      "foil": true,
+      "emoji": "feather",
+      "title": "Tortura con pluma",
+      "description": "Sin moverte y con los ojos cerrados, a merced de una pluma. Prohibido reír o suplicar."
+    },
+    {
+      "id": "home-038",
+      "pile": "home",
+      "foil": true,
+      "emoji": "shushing-face",
+      "title": "Confesiones nocturnas",
+      "description": "Verdad o reto para adultos, a media luz. Un solo comodín por persona, no lo malgastes."
+    },
+    {
+      "id": "home-040",
+      "pile": "home",
+      "foil": true,
+      "emoji": "crown",
+      "title": "Devoción exclusiva",
+      "description": "Esta noche mis deseos pueden esperar. Mi única misión es hacerte ver las estrellas."
+    },
+    {
+      "id": "home-041",
+      "pile": "home",
+      "emoji": "monkey",
+      "title": "Mimos de primates",
+      "description": "Caricias craneales infinitas. Perdemos la humanidad y volvemos a ser monitos."
+    },
+    {
+      "id": "home-042",
+      "pile": "home",
+      "emoji": "basket",
+      "title": "Vivac en la alfombra",
+      "description": "Picnic en el salón. Menos comodidad y migas en tu trasero."
+    },
+    {
+      "id": "home-043",
+      "pile": "home",
+      "emoji": "ghost",
+      "title": "Escalofríos tácticos",
+      "description": "Peli de terror a oscuras. Excusa perfecta para apretarse el uno contra el otro."
+    },
+    {
+      "id": "home-044",
+      "pile": "home",
+      "emoji": "video-game",
+      "title": "Duelo de píxeles",
+      "description": "Torneo de videojuegos. El ganador se hace rey, el perdedor su humilde sirviente."
+    },
+    {
+      "id": "home-045",
+      "pile": "home",
+      "emoji": "scissors",
+      "title": "Taller de arte bruto",
+      "description": "Hacemos juntos un trasto inútil. Acabará en la basura, pero nos habremos reído."
+    },
+    {
+      "id": "home-046",
+      "pile": "home",
+      "emoji": "bowl-with-spoon",
+      "title": "MasterChef de sobras",
+      "description": "Improvisación total con la nevera. Si es comestible, hemos hecho trampa en algo."
+    },
+    {
+      "id": "home-047",
+      "pile": "home",
+      "foil": true,
+      "emoji": "hourglass-done",
+      "title": "Lentitud insoportable",
+      "description": "Acercarse a cámara lenta, estilo documental de animales. El primero que acelera, pierde."
+    },
+    {
+      "id": "home-048",
+      "pile": "home",
+      "foil": true,
+      "emoji": "graduation-cap",
+      "title": "Lección privada",
+      "description": "Enséñame cómo te gusta que te besen. Examen práctico al final de la noche."
+    },
+    {
+      "id": "home-049",
+      "pile": "home",
+      "foil": true,
+      "emoji": "kiss-mark",
+      "title": "Territorio conquistado",
+      "description": "Besos en el cuello, carmín en la camisa. Cúbreme de pruebas visibles."
+    },
+    {
+      "id": "home-050",
+      "pile": "home",
+      "foil": true,
+      "emoji": "speech-balloon",
+      "title": "Palabras prohibidas",
+      "description": "Susúrrame al oído lo que nunca dirías en voz alta. Sin filtros y a oscuras."
+    },
+    {
+      "id": "home-051",
+      "pile": "home",
+      "emoji": "hamburger",
+      "title": "Crítica de grasa",
+      "description": "Reseñemos un fast-food a domicilio como un Michelin. Hay que hablar del colesterol con pompa."
+    },
+    {
+      "id": "home-052",
+      "pile": "home",
+      "emoji": "balance-scale",
+      "title": "Juicio final",
+      "description": "Test de pureza dudoso encontrado en internet. Excusa para reírte de tu pasado."
+    },
+    {
+      "id": "home-053",
+      "pile": "home",
+      "emoji": "package",
+      "title": "Arqueología de cajón",
+      "description": "Vaciamos el cajón de los trastos y nos reímos de nuestros tesoros rotos o caducados."
+    },
+    {
+      "id": "home-054",
+      "pile": "home",
+      "emoji": "red-question-mark",
+      "title": "Vuelta a primaria",
+      "description": "Quiz nivel primaria. Cuidado, tu ego puede llevarse un golpe mortal."
+    },
+    {
+      "id": "home-055",
+      "pile": "home",
+      "emoji": "coin",
+      "title": "Cara gano, cruz pierdes",
+      "description": "Apostamos castigos descabellados a cara o cruz. El perdedor lo cumple hasta el final."
+    },
+    {
+      "id": "home-056",
+      "pile": "home",
+      "emoji": "bottle-with-popping-cork",
+      "title": "Mezclas mortales",
+      "description": "Vaciemos los fondos de botellas olvidadas. O hallamos un clásico, o nos desmayamos."
+    },
+    {
+      "id": "home-057",
+      "pile": "home",
+      "emoji": "thumbs-up",
+      "title": "Guerra de pulgares",
+      "description": "Brutal y eficaz. El perdedor recoge la mesa o concede un favor al momento."
+    },
+    {
+      "id": "home-058",
+      "pile": "home",
+      "emoji": "performing-arts",
+      "title": "Shakespeare de saldo",
+      "description": "Interpreta una escena inverosímil sin pestañear. El primero que ceda pierde el honor."
+    },
+    {
+      "id": "home-059",
+      "pile": "home",
+      "emoji": "chess-pawn",
+      "title": "Duelo de damas",
+      "description": "Cada ficha comida es excusa para una pequeña exigencia muy personal."
+    },
+    {
+      "id": "home-060",
+      "pile": "home",
+      "emoji": "eyes",
+      "title": "Hipnosis ocular",
+      "description": "El primero que parpadee pierde. Tensión inútil que suele acabar en beso."
+    },
+    {
+      "id": "home-061",
+      "pile": "home",
+      "emoji": "broom",
+      "title": "Limpieza subversiva",
+      "description": "Tareas cronometradas en pareja. Cada queja o suspiro se convierte en castigo."
+    },
+    {
+      "id": "home-062",
+      "pile": "home",
+      "emoji": "microphone",
+      "title": "Karaoke de salón",
+      "description": "Micro improvisado en YouTube. El más desafinado paga la ronda de agua."
+    },
+    {
+      "id": "home-063",
+      "pile": "home",
+      "emoji": "couple-with-heart",
+      "title": "Quiz de pareja",
+      "description": "Preguntas trampa sobre el otro. El menos informado demuestra su amor con una tarea."
+    },
+    {
+      "id": "home-064",
+      "pile": "home",
+      "emoji": "crystal-ball",
+      "title": "Astrología de pacotilla",
+      "description": "Lectura solemne del horóscopo del día. Destrozamos cada predicción sin piedad."
+    },
+    {
+      "id": "home-065",
+      "pile": "home",
+      "emoji": "envelope",
+      "title": "Cartas al futuro",
+      "description": "Carta a nosotros mismos dentro de 10 años. Se lee en voz alta, vergüenza ajena asegurada."
+    },
+    {
+      "id": "home-066",
+      "pile": "home",
+      "emoji": "hammer",
+      "title": "Montaje IKEA",
+      "description": "Montaje de un mueble en pareja. La pareja que sobrevive al manual sobrevive a todo."
+    },
+    {
+      "id": "home-067",
+      "pile": "home",
+      "emoji": "books",
+      "title": "Ruleta Wikipedia",
+      "description": "Página de Wikipedia al azar. Preséntala con seriedad de catedrático."
+    },
+    {
+      "id": "home-068",
+      "pile": "home",
+      "emoji": "rolling-on-the-floor-laughing",
+      "title": "Batalla de memes",
+      "description": "Cada uno hace 3 memes del otro en 10 minutos. El menos gracioso paga el café."
+    },
+    {
+      "id": "home-069",
+      "pile": "home",
+      "emoji": "writing-hand",
+      "title": "Novela a relevos",
+      "description": "Una historia escrita por frases alternas. Bonus por cada giro absurdo."
+    },
+    {
+      "id": "home-070",
+      "pile": "home",
+      "emoji": "clown-face",
+      "title": "Chistes malos",
+      "description": "Cada uno cuenta sus tres peores chistes. Prohibido reírse, ni siquiera por pena."
+    },
+    {
+      "id": "home-071",
+      "pile": "home",
+      "emoji": "clapper-board",
+      "title": "Doblaje salvaje",
+      "description": "Peli en silencio, improvisamos todos los diálogos. El guion degenera enseguida."
+    },
+    {
+      "id": "home-072",
+      "pile": "home",
+      "emoji": "balance-scale",
+      "title": "Alegato absurdo",
+      "description": "Defiende una causa ridícula con rigor de abogado. El jurado (yo) acepta sobornos."
+    },
+    {
+      "id": "home-073",
+      "pile": "home",
+      "emoji": "desert-island",
+      "title": "Vacaciones virtuales",
+      "description": "Street View al azar y presupuesto imaginario. Planeamos el viaje que nunca haremos."
+    },
+    {
+      "id": "home-074",
+      "pile": "home",
+      "foil": true,
+      "emoji": "love-letter",
+      "title": "Lotería de deseos",
+      "description": "Cada uno escribe tres deseos que sonrojan y se sortea uno. Ejecución inmediata."
+    },
+    {
+      "id": "home-075",
+      "pile": "home",
+      "foil": false,
+      "emoji": "face-with-steam-from-nose",
+      "title": "Pelea en susurros",
+      "description": "Pelea falsa sobre hacia dónde va el papel higiénico, en susurros para no despertar a los niños."
+    },
+    {
+      "id": "home-076",
+      "pile": "home",
+      "foil": false,
+      "emoji": "clipboard",
+      "title": "Junta extraordinaria",
+      "description": "Reunión de pareja muy oficial, votación a mano alzada. Primer punto, quién saca la basura."
+    },
+    {
+      "id": "home-077",
+      "pile": "home",
+      "foil": false,
+      "emoji": "sparkling-heart",
+      "title": "Primera cita, toma dos",
+      "description": "Repetimos nuestra primera cita en el salón, incomodidad incluida. Esta vez, con retoques."
+    },
+    {
+      "id": "home-078",
+      "pile": "home",
+      "foil": true,
+      "emoji": "stopwatch",
+      "title": "Contrarreloj",
+      "description": "Diez minutos solo para nosotros, antes de que cruja el monitor de bebé. Eficiencia obligatoria."
+    },
+    {
+      "id": "home-079",
+      "pile": "home",
+      "foil": true,
+      "emoji": "bubbles",
+      "title": "Centrifugado",
+      "description": "Un beso contra la lavadora, todo el centrifugado. Por fin una tarea que nos disputamos."
+    },
+    {
+      "id": "home-080",
+      "pile": "home",
+      "emoji": "clipboard",
+      "title": "PowerPoint nocturno",
+      "description": "Tres diapositivas cada uno sobre un tema que no importa a nadie. Preguntas obligatorias."
+    },
+    {
+      "id": "home-081",
+      "pile": "home",
+      "emoji": "eyes",
+      "title": "Attenborough casero",
+      "description": "Narra cómo el otro vacía el lavavajillas, con voz baja de documental de animales."
+    },
+    {
+      "id": "home-082",
+      "pile": "home",
+      "emoji": "couch-and-lamp",
+      "title": "Duelo de inercia",
+      "description": "Abrazo inmóvil en el sofá. El primero que se mueva se levanta a fregar los platos."
+    },
+    {
+      "id": "home-083",
+      "pile": "home",
+      "emoji": "musical-notes",
+      "title": "Banda sonora",
+      "description": "Tres canciones resumen tu semana. El otro tiene que adivinar qué ha pasado."
+    },
+    {
+      "id": "home-084",
+      "pile": "home",
+      "foil": true,
+      "emoji": "love-letter",
+      "title": "Talonario de vales",
+      "description": "Cinco vales para favores muy tiernos, canjeables cuando quieras. No acumulables."
+    },
+    {
+      "id": "out-001",
+      "pile": "outdoor",
+      "emoji": "spaghetti",
+      "title": "La dama y el vagabundo",
+      "description": "Restaurante italiano y miradas cargadas. Intentamos la escena del espagueti, dignidad aparte."
+    },
+    {
+      "id": "out-002",
+      "pile": "outdoor",
+      "emoji": "popcorn",
+      "title": "Cine y desprecio",
+      "description": "Peli al azar. El verdadero placer es demolerla después como críticos amargados."
+    },
+    {
+      "id": "out-003",
+      "pile": "outdoor",
+      "emoji": "classical-building",
+      "title": "Doctores en arte moderno",
+      "description": "Explicaciones absurdas ante el arte abstracto del museo. Cuanto más pretencioso, mejor."
+    },
+    {
+      "id": "out-004",
+      "pile": "outdoor",
+      "emoji": "sunrise",
+      "title": "Horizonte cliché",
+      "description": "Subimos al mejor mirador de la zona. Nos ponemos profundos pensando ya en la merienda."
+    },
+    {
+      "id": "out-005",
+      "pile": "outdoor",
+      "emoji": "shopping-bags",
+      "title": "Safari de lo feo",
+      "description": "Encontrar el objeto más feo en un escaparate. Juzgarlo con desprecio regio y gratuito."
+    },
+    {
+      "id": "out-006",
+      "pile": "outdoor",
+      "emoji": "old-key",
+      "title": "Test de inteligencia",
+      "description": "Una hora de escape room para no parecer idiotas, o al menos para pelearnos como es debido."
+    },
+    {
+      "id": "out-007",
+      "pile": "outdoor",
+      "emoji": "baguette-bread",
+      "title": "Banquete de hormigas",
+      "description": "Pan, vino y tierra. Comemos en el suelo con una clase insolente."
+    },
+    {
+      "id": "out-008",
+      "pile": "outdoor",
+      "emoji": "wrapped-gift",
+      "title": "Regalo de la vergüenza",
+      "description": "Presupuesto mínimo. Cada uno busca el objeto más absurdo, intercambio en terraza."
+    },
+    {
+      "id": "out-009",
+      "pile": "outdoor",
+      "emoji": "guitar",
+      "title": "Groupies por un día",
+      "description": "Nos volvemos fans histéricos de un músico callejero. Pedimos bis, incluso a la flauta de Pan."
+    },
+    {
+      "id": "out-011",
+      "pile": "outdoor",
+      "emoji": "paintbrush",
+      "title": "Esnobismo urbano",
+      "description": "Caza de grafitis. Analizamos los garabatos como si fuesen alta cultura."
+    },
+    {
+      "id": "out-012",
+      "pile": "outdoor",
+      "emoji": "kitchen-knife",
+      "title": "Aprendices carniceros",
+      "description": "Curso de cocina, no te cortes un dedo. Nos comemos el resultado por orgullo."
+    },
+    {
+      "id": "out-013",
+      "pile": "outdoor",
+      "emoji": "bowling",
+      "title": "Bolos del fracaso",
+      "description": "Duelo con zapatos feos. Quien falla paga la ronda y la dignidad."
+    },
+    {
+      "id": "out-014",
+      "pile": "outdoor",
+      "emoji": "hot-springs",
+      "title": "Vapores tropicales",
+      "description": "Spa y calor húmedo. Salimos blanditos con ganas urgentes de acabar en la cama."
+    },
+    {
+      "id": "out-015",
+      "pile": "outdoor",
+      "emoji": "carrot",
+      "title": "Paseo hipster",
+      "description": "Compramos en el mercado verduras rarísimas que nunca sabremos cocinar."
+    },
+    {
+      "id": "out-016",
+      "pile": "outdoor",
+      "emoji": "wine-glass",
+      "title": "Lujo de acera",
+      "description": "Un banco, una vista, una botella. La mejor terraza del mundo por cuatro monedas."
+    },
+    {
+      "id": "out-017",
+      "pile": "outdoor",
+      "emoji": "grapes",
+      "title": "Notas de cuero",
+      "description": "Cata esnob. Haz girar la copa y suelta palabras rebuscadas antes de que se te suba el vino."
+    },
+    {
+      "id": "out-018",
+      "pile": "outdoor",
+      "emoji": "chocolate-bar",
+      "title": "Sobredosis de cacao",
+      "description": "Tour de chocolaterías. Atiborrémonos como niños maleducados."
+    },
+    {
+      "id": "out-019",
+      "pile": "outdoor",
+      "emoji": "bicycle",
+      "title": "Tour de France",
+      "description": "Bici por la ciudad. Esquivamos los buses, vamos a por la terraza más soleada."
+    },
+    {
+      "id": "out-020",
+      "pile": "outdoor",
+      "emoji": "croissant",
+      "title": "Guerra del gluten",
+      "description": "Test definitivo del cruasán. Probamos tres y coronamos al rey de la mantequilla."
+    },
+    {
+      "id": "out-021",
+      "pile": "outdoor",
+      "emoji": "cocktail-glass",
+      "title": "Cóctel en altura",
+      "description": "Copa demasiado cara en una azotea soleada. Las vistas valen el precio de un riñón."
+    },
+    {
+      "id": "out-022",
+      "pile": "outdoor",
+      "emoji": "potted-plant",
+      "title": "Asesino de plantas",
+      "description": "En el vivero adoptamos una planta y apostamos cuándo muere. Nombre ridículo obligatorio."
+    },
+    {
+      "id": "out-023",
+      "pile": "outdoor",
+      "emoji": "water-wave",
+      "title": "Arreglar el mundo",
+      "description": "Paseo junto al agua y grandes discursos. Arreglamos el mundo sin poder ni mandato."
+    },
+    {
+      "id": "out-024",
+      "pile": "outdoor",
+      "emoji": "amphora",
+      "title": "Cerámica sensual",
+      "description": "Jugamos con la arcilla como en Ghost. Queda feo, pero el contacto es sexy."
+    },
+    {
+      "id": "out-027",
+      "pile": "outdoor",
+      "emoji": "world-map",
+      "title": "Búsqueda del tesoro",
+      "description": "Geocaching con seriedad de detective. Buscamos cajas como adultos raros."
+    },
+    {
+      "id": "out-028",
+      "pile": "outdoor",
+      "emoji": "person-climbing",
+      "title": "Pareja araña",
+      "description": "Escalada en dúo. Si caes, te sujeto (después de reírme de tu caída)."
+    },
+    {
+      "id": "out-029",
+      "pile": "outdoor",
+      "emoji": "soccer-ball",
+      "title": "Hooligans dominicales",
+      "description": "Partido local. Gritamos por un equipo desconocido, lo importante es chillar fuerte."
+    },
+    {
+      "id": "out-030",
+      "pile": "outdoor",
+      "emoji": "bikini",
+      "title": "Pasarela de lencería",
+      "description": "Yo elijo, tú te lo pruebas. El verdadero pase se hace en casa."
+    },
+    {
+      "id": "out-031",
+      "pile": "outdoor",
+      "emoji": "chess-pawn",
+      "title": "Reglas de la casa",
+      "description": "Café de juegos de mesa. No entendemos las reglas, así que inventamos las nuestras."
+    },
+    {
+      "id": "out-032",
+      "pile": "outdoor",
+      "emoji": "hot-beverage",
+      "title": "Desconocido en terraza",
+      "description": "Café al azar, llegamos por separado. Lígame como si fuese una presa rica y fácil."
+    },
+    {
+      "id": "out-034",
+      "pile": "outdoor",
+      "foil": true,
+      "emoji": "microscope",
+      "title": "Curiosidad científica",
+      "description": "Visita a una boutique chic para adultos. Miramos los estantes con la seriedad de un ingeniero."
+    },
+    {
+      "id": "out-035",
+      "pile": "outdoor",
+      "foil": true,
+      "emoji": "performing-arts",
+      "title": "Plumas y lentejuelas",
+      "description": "Noche de cabaret, mesa en primera fila. Tomamos apuntes para cuando volvamos a casa."
+    },
+    {
+      "id": "out-036",
+      "pile": "outdoor",
+      "foil": true,
+      "emoji": "fork-and-knife-with-plate",
+      "title": "Discreción absoluta",
+      "description": "Piececitos bajo la mesa del restaurante. Cara de póker cuando llegue el camarero."
+    },
+    {
+      "id": "out-037",
+      "pile": "outdoor",
+      "foil": true,
+      "emoji": "zipper-mouth-face",
+      "title": "Secreto bien guardado",
+      "description": "Salir con la ropa interior más bonita y no decir nada. El secreto hace que cada mirada queme."
+    },
+    {
+      "id": "out-039",
+      "pile": "outdoor",
+      "emoji": "axe",
+      "title": "Vikingo desatado",
+      "description": "Lanzamiento de hacha. Nos desfogamos antes de volver a casa a saciar pulsiones."
+    },
+    {
+      "id": "out-040",
+      "pile": "outdoor",
+      "emoji": "books",
+      "title": "Título sugerente",
+      "description": "En la librería, elige un libro cuyo título resuma lo que quieres hacerme esta noche."
+    },
+    {
+      "id": "out-041",
+      "pile": "outdoor",
+      "emoji": "joystick",
+      "title": "Recreativos retro",
+      "description": "Pac-Man y juegos de lucha. Volvemos a tener 10 años, con nuestra mala fe legendaria."
+    },
+    {
+      "id": "out-042",
+      "pile": "outdoor",
+      "emoji": "hot-dog",
+      "title": "Gastronomía callejera",
+      "description": "Fritanga de pie. Mancha, está buenísima, cero glamour y nos encanta."
+    },
+    {
+      "id": "out-043",
+      "pile": "outdoor",
+      "emoji": "bottle-with-popping-cork",
+      "title": "Ruleta de vinoteca",
+      "description": "Vinoteca al azar, elegimos la botella con el nombre más tonto. Que sea lo que Dios quiera."
+    },
+    {
+      "id": "out-044",
+      "pile": "outdoor",
+      "emoji": "dress",
+      "title": "Policía del estilo",
+      "description": "En terraza, juzgamos el look de la gente con crueldad. Somos malos, pero juntos."
+    },
+    {
+      "id": "out-045",
+      "pile": "outdoor",
+      "emoji": "playground-slide",
+      "title": "Recreo para padres",
+      "description": "Mientras los niños están en la escuela, tomamos los columpios del parque. Cero vergüenza."
+    },
+    {
+      "id": "out-046",
+      "pile": "outdoor",
+      "emoji": "soft-ice-cream",
+      "title": "Cucurucho indecente",
+      "description": "Helado en cucurucho, paseo por la ciudad. Lame con dedicación indecorosa."
+    },
+    {
+      "id": "out-047",
+      "pile": "outdoor",
+      "foil": true,
+      "emoji": "love-letter",
+      "title": "Ligoteo a distancia",
+      "description": "En plena multitud, mándame un mensaje atrevido. Y sobre todo no te sonrojes."
+    },
+    {
+      "id": "out-048",
+      "pile": "outdoor",
+      "foil": true,
+      "emoji": "camera-with-flash",
+      "title": "Fotomatón prohibido",
+      "description": "Cuatro poses, la última un beso largo. Esperamos que la máquina no guarde copias."
+    },
+    {
+      "id": "out-049",
+      "pile": "outdoor",
+      "emoji": "fork-and-knife",
+      "title": "Destino impuesto",
+      "description": "Deja que el camarero elija todo el menú. Asumimos el riesgo del hígado de bacalao."
+    },
+    {
+      "id": "out-050",
+      "pile": "outdoor",
+      "foil": true,
+      "emoji": "automobile",
+      "title": "Asiento trasero",
+      "description": "Aparcados junto al bosque, acurrucados detrás. De las vistas solo queda el vaho."
+    },
+    {
+      "id": "out-053",
+      "pile": "outdoor",
+      "emoji": "p-button",
+      "title": "Crítica de aparcamiento",
+      "description": "A buscar el coche peor aparcado para reírnos. Placer de gente amargada."
+    },
+    {
+      "id": "out-054",
+      "pile": "outdoor",
+      "emoji": "popcorn",
+      "title": "Escapada al cine",
+      "description": "Cine a las 14 h un martes, sala vacía. Nos sentimos adolescentes que se saltan las clases."
+    },
+    {
+      "id": "out-055",
+      "pile": "outdoor",
+      "emoji": "pancakes",
+      "title": "Brunch de supervivientes",
+      "description": "Huevos, bacon y café sin fin tras una noche en vela con los niños. Premio para guerreros."
+    },
+    {
+      "id": "out-056",
+      "pile": "outdoor",
+      "emoji": "takeout-box",
+      "title": "Rollitos sin parar",
+      "description": "Rentabilicemos el buffet chino. La dignidad se acaba en la tercera ronda."
+    },
+    {
+      "id": "out-057",
+      "pile": "outdoor",
+      "emoji": "hiking-boot",
+      "title": "Senderismo simbólico",
+      "description": "Andar 2 km para justificar el pedazo de aperitivo de después. Esfuerzo puramente mental."
+    },
+    {
+      "id": "out-058",
+      "pile": "outdoor",
+      "emoji": "bullseye",
+      "title": "Dardos y whisky",
+      "description": "Apuntamos al centro, le damos a la pared. La peor puntuación paga la ronda."
+    },
+    {
+      "id": "out-059",
+      "pile": "outdoor",
+      "emoji": "money-bag",
+      "title": "Sueños de millonario",
+      "description": "Juzgar los precios en una inmobiliaria. Riámonos con elegancia de nuestra pobreza."
+    },
+    {
+      "id": "out-060",
+      "pile": "outdoor",
+      "emoji": "thinking-face",
+      "title": "Vidas inventadas",
+      "description": "Desde un banco, inventamos la vida secreta de los transeúntes. Gana la más sórdida."
+    },
+    {
+      "id": "out-061",
+      "pile": "outdoor",
+      "emoji": "shallow-pan-of-food",
+      "title": "Ruta de tapas",
+      "description": "Platos para compartir, en teoría. El último bocado se disputa a tenedorazos."
+    },
+    {
+      "id": "out-062",
+      "pile": "outdoor",
+      "emoji": "fork-and-knife-with-plate",
+      "title": "Alta cocina",
+      "description": "Sacamos toda la artillería y el vocabulario esnob. Saboreamos antes de fundirnos los ahorros."
+    },
+    {
+      "id": "out-063",
+      "pile": "outdoor",
+      "emoji": "oyster",
+      "title": "Ostras y vino blanco",
+      "description": "Comprobamos la leyenda afrodisíaca con seriedad sospechosa. Sabor a mar y sexy."
+    },
+    {
+      "id": "out-065",
+      "pile": "outdoor",
+      "emoji": "shortcake",
+      "title": "Carnicería pastelera",
+      "description": "Destrozar una tarta compleja con cucharilla. El pastelero se sentiría ofendido."
+    },
+    {
+      "id": "out-066",
+      "pile": "outdoor",
+      "emoji": "tropical-fish",
+      "title": "Padrinos del acuario",
+      "description": "Tour de peces. Cada uno inventa el mote más imbécil para cada especie."
+    },
+    {
+      "id": "out-067",
+      "pile": "outdoor",
+      "emoji": "t-shirt",
+      "title": "Cambio de look cruel",
+      "description": "Elegimos para el otro el outfit más ridículo. Foto en el probador obligatoria."
+    },
+    {
+      "id": "out-068",
+      "pile": "outdoor",
+      "emoji": "water-pistol",
+      "title": "Láser tag",
+      "description": "Combate a muerte contra desconocidos. Tocarnos por accidente es castigo inmediato."
+    },
+    {
+      "id": "out-069",
+      "pile": "outdoor",
+      "emoji": "person-rowing-boat",
+      "title": "Hidropedal sincronizado",
+      "description": "Pedalear a dúo sin coordinación. El único riesgo real es la humillación pública."
+    },
+    {
+      "id": "out-070",
+      "pile": "outdoor",
+      "emoji": "flag-in-hole",
+      "title": "Mini-golf cojo",
+      "description": "Putt aleatorio. Mala fe obligatoria, trampa permitida si nos reímos juntos."
+    },
+    {
+      "id": "out-071",
+      "pile": "outdoor",
+      "emoji": "shopping-bags",
+      "title": "Mercadillo estratégico",
+      "description": "Cada hallazgo se defiende ante el otro. El menos convincente vuelve con las manos vacías."
+    },
+    {
+      "id": "out-072",
+      "pile": "outdoor",
+      "emoji": "world-map",
+      "title": "Turistas perdidos",
+      "description": "Visitamos nuestra ciudad como turistas, con mal acento. Bonus por preguntar el camino."
+    },
+    {
+      "id": "out-073",
+      "pile": "outdoor",
+      "emoji": "racing-car",
+      "title": "Velocidad y rencor",
+      "description": "Carrera de karts sin piedad. El perdedor vuelve a pie y paga el aperitivo."
+    },
+    {
+      "id": "out-074",
+      "pile": "outdoor",
+      "emoji": "speedboat",
+      "title": "Crucero fluvial",
+      "description": "Paseo en barco entre turistas. Saludamos a cada orilla como estrellas de gira."
+    },
+    {
+      "id": "out-075",
+      "pile": "outdoor",
+      "emoji": "selfie",
+      "title": "Influencer por un día",
+      "description": "Poses ridículas por la ciudad para 10 fotos tipo story. Cara de palo y desenfoque artístico."
+    },
+    {
+      "id": "out-076",
+      "pile": "outdoor",
+      "emoji": "coin",
+      "title": "Rumbo a cara o cruz",
+      "description": "En cada cruce decide la moneda. Los callejones sin salida cuentan como paisaje."
+    },
+    {
+      "id": "out-077",
+      "pile": "outdoor",
+      "emoji": "shushing-face",
+      "title": "Risas prohibidas",
+      "description": "En la biblioteca, hacer reír al otro en silencio. La expulsión cuenta como victoria."
+    },
+    {
+      "id": "out-078",
+      "pile": "outdoor",
+      "emoji": "ice-skate",
+      "title": "Bambi sobre hielo",
+      "description": "Pista de hielo en pareja, tobillos opcionales. El primero en caer paga el chocolate."
+    },
+    {
+      "id": "out-079",
+      "pile": "outdoor",
+      "foil": true,
+      "emoji": "love-hotel",
+      "title": "Amantes de paso",
+      "description": "Hotel a plena luz del día y nombres falsos. Dos horas con el «No molestar» en la puerta."
+    },
+    {
+      "id": "out-080",
+      "pile": "outdoor",
+      "foil": false,
+      "emoji": "couch-and-lamp",
+      "title": "Pareja de catálogo",
+      "description": "En IKEA vivimos una vida perfecta de cinco minutos en cada habitación de exposición."
+    },
+    {
+      "id": "out-081",
+      "pile": "outdoor",
+      "foil": false,
+      "emoji": "woman-dancing",
+      "title": "Quién lleva a quién",
+      "description": "Clase de prueba de tango. Por fin descubrimos quién manda de verdad en esta pareja."
+    },
+    {
+      "id": "out-082",
+      "pile": "outdoor",
+      "foil": false,
+      "emoji": "lion",
+      "title": "Retrato animal",
+      "description": "En el zoo, cada uno busca el animal que más se parece al otro. Hay que argumentarlo."
+    },
+    {
+      "id": "out-083",
+      "pile": "outdoor",
+      "foil": false,
+      "emoji": "hot-pepper",
+      "title": "Lágrimas de chile",
+      "description": "Restaurante picante, cada plato un grado más fuerte. El primero que llore paga la cuenta."
+    },
+    {
+      "id": "out-084",
+      "pile": "outdoor",
+      "emoji": "ferris-wheel",
+      "title": "Feria a escondidas",
+      "description": "Atracciones y algodón de azúcar mientras los niños están en el cole. Ni una palabra."
+    },
+    {
+      "id": "out-085",
+      "pile": "outdoor",
+      "emoji": "telescope",
+      "title": "Constelaciones propias",
+      "description": "En el planetario, cada uno bautiza una constelación con un defecto del otro."
+    },
+    {
+      "id": "out-086",
+      "pile": "outdoor",
+      "emoji": "bird",
+      "title": "Pajareros de domingo",
+      "description": "Paseo por el parque. Cada uno bautiza los pájaros con el compañero de trabajo que le recuerdan."
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Material You icon takes the wallpaper colors, from Android 12 on. -->
+<resources>
+  <color name="icon_dynamic_background">@android:color/system_accent1_600</color>
+  <color name="icon_dynamic_foreground">@android:color/system_accent1_100</color>
+</resources>

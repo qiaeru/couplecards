@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+  <!-- The window background follows the system theme (values-night), like
+       Auto, so the launch shows no flash of the other theme. The AppCompat
+       parent applies the stored per-app language on Android 8 to 12. -->
+  <style name="Theme.Couplecards" parent="Theme.AppCompat.NoActionBar">
+    <item name="android:windowBackground">@color/launch_background</item>
+    <item name="windowActionBar">false</item>
+    <item name="windowNoTitle">true</item>
+  </style>
+</resources>

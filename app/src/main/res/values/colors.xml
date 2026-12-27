@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <!-- The light page; values-night holds the dark one, so the launch screen
+       matches Auto, the default theme. -->
+  <color name="launch_background">#FFF4F4</color>
+</resources>
