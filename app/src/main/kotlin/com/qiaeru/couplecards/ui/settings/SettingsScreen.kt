@@ -61,6 +61,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.booleanResource
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -90,14 +91,16 @@ import com.qiaeru.couplecards.ui.theme.supportsDynamicColor
 
 // License names are proper nouns, not translated wording, so they live in code.
 private val LICENSES = listOf(
-  "Couplecards: MIT License",
+  "Couplecards: GNU General Public License 3.0 or later",
   "Fluent UI Emoji (Microsoft): MIT License",
   "Google Sans Flex (The Google Sans Flex Authors): SIL Open Font License 1.1",
   "AndroidX and Jetpack Compose (Google): Apache License 2.0",
   "Kotlin and kotlinx libraries (JetBrains): Apache License 2.0"
 )
 
-private const val SOURCE_CODE_URL = "https://github.com/qiaeru/couplecards-android"
+private const val SOURCE_CODE_URL = "https://github.com/qiaeru/couplecards"
+private const val PRIVACY_URL = "$SOURCE_CODE_URL/blob/main/PRIVACY.md"
+private const val SUPPORT_URL = "https://ko-fi.com/qiaeru"
 
 @Composable
 fun SettingsScreen(
@@ -108,8 +111,6 @@ fun SettingsScreen(
   val uiState by viewModel.uiState.collectAsStateWithLifecycle()
   val settings = uiState.playerState.settings
   val context = LocalContext.current
-  // Asking the package manager costs a binder call: remember it for this context.
-  val versionName = remember(context) { context.appVersionName() }
   var showLanguageDialog by rememberSaveable { mutableStateOf(false) }
   var showResetDialog by rememberSaveable { mutableStateOf(false) }
   var showLicensesDialog by rememberSaveable { mutableStateOf(false) }
@@ -151,17 +152,20 @@ fun SettingsScreen(
         ActionRow(1, 2, R.drawable.ic_delete, stringResource(R.string.settings_resetData), null, { showResetDialog = true }, danger = true)
       }
       Section(stringResource(R.string.settings_about)) {
-        ActionRow(0, 2, R.drawable.ic_github, stringResource(R.string.settings_sourceCode), null, { context.openSourceCode() })
-        ActionRow(1, 2, R.drawable.ic_license, stringResource(R.string.settings_licenses), null, { showLicensesDialog = true })
+        // Google Play forbids links to other ways to pay: its build has no such row.
+        val support = booleanResource(R.bool.support_link)
+        val first = if (support) 1 else 0
+        val count = first + 3
+        if (support) {
+          ActionRow(
+            0, count, R.drawable.ic_support, stringResource(R.string.settings_support), stringResource(R.string.settings_support_hint),
+            { context.openPage(SUPPORT_URL) }
+          )
+        }
+        ActionRow(first, count, R.drawable.ic_privacy, stringResource(R.string.settings_privacy), null, { context.openPage(PRIVACY_URL) })
+        ActionRow(first + 1, count, R.drawable.ic_github, stringResource(R.string.settings_sourceCode), null, { context.openPage(SOURCE_CODE_URL) })
+        ActionRow(first + 2, count, R.drawable.ic_license, stringResource(R.string.settings_licenses), null, { showLicensesDialog = true })
       }
-      // Plain text, not a row: nothing happens on a tap.
-      Text(
-        text = stringResource(R.string.settings_version, versionName),
-        modifier = Modifier.fillMaxWidth().padding(top = 24.dp),
-        style = MaterialTheme.typography.bodySmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-        textAlign = TextAlign.Center
-      )
     }
   }
 
@@ -442,6 +446,9 @@ private fun LanguageSheet(onDismiss: () -> Unit) {
 
 @Composable
 private fun LicensesSheet(onDismiss: () -> Unit) {
+  // The only place the app shows its version, for whoever reports a problem.
+  val context = LocalContext.current
+  val version = remember(context) { context.appVersionName() }
   Sheet(stringResource(R.string.settings_licenses), onDismiss) {
     LICENSES.forEachIndexed { i, license ->
       val (name, terms) = license.split(": ", limit = 2)
@@ -449,7 +456,7 @@ private fun LicensesSheet(onDismiss: () -> Unit) {
         shapes = ListItemDefaults.segmentedShapes(i, LICENSES.size),
         supportingContent = { Text(terms) },
         colors = ListItemDefaults.segmentedColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHighest)
-      ) { RowTitle(name) }
+      ) { RowTitle(if (i == 0) "$name $version" else name) }
     }
   }
 }
@@ -508,8 +515,8 @@ private fun Context.appVersionName(): String {
 }
 
 // The browser loads the page: the app itself has no INTERNET permission.
-private fun Context.openSourceCode() {
-  val intent = Intent(Intent.ACTION_VIEW, SOURCE_CODE_URL.toUri())
+private fun Context.openPage(url: String) {
+  val intent = Intent(Intent.ACTION_VIEW, url.toUri())
   try {
     startActivity(intent)
   } catch (_: ActivityNotFoundException) {

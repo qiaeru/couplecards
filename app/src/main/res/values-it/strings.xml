@@ -107,7 +107,9 @@
   <string name="tutorial_done">Gioca</string>
   <string name="tutorial_step">Passo %1$d di %2$d</string>
   <string name="settings_about">Informazioni</string>
-  <string name="settings_version">Versione %1$s</string>
+  <string name="settings_support">Sostieni Couplecards</string>
+  <string name="settings_support_hint">L\'app è gratuita e senza pubblicità. Le donazioni passano da Ko-fi.</string>
+  <string name="settings_privacy">Informativa sulla privacy</string>
   <string name="settings_sourceCode">Codice sorgente</string>
   <string name="settings_licenses">Licenze</string>
   <plurals name="history_stats_draws">

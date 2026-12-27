@@ -30,6 +30,9 @@ android {
     targetSdk = 37
     versionCode = major * 10000 + minor * 100 + patch
     versionName = appVersion
+    // -Pcouplecards.play builds the Google Play version (see docs/releasing.md).
+    val play = providers.gradleProperty("couplecards.play").isPresent
+    resValue("bool", "support_link", (!play).toString())
   }
 
   signingConfigs {
@@ -69,6 +72,7 @@ android {
   }
   buildFeatures {
     compose = true
+    resValues = true
     aidl = false
     buildConfig = false
     shaders = false
