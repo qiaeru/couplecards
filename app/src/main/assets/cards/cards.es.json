@@ -27,8 +27,8 @@
       "pile": "home",
       "foil": true,
       "emoji": "clapper-board",
-      "title": "Cine carnal",
-      "description": "Peli erótica «por la trama». ¿Apostamos cuántos minutos aguantamos mirando la pantalla?"
+      "title": "Cine tórrido",
+      "description": "Peli tórrida «por la trama». ¿Apostamos cuántos minutos aguantamos mirando la pantalla?"
     },
     {
       "id": "home-005",
@@ -78,7 +78,7 @@
       "foil": true,
       "emoji": "camera",
       "title": "Pruebas comprometedoras",
-      "description": "Sesión de fotos improvisada. Empezamos con retratos y acabamos con material de chantaje."
+      "description": "Sesión de fotos improvisada. Empezamos con retratos y acabamos con archivos secretos."
     },
     {
       "id": "home-012",
@@ -100,7 +100,7 @@
       "foil": true,
       "emoji": "game-die",
       "title": "Probabilidad textil",
-      "description": "Los dados deciden qué prenda te quitas. Las mates nunca habían sido tan excitantes."
+      "description": "Los dados deciden quién pierde un calcetín o el jersey. Las mates nunca engancharon tanto."
     },
     {
       "id": "home-015",
@@ -143,8 +143,8 @@
       "pile": "home",
       "foil": true,
       "emoji": "person-in-lotus-position",
-      "title": "Kamasutra para torpes",
-      "description": "Yoga en pareja, sin ropa. El equilibrio es opcional, caerse encima del otro es obligatorio."
+      "title": "Nudos para torpes",
+      "description": "Yoga en pareja, bien pegados. El equilibrio es opcional, caerse encima del otro es obligatorio."
     },
     {
       "id": "home-021",
@@ -207,8 +207,8 @@
       "pile": "home",
       "foil": true,
       "emoji": "man-cook",
-      "title": "Solo delantal",
-      "description": "Cocinar con el delantal como única prenda. Mejor evitamos las frituras."
+      "title": "Uniforme ligero",
+      "description": "Cocinar con un delantal y una sonrisa. Mejor evitamos las frituras."
     },
     {
       "id": "home-033",
@@ -216,15 +216,15 @@
       "foil": true,
       "emoji": "lipstick",
       "title": "Tatuajes efímeros",
-      "description": "Tu cuerpo es mi lienzo. Dibujo mis ganas, te toca interpretarlas con fervor."
+      "description": "Tu espalda es mi lienzo. Dibujo mis deseos con pintalabios y te toca adivinarlos."
     },
     {
       "id": "home-034",
       "pile": "home",
       "foil": true,
       "emoji": "strawberry",
-      "title": "Buffet carnal",
-      "description": "Degustación sensual directamente sobre la piel. Se saborea sin manos pero con apetito."
+      "title": "Postre sin manos",
+      "description": "Un postre compartido de boca en boca. Se saborea sin manos, pero con apetito."
     },
     {
       "id": "home-035",
@@ -237,9 +237,9 @@
       "id": "home-036",
       "pile": "home",
       "foil": true,
-      "emoji": "chains",
-      "title": "Rendición forzada",
-      "description": "Uno se somete, el otro dirige. Obediencia exigida, placer no negociable."
+      "emoji": "coin",
+      "title": "Dejarse llevar",
+      "description": "Una moneda decide quién manda esta noche y quién se deja llevar. Se cambia cuando uno lo pida."
     },
     {
       "id": "home-037",
@@ -247,15 +247,15 @@
       "foil": true,
       "emoji": "feather",
       "title": "Tortura con pluma",
-      "description": "Sin ropa y sin moverte, a merced de una pluma. Prohibido reír o suplicar."
+      "description": "Sin moverte y con los ojos cerrados, a merced de una pluma. Prohibido reír o suplicar."
     },
     {
       "id": "home-038",
       "pile": "home",
       "foil": true,
       "emoji": "shushing-face",
-      "title": "Confesiones impuras",
-      "description": "Verdad o reto sin tabúes. Rajarse esta noche no es opción."
+      "title": "Confesiones nocturnas",
+      "description": "Verdad o reto para adultos, a media luz. Un solo comodín por persona, no lo malgastes."
     },
     {
       "id": "home-040",
@@ -263,7 +263,7 @@
       "foil": true,
       "emoji": "crown",
       "title": "Devoción exclusiva",
-      "description": "Esta noche mi placer puede esperar. Mi única misión es hacerte ver las estrellas."
+      "description": "Esta noche mis deseos pueden esperar. Mi única misión es hacerte ver las estrellas."
     },
     {
       "id": "home-041",
@@ -313,7 +313,7 @@
       "foil": true,
       "emoji": "hourglass-done",
       "title": "Lentitud insoportable",
-      "description": "Hacer el amor a cámara lenta, estilo documental de animales. El primero que acelera, pierde."
+      "description": "Acercarse a cámara lenta, estilo documental de animales. El primero que acelera, pierde."
     },
     {
       "id": "home-048",
@@ -321,7 +321,7 @@
       "foil": true,
       "emoji": "graduation-cap",
       "title": "Lección privada",
-      "description": "Juego de rol clásico. Veremos quién se merece un castigo y quién un diez."
+      "description": "Enséñame cómo te gusta que te besen. Examen práctico al final de la noche."
     },
     {
       "id": "home-049",
@@ -329,7 +329,7 @@
       "foil": true,
       "emoji": "kiss-mark",
       "title": "Territorio conquistado",
-      "description": "Chupetones, mordiscos, marcas de besos. Cúbreme de pruebas visibles."
+      "description": "Besos en el cuello, carmín en la camisa. Cúbreme de pruebas visibles."
     },
     {
       "id": "home-050",
@@ -337,7 +337,7 @@
       "foil": true,
       "emoji": "speech-balloon",
       "title": "Palabras prohibidas",
-      "description": "Dirty talk sin filtros durante el acto. Nada es tabú, di lo que te venga."
+      "description": "Susúrrame al oído lo que nunca dirías en voz alta. Sin filtros y a oscuras."
     },
     {
       "id": "home-051",
@@ -506,7 +506,7 @@
       "foil": true,
       "emoji": "love-letter",
       "title": "Lotería de deseos",
-      "description": "Cada uno escribe tres deseos inconfesables y se sortea uno. Ejecución inmediata."
+      "description": "Cada uno escribe tres deseos que sonrojan y se sortea uno. Ejecución inmediata."
     },
     {
       "id": "home-075",
@@ -538,7 +538,7 @@
       "foil": true,
       "emoji": "stopwatch",
       "title": "Contrarreloj",
-      "description": "Hacer el amor en diez minutos, antes de que cruja el monitor de bebé. Eficiencia obligatoria."
+      "description": "Diez minutos solo para nosotros, antes de que cruja el monitor de bebé. Eficiencia obligatoria."
     },
     {
       "id": "home-079",
@@ -546,7 +546,7 @@
       "foil": true,
       "emoji": "bubbles",
       "title": "Centrifugado",
-      "description": "Hacer el amor sobre la lavadora en pleno centrifugado. Por fin una tarea que nos disputamos."
+      "description": "Un beso contra la lavadora, todo el centrifugado. Por fin una tarea que nos disputamos."
     },
     {
       "id": "home-080",
@@ -582,7 +582,7 @@
       "foil": true,
       "emoji": "love-letter",
       "title": "Talonario de vales",
-      "description": "Cinco vales para favores sexuales, canjeables cuando quieras. No acumulables."
+      "description": "Cinco vales para favores muy tiernos, canjeables cuando quieras. No acumulables."
     },
     {
       "id": "out-001",
@@ -793,15 +793,15 @@
       "foil": true,
       "emoji": "microscope",
       "title": "Curiosidad científica",
-      "description": "Visita a un sex-shop chic. Examinamos los accesorios con la seriedad de un ingeniero."
+      "description": "Visita a una boutique chic para adultos. Miramos los estantes con la seriedad de un ingeniero."
     },
     {
       "id": "out-035",
       "pile": "outdoor",
       "foil": true,
-      "emoji": "peach",
-      "title": "Turismo swinger",
-      "description": "Una tarde en un club swinger, como simples turistas. Mirar ya es un preliminar."
+      "emoji": "performing-arts",
+      "title": "Plumas y lentejuelas",
+      "description": "Noche de cabaret, mesa en primera fila. Tomamos apuntes para cuando volvamos a casa."
     },
     {
       "id": "out-036",
@@ -809,15 +809,15 @@
       "foil": true,
       "emoji": "fork-and-knife-with-plate",
       "title": "Discreción absoluta",
-      "description": "Manos traviesas bajo la mesa del restaurante. Cara de póker, yo me encargo de ti."
+      "description": "Piececitos bajo la mesa del restaurante. Cara de póker cuando llegue el camarero."
     },
     {
       "id": "out-037",
       "pile": "outdoor",
       "foil": true,
       "emoji": "zipper-mouth-face",
-      "title": "Sin nada debajo",
-      "description": "Salir sin ropa interior. El secreto hace que cada mirada queme."
+      "title": "Secreto bien guardado",
+      "description": "Salir con la ropa interior más bonita y no decir nada. El secreto hace que cada mirada queme."
     },
     {
       "id": "out-039",
@@ -880,8 +880,8 @@
       "pile": "outdoor",
       "foil": true,
       "emoji": "love-letter",
-      "title": "Sexting a distancia",
-      "description": "En plena multitud, mándame un mensaje subido de tono. Y sobre todo no te sonrojes."
+      "title": "Ligoteo a distancia",
+      "description": "En plena multitud, mándame un mensaje atrevido. Y sobre todo no te sonrojes."
     },
     {
       "id": "out-048",
@@ -889,7 +889,7 @@
       "foil": true,
       "emoji": "camera-with-flash",
       "title": "Fotomatón prohibido",
-      "description": "Cuatro poses, cero pudor. Esperamos que la máquina no guarde copias."
+      "description": "Cuatro poses, la última un beso largo. Esperamos que la máquina no guarde copias."
     },
     {
       "id": "out-049",
@@ -904,7 +904,7 @@
       "foil": true,
       "emoji": "automobile",
       "title": "Asiento trasero",
-      "description": "Coche aparcado en el bosque a plena tarde, asiento trasero. Incómodo y buenísimo."
+      "description": "Aparcados junto al bosque, acurrucados detrás. De las vistas solo queda el vaho."
     },
     {
       "id": "out-053",
@@ -1087,7 +1087,7 @@
       "foil": true,
       "emoji": "love-hotel",
       "title": "Amantes de paso",
-      "description": "Hotel a plena luz del día, nombres falsos en recepción. Dos horas y cero remordimientos."
+      "description": "Hotel a plena luz del día y nombres falsos. Dos horas con el «No molestar» en la puerta."
     },
     {
       "id": "out-080",

@@ -27,8 +27,8 @@
       "pile": "home",
       "foil": true,
       "emoji": "clapper-board",
-      "title": "Carnal cinematography",
-      "description": "An erotic film for \"the plot.\" How many minutes before we abandon the screen?"
+      "title": "Steamy cinematography",
+      "description": "A very steamy film for \"the plot.\" How many minutes before we abandon the screen?"
     },
     {
       "id": "home-005",
@@ -78,7 +78,7 @@
       "foil": true,
       "emoji": "camera",
       "title": "Compromising evidence",
-      "description": "Improvised photo shoot. Starts as portraits, ends as pure blackmail material."
+      "description": "Improvised photo shoot. Starts as serious portraits, ends as pictures nobody else will see."
     },
     {
       "id": "home-012",
@@ -100,7 +100,7 @@
       "foil": true,
       "emoji": "game-die",
       "title": "Textile probabilities",
-      "description": "The dice decide your striptease. Math has never been this exciting."
+      "description": "The dice decide who loses a sock or a sweater. Math has never been this interesting."
     },
     {
       "id": "home-015",
@@ -143,8 +143,8 @@
       "pile": "home",
       "foil": true,
       "emoji": "person-in-lotus-position",
-      "title": "Kamasutra for beginners",
-      "description": "Partner yoga, fully naked. Balance is optional, falling on each other is mandatory."
+      "title": "Knots for beginners",
+      "description": "Couples yoga, very close together. Balance is optional, falling on each other is mandatory."
     },
     {
       "id": "home-021",
@@ -207,8 +207,8 @@
       "pile": "home",
       "foil": true,
       "emoji": "man-cook",
-      "title": "Apron only",
-      "description": "Cooking in nothing but an apron. Maybe skip the deep fryer."
+      "title": "Light uniform",
+      "description": "Cooking in an apron and a smile. Maybe skip the deep fryer."
     },
     {
       "id": "home-033",
@@ -216,15 +216,15 @@
       "foil": true,
       "emoji": "lipstick",
       "title": "Temporary tattoos",
-      "description": "Your body is my canvas. I draw my desires, you interpret them with fervor."
+      "description": "Your back is my canvas. I draw my wishes in lipstick, you guess what they mean."
     },
     {
       "id": "home-034",
       "pile": "home",
       "foil": true,
       "emoji": "strawberry",
-      "title": "Flesh buffet",
-      "description": "Sensual tasting, directly on the skin. Savor hands-free, with appetite."
+      "title": "Hands-free dessert",
+      "description": "Dessert passed from lips to lips. Savor without hands, but with appetite."
     },
     {
       "id": "home-035",
@@ -237,9 +237,9 @@
       "id": "home-036",
       "pile": "home",
       "foil": true,
-      "emoji": "chains",
-      "title": "Forced surrender",
-      "description": "One submits, the other leads. Obedience required, pleasure not optional."
+      "emoji": "coin",
+      "title": "Letting go",
+      "description": "A coin decides who leads tonight and who goes along. We swap whenever one of us asks."
     },
     {
       "id": "home-037",
@@ -247,15 +247,15 @@
       "foil": true,
       "emoji": "feather",
       "title": "Torture by feather",
-      "description": "Naked, still, at the mercy of a feather. No moving, no laughing, no begging."
+      "description": "Stretched out and still, at the mercy of a feather. No moving, no laughing, no begging."
     },
     {
       "id": "home-038",
       "pile": "home",
       "foil": true,
       "emoji": "shushing-face",
-      "title": "Impure confessions",
-      "description": "Truth or dare, no taboos. Refusing is clearly not an option tonight."
+      "title": "Late-night confessions",
+      "description": "Truth or dare for grown-ups, lights low. One pass each, so spend it wisely."
     },
     {
       "id": "home-040",
@@ -263,7 +263,7 @@
       "foil": true,
       "emoji": "crown",
       "title": "Exclusive devotion",
-      "description": "Tonight my own pleasure can wait. My one mission is making you see stars."
+      "description": "Tonight my own wishes can wait. My one mission is making you see stars."
     },
     {
       "id": "home-041",
@@ -313,7 +313,7 @@
       "foil": true,
       "emoji": "hourglass-done",
       "title": "Unbearable slowness",
-      "description": "Sex in slow motion, nature-documentary style. First to speed up loses."
+      "description": "Getting closer in slow motion, nature-documentary style. First to speed up loses."
     },
     {
       "id": "home-048",
@@ -321,7 +321,7 @@
       "foil": true,
       "emoji": "graduation-cap",
       "title": "Private lesson",
-      "description": "Classic role-play. Let's see who deserves punishment or high honors."
+      "description": "Teach me exactly how you like to be kissed. Practical exam at the end of the evening."
     },
     {
       "id": "home-049",
@@ -329,7 +329,7 @@
       "foil": true,
       "emoji": "kiss-mark",
       "title": "Conquered territory",
-      "description": "Hickeys, bites, kiss marks. Cover me in visible evidence."
+      "description": "Kisses on the neck, lipstick on the collar. Cover me in visible evidence."
     },
     {
       "id": "home-050",
@@ -337,7 +337,7 @@
       "foil": true,
       "emoji": "speech-balloon",
       "title": "Forbidden words",
-      "description": "Full dirty talk during the act. Nothing off-limits, say whatever crosses your mind."
+      "description": "Whisper in my ear what you'd never say out loud. No filter, lights off."
     },
     {
       "id": "home-051",
@@ -505,8 +505,8 @@
       "pile": "home",
       "foil": true,
       "emoji": "love-letter",
-      "title": "Desire lottery",
-      "description": "We each write three unspeakable desires and draw one. Carried out on the spot."
+      "title": "Wish lottery",
+      "description": "We each write three wishes that make us blush and draw one. Granted on the spot."
     },
     {
       "id": "home-075",
@@ -538,7 +538,7 @@
       "foil": true,
       "emoji": "stopwatch",
       "title": "Beat the baby monitor",
-      "description": "Sex against a ten-minute clock, before the baby monitor crackles. Efficiency required."
+      "description": "Ten minutes just for us before the baby monitor crackles. Efficiency required."
     },
     {
       "id": "home-079",
@@ -546,7 +546,7 @@
       "foil": true,
       "emoji": "bubbles",
       "title": "Spin cycle",
-      "description": "Sex on the washing machine mid-spin. Finally a chore we fight over."
+      "description": "One kiss against the washing machine, for the whole spin. Finally a chore we fight over."
     },
     {
       "id": "home-080",
@@ -582,7 +582,7 @@
       "foil": true,
       "emoji": "love-letter",
       "title": "Coupon book",
-      "description": "Five coupons for sexual favors, redeemable whenever you like. Cannot be combined."
+      "description": "Five coupons for tender favors, redeemable whenever you like. Cannot be combined."
     },
     {
       "id": "out-001",
@@ -793,15 +793,15 @@
       "foil": true,
       "emoji": "microscope",
       "title": "Scientific curiosity",
-      "description": "Visit to a chic sex shop. Inspect the accessories with an engineer's seriousness."
+      "description": "Visit to a chic boutique for grown-ups. Inspect the shelves with an engineer's seriousness."
     },
     {
       "id": "out-035",
       "pile": "outdoor",
       "foil": true,
-      "emoji": "peach",
-      "title": "Swinger tourism",
-      "description": "An afternoon at a swingers' club, strictly as tourists. Just looking is already foreplay."
+      "emoji": "performing-arts",
+      "title": "Feathers and sequins",
+      "description": "A night at the cabaret, front-row table. We take notes for when we get home."
     },
     {
       "id": "out-036",
@@ -809,15 +809,15 @@
       "foil": true,
       "emoji": "fork-and-knife-with-plate",
       "title": "Absolute discretion",
-      "description": "Wandering hands at the restaurant. Keep a straight face, I'll take care of you."
+      "description": "Footsie under the restaurant table. Keep a straight face while the waiter takes the order."
     },
     {
       "id": "out-037",
       "pile": "outdoor",
       "foil": true,
       "emoji": "zipper-mouth-face",
-      "title": "Secret commando",
-      "description": "Go out without underwear. The secret makes every glance burn."
+      "title": "Secret underneath",
+      "description": "Go out in your prettiest secret, hidden under your clothes. It makes every glance burn."
     },
     {
       "id": "out-039",
@@ -880,8 +880,8 @@
       "pile": "outdoor",
       "foil": true,
       "emoji": "love-letter",
-      "title": "Sexting at a distance",
-      "description": "While we're in the crowd, send me a racy text. Whatever you do, don't blush."
+      "title": "Long-distance flirting",
+      "description": "While we're in the crowd, send me a daring text. Whatever you do, don't blush."
     },
     {
       "id": "out-048",
@@ -889,7 +889,7 @@
       "foil": true,
       "emoji": "camera-with-flash",
       "title": "Forbidden photo booth",
-      "description": "Four poses, zero modesty. Let's hope the machine keeps no copies."
+      "description": "Four poses, the last one a long kiss. Let's hope the machine keeps no copies."
     },
     {
       "id": "out-049",
@@ -904,7 +904,7 @@
       "foil": true,
       "emoji": "automobile",
       "title": "Back seat",
-      "description": "Forest parking in broad daylight, back seat. Awkward and absurdly good."
+      "description": "Parked by the forest, snuggled up in the back. So much for the view, it's all fog."
     },
     {
       "id": "out-053",
@@ -1087,7 +1087,7 @@
       "foil": true,
       "emoji": "love-hotel",
       "title": "Afternoon affair",
-      "description": "Daytime hotel room, fake names at the desk. Two hours, zero remorse."
+      "description": "Daytime hotel room, fake names at the desk. Two hours, \"Do not disturb\" on the door."
     },
     {
       "id": "out-080",
