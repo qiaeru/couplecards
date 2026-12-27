@@ -11,7 +11,7 @@ data object Home : NavKey
 data class Draw(val pile: Pile) : NavKey
 
 @Serializable
-data class Collection(val filter: String? = null) : NavKey
+data object Collection : NavKey
 
 @Serializable
 data object History : NavKey

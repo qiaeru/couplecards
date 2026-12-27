@@ -50,28 +50,8 @@ class PlayerStateRepository(
   private fun PlayerState.withEntry(entry: HistoryEntry) =
     copy(history = (listOf(entry) + history).take(HISTORY_CAP))
 
-  suspend fun setVibrations(enabled: Boolean) {
-    dataStore.updateData { state ->
-      state.copy(settings = state.settings.copy(vibrations = enabled))
-    }
-  }
-
-  suspend fun setSounds(enabled: Boolean) {
-    dataStore.updateData { state ->
-      state.copy(settings = state.settings.copy(sounds = enabled))
-    }
-  }
-
-  suspend fun setTheme(theme: ThemeMode) {
-    dataStore.updateData { state ->
-      state.copy(settings = state.settings.copy(theme = theme))
-    }
-  }
-
-  suspend fun setTutorialSeen() {
-    dataStore.updateData { state ->
-      state.copy(settings = state.settings.copy(tutorialSeen = true))
-    }
+  suspend fun updateSettings(change: (Settings) -> Settings) {
+    dataStore.updateData { state -> state.copy(settings = change(state.settings)) }
   }
 
   suspend fun resetData() {

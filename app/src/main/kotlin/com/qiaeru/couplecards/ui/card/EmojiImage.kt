@@ -9,13 +9,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
+import java.io.IOException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import java.io.IOException
 
 /** Decoded emoji art from `assets/emoji/<slug>.webp`, shared by every screen. */
 internal object EmojiCache {
@@ -44,7 +43,7 @@ internal object EmojiCache {
  * meaning, so it has no content description. An unknown slug draws nothing.
  */
 @Composable
-internal fun EmojiImage(slug: String, modifier: Modifier = Modifier, colorFilter: ColorFilter? = null) {
+internal fun EmojiImage(slug: String, modifier: Modifier = Modifier) {
   val context = LocalContext.current.applicationContext
   val image by produceState(initialValue = EmojiCache.peek(slug), slug) {
     value = EmojiCache.load(context, slug)
@@ -53,6 +52,6 @@ internal fun EmojiImage(slug: String, modifier: Modifier = Modifier, colorFilter
   if (bitmap == null) {
     Box(modifier)
   } else {
-    Image(bitmap = bitmap, contentDescription = null, modifier = modifier, colorFilter = colorFilter)
+    Image(bitmap = bitmap, contentDescription = null, modifier = modifier)
   }
 }

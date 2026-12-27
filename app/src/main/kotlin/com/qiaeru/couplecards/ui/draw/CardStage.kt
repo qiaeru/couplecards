@@ -1,3 +1,5 @@
+@file:OptIn(ExperimentalMaterial3ExpressiveApi::class)
+
 package com.qiaeru.couplecards.ui.draw
 
 import android.content.Context
@@ -10,122 +12,118 @@ import androidx.compose.animation.core.AnimationVector1D
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.Easing
 import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.keyframes
 import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.border
+import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
-import com.qiaeru.couplecards.ui.common.HeightClass
-import com.qiaeru.couplecards.ui.common.heightClass
-import com.qiaeru.couplecards.ui.common.isShortLandscape
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.MaterialShapes
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.toPath
+import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.computedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.computedStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.withFrameMillis
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.FrameRateCategory
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Shadow
-import androidx.compose.ui.graphics.drawscope.scale
+import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.util.VelocityTracker
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.preferredFrameRate
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.em
-import androidx.compose.ui.unit.sp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.currentStateAsState
 import com.qiaeru.couplecards.R
 import com.qiaeru.couplecards.deck.Card
-import com.qiaeru.couplecards.deck.Pile
 import com.qiaeru.couplecards.deck.ResolvedText
 import com.qiaeru.couplecards.ui.card.CARD_ASPECT
 import com.qiaeru.couplecards.ui.card.CardBack
 import com.qiaeru.couplecards.ui.card.CardFront
+import com.qiaeru.couplecards.ui.common.AppIcon
+import com.qiaeru.couplecards.ui.common.HeightClass
+import com.qiaeru.couplecards.ui.common.heightClass
+import com.qiaeru.couplecards.ui.common.isShortLandscape
+import com.qiaeru.couplecards.ui.feedback.EaseInOut
+import com.qiaeru.couplecards.ui.feedback.LocalReducedMotion
+import com.qiaeru.couplecards.ui.feedback.SoundSynth
 import com.qiaeru.couplecards.ui.feedback.isLowEndDevice
-import com.qiaeru.couplecards.ui.feedback.rememberReducedMotion
-import com.qiaeru.couplecards.ui.theme.Inter
-import com.qiaeru.couplecards.ui.theme.accent2
-import com.qiaeru.couplecards.ui.theme.appColors
-import com.qiaeru.couplecards.ui.theme.pileGlow
-import com.qiaeru.couplecards.ui.theme.violet
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.coroutineScope
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.isActive
-import kotlinx.coroutines.launch
+import com.qiaeru.couplecards.ui.theme.Morphs
+import com.qiaeru.couplecards.ui.theme.drawShape
+import com.qiaeru.couplecards.ui.theme.pileColors
 import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.sign
-import com.qiaeru.couplecards.ui.feedback.CssEaseInOut
+import kotlin.math.sin
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
 
-// Timings and curves of the web reveal (`config.js`, `cards.css`).
-private const val ENTER_MS = 700
-private const val CHARGE_MS = 1_900
-private const val CLIMAX_MS = 500
-private const val FLIP_MS = 700
-private const val REVEAL_DELAY_MS = 900L
+// The charge starts before the entrance spring has fully settled.
+private const val ENTER_MS = 480L
+private const val CHARGE_MS = (SoundSynth.CHARGE_SECONDS * 1_000).toInt()
+private const val REVEAL_DELAY_MS = 550L
 private const val REDUCED_DELAY_MS = 150L
 
-private val EaseSpring = CubicBezierEasing(0.16f, 1f, 0.3f, 1f)
-private val EaseInOut = CubicBezierEasing(0.4f, 0f, 0.3f, 1f)
-private val EaseFlip = CubicBezierEasing(0.7f, 0f, 0.25f, 1f)
 private val EaseIn = CubicBezierEasing(0.5f, 0f, 0.75f, 0f)
-private val CssEase = CubicBezierEasing(0.25f, 0.1f, 0.25f, 1f)
-private val CssEaseIn = CubicBezierEasing(0.42f, 0f, 1f, 1f)
 
 private const val TILT_MAX = 14f
 private const val ORIENTATION_CLAMP = 22f
 private const val DRAG_THRESHOLD = 8f
 private const val SWIPE_MIN = 90f
 private const val SWIPE_FULL = 120f
-private const val SWIPE_MAX_MS = 700L
 private const val SWIPE_RATIO = 1.5f
 private const val FLICK_VELOCITY = 450f
 private const val EXIT_MS = 350
 
-private val HomeHalo = Color(0x8CFF7896)
-private val OutdoorHalo = Color(0x8C82A0FF)
-
 /**
- * The draw stage: the card with its full reveal (enter, charge with gold
- * dust, inhale, flip with a light streak, landing with shockwaves and
- * embers, text cascade), then floating over its shadow with ambient dust,
- * tilting under the finger or with the phone, and swiped left to ban or
- * right to return when [swipeEnabled].
+ * The draw stage: a big shape turns behind the card. On a draw the card
+ * springs in, shakes as the shape on its back swells into a burst, flips
+ * over with a bounce and throws confetti. It then floats, tilts under the
+ * finger or with the phone, and is swiped left to ban or right to return
+ * when [swipeEnabled].
  *
  * [animateReveal] false shows the card already turned over (a preview, or
- * a draw restored after a rotation).
+ * a draw restored after a rotation). [cardModifier] goes on the card itself.
+ * [onLanded] comes as the face shows, [onRevealed] once the texts have too.
  */
 @Composable
 internal fun CardStage(
@@ -135,37 +133,46 @@ internal fun CardStage(
   animateReveal: Boolean,
   swipeEnabled: Boolean,
   modifier: Modifier = Modifier,
+  cardModifier: Modifier = Modifier,
   onRevealStart: () -> Unit = {},
+  onCharge: () -> Unit = {},
+  onLanded: () -> Unit = {},
   onRevealed: () -> Unit = {},
   onSwipeThreshold: () -> Unit = {},
   onSwipeCommit: () -> Unit = {},
   onSwipe: (direction: Int) -> Unit = {}
 ) {
-  val reduced = rememberReducedMotion()
+  val reduced = LocalReducedMotion.current
   val density = LocalDensity.current
   val scope = rememberCoroutineScope()
-  val particles = remember { ParticleField(if (isLowEndDevice) 0.5f else 1f) }
-  particles.dust = appColors.cards.dust
-  val groundShade = appColors.cards.shade(0.55f)
+  val confetti = remember { Confetti(if (isLowEndDevice) 0.5f else 1f) }
+  val scheme = MaterialTheme.colorScheme
+  val pile = pileColors(card.pile)
+  val confettiColors = listOf(pile.accent, scheme.surfaceContainerLowest, scheme.secondary, scheme.tertiary, scheme.primary)
   val currentOnRevealed by rememberUpdatedState(onRevealed)
   val currentOnRevealStart by rememberUpdatedState(onRevealStart)
+  val currentOnCharge by rememberUpdatedState(onCharge)
+  val currentOnLanded by rememberUpdatedState(onLanded)
   val currentOnSwipe by rememberUpdatedState(onSwipe)
   val currentOnThreshold by rememberUpdatedState(onSwipeThreshold)
   val currentOnSwipeCommit by rememberUpdatedState(onSwipeCommit)
 
-  val alpha = remember { Animatable(0f) }
-  val scale = remember { Animatable(0.5f) }
+  // A preview starts turned over, or its first frame would show the back.
+  val alpha = remember { Animatable(if (animateReveal) 0f else 1f) }
+  val scale = remember { Animatable(if (animateReveal) 0.5f else 1f) }
   val lift = remember { Animatable(0f) }
-  val turn = remember { Animatable(0f) }
-  val edge = remember { Animatable(0f) }
-  val glow = remember { Animatable(0f) }
-  val streak = remember { Animatable(-1f) }
+  val turn = remember { Animatable(if (animateReveal) 0f else 180f) }
+  val charge = remember { Animatable(0f) }
+  val burst = remember { Animatable(0f) }
   val float = remember { Animatable(0f) }
-  val ground = remember { Animatable(0f) }
-  var textShown by remember { mutableStateOf(false) }
+  var textShown by remember { mutableStateOf(!animateReveal) }
+  var faceReady by remember { mutableStateOf(!animateReveal) }
   var cascade by remember { mutableStateOf(false) }
   var settled by remember { mutableStateOf(false) }
   var revealed by remember { mutableStateOf(false) }
+  // From the entrance to the last confetti. Recent phones hold animations to
+  // 60 Hz unless asked for more; the slow loops that follow do not need it.
+  var lively by remember { mutableStateOf(animateReveal) }
 
   // Tilt and swipe, written by the gesture and the gyroscope.
   var tx by remember { mutableFloatStateOf(0f) }
@@ -175,99 +182,81 @@ internal fun CardStage(
   var banLabel by remember { mutableFloatStateOf(0f) }
   var returnLabel by remember { mutableFloatStateOf(0f) }
   var exitAlpha by remember { mutableFloatStateOf(1f) }
-  var holoOn by remember { mutableStateOf(false) }
   var dragging by remember { mutableStateOf(false) }
   var returnJob by remember { mutableStateOf<Job?>(null) }
-  val holoAlpha by animateFloatAsState(if (holoOn) 1f else 0f, tween(300), label = "holo")
-  // Read in composition to swap the back for the face: only the crossing of
+  // Read in composition to take the back away: only the crossing of
   // the edge must recompose the stage, not every frame of the flip.
   val showFace by remember { computedStateOf { turn.value > 90f } }
 
-  LaunchedEffect(Unit) {
-    while (isActive) withFrameMillis { particles.tick(it) }
-  }
-
   LaunchedEffect(card.id) {
-    particles.clear()
+    confetti.clear()
+    lively = animateReveal
     revealed = false
     settled = false
     textShown = false
     cascade = false
     tx = 0f; tz = 0f; rx = 0f; ry = 0f
     banLabel = 0f; returnLabel = 0f; exitAlpha = 1f
-    holoOn = false
-    streak.snapTo(-1f)
-    edge.snapTo(0f)
-    ground.snapTo(0f)
+    charge.snapTo(0f)
+    burst.snapTo(0f)
     float.snapTo(0f)
 
     if (!animateReveal) {
-      alpha.snapTo(1f); scale.snapTo(1f); lift.snapTo(0f); turn.snapTo(180f); glow.snapTo(0f)
+      alpha.snapTo(1f); scale.snapTo(1f); lift.snapTo(0f); turn.snapTo(180f)
       textShown = true
       settled = true
       revealed = true
-      if (!reduced) {
-        launch { ground.animateTo(1f, tween(600)) }
-        if (swipeEnabled) particles.startAmbient(particles.now)
-      }
       currentOnRevealed()
       return@LaunchedEffect
     }
 
-    alpha.snapTo(0f); scale.snapTo(if (reduced) 1f else 0.82f); lift.snapTo(if (reduced) 0f else 46f)
-    turn.snapTo(0f); glow.snapTo(0f)
+    alpha.snapTo(0f); scale.snapTo(if (reduced) 1f else 0.4f); lift.snapTo(if (reduced) 0f else 160f)
+    turn.snapTo(0f)
+    faceReady = reduced
     currentOnRevealStart()
     delay(30)
     if (reduced) {
-      alpha.animateTo(1f, tween(300, easing = CssEase))
-      turn.animateTo(180f, tween(400, easing = CssEase))
+      alpha.animateTo(1f, tween(300))
+      turn.animateTo(180f, tween(400))
+      currentOnLanded()
+      lively = false
     } else {
-      coroutineScope {
-        launch { alpha.animateTo(1f, tween(ENTER_MS, easing = EaseSpring)) }
-        launch { scale.animateTo(1f, tween(ENTER_MS, easing = EaseSpring)) }
-        launch { lift.animateTo(0f, tween(ENTER_MS, easing = EaseSpring)) }
+      launch { alpha.animateTo(1f, tween(160)) }
+      launch { lift.animateTo(0f, spring(dampingRatio = 0.62f, stiffness = 380f)) }
+      launch { scale.animateTo(1f, spring(dampingRatio = 0.62f, stiffness = 380f)) }
+      delay(ENTER_MS)
+      // The face is composed here, hidden, while the card barely moves: doing
+      // it as the card turns over would freeze the flip.
+      faceReady = true
+      currentOnCharge()
+      // Charge: the card shrinks and shakes harder and harder, holding back.
+      launch { scale.animateTo(0.88f, tween(CHARGE_MS, easing = EaseIn)) }
+      charge.animateTo(1f, tween(CHARGE_MS, easing = EaseIn)) {
+        // Dies out at the very end, so the flip starts from a straight card.
+        tz = sin(value * 46f) * 5f * value * ((1f - value) * 10f).coerceAtMost(1f)
       }
-      // Charge: the card levitates while the gold dust swirls into it.
-      particles.startDust(particles.now)
-      launch { glow.animateTo(1f, tween(400, easing = CssEase)) }
-      launch { edge.animateTo(1f, tween(1_600, easing = CssEaseIn)) }
-      coroutineScope {
-        launch { scale.keys(CHARGE_MS, EaseInOut, 0.55f to 1.03f, 1f to 1.06f) }
-        launch { lift.keys(CHARGE_MS, EaseInOut, 0.55f to -14f, 1f to -18f) }
+      launch { lift.keys(520, EaseInOut, 0.45f to -44f, 1f to 0f) }
+      launch { scale.animateTo(1f, spring(dampingRatio = 0.42f, stiffness = 320f)) }
+      launch { burst.animateTo(1f, spring(dampingRatio = 0.5f, stiffness = 200f)) }
+      launch { turn.animateTo(180f, spring(dampingRatio = 0.6f, stiffness = 150f)) }
+      snapshotFlow { turn.value > 150f }.first { it }
+      launch {
+        confetti.burst(card.foil)
+        lively = false
       }
-      // Inhale: one sharp contraction before the release.
-      particles.stopDust(particles.now)
-      coroutineScope {
-        launch { scale.keys(CLIMAX_MS, EaseInOut, 0.55f to 0.965f, 1f to 1.09f) }
-        launch { lift.keys(CLIMAX_MS, EaseInOut, 0.55f to -14f, 1f to -20f) }
-      }
-      coroutineScope {
-        launch {
-          streak.snapTo(0f)
-          streak.animateTo(1f, tween(650, easing = EaseInOut))
-        }
-        launch { turn.keys(FLIP_MS, EaseFlip, 0.5f to 92f, 1f to 180f) }
-        launch { scale.keys(FLIP_MS, EaseFlip, 0.5f to 1.12f, 1f to 1f) }
-        launch { lift.keys(FLIP_MS, EaseFlip, 0.5f to -30f, 1f to 0f) }
-      }
+      currentOnLanded()
+      cascade = true
     }
 
     settled = true
-    launch { glow.animateTo(0f, tween(400, easing = CssEase)) }
-    if (!reduced) {
-      particles.landing(particles.now, pileGlow(card.pile))
-      cascade = true
-      launch { ground.animateTo(1f, tween(600)) }
-    }
     textShown = true
     delay(if (reduced) REDUCED_DELAY_MS else REVEAL_DELAY_MS)
     revealed = true
-    if (!reduced && swipeEnabled) particles.startAmbient(particles.now)
     currentOnRevealed()
   }
 
-  // The revealed card floats gently, its shadow breathing in sync. A held
-  // card stays still, or it would bob against the swipe label beside it.
+  // The revealed card floats gently. A held card stays still, or it would bob
+  // against the swipe label.
   LaunchedEffect(settled, reduced, dragging) {
     if (!settled || reduced) return@LaunchedEffect
     if (dragging) {
@@ -276,41 +265,33 @@ internal fun CardStage(
     }
     delay(600)
     while (isActive) {
-      float.animateTo(-7f, tween(2_250, easing = CssEaseInOut))
-      float.animateTo(0f, tween(2_250, easing = CssEaseInOut))
+      float.animateTo(-7f, tween(2_250, easing = EaseInOut))
+      float.animateTo(0f, tween(2_250, easing = EaseInOut))
     }
   }
 
-  val loops = rememberInfiniteTransition(label = "stage")
-  // Reduced motion draws the glows still: no loop, so no frame either.
-  val breathe = if (reduced) null else loops.animateFloat(
-    initialValue = 0.8f,
-    targetValue = 1.05f,
-    animationSpec = infiniteRepeatable(tween(800, easing = CssEaseInOut), RepeatMode.Reverse),
-    label = "breathe"
-  )
-  val heartbeat = if (reduced) null else loops.animateFloat(
+  // Reduced motion keeps the shape still: no loop, so no frame either.
+  val spin = if (reduced) null else rememberInfiniteTransition(label = "stage").animateFloat(
     initialValue = 0f,
-    targetValue = 1f,
-    animationSpec = infiniteRepeatable(tween(1_600, easing = LinearEasing)),
-    label = "heartbeat"
+    targetValue = 360f,
+    animationSpec = infiniteRepeatable(tween(60_000, easing = LinearEasing)),
+    label = "spin"
   )
-  val groundBreath = if (reduced) null else loops.animateFloat(
-    initialValue = 0f,
-    targetValue = 1f,
-    animationSpec = infiniteRepeatable(tween(2_250, easing = CssEaseInOut), RepeatMode.Reverse),
-    label = "ground"
-  )
+  val morph = Morphs.stage
+  val backdrop = remember { Path() }
+  // What [backdrop] holds: the shape only changes during the charge.
+  val backdropAt = remember { floatArrayOf(-1f) }
+  val backdropColor = lerp(pile.container, pile.accent, 0.28f)
 
   fun smoothReturn() {
     returnJob?.cancel()
     val start = floatArrayOf(tx, tz, rx, ry, banLabel, returnLabel)
     returnJob = scope.launch {
       val progress = Animatable(0f)
-      progress.animateTo(1f, tween(320, easing = CubicBezierEasing(0.33f, 1f, 0.68f, 1f))) {
+      progress.animateTo(1f, spring(dampingRatio = 0.55f, stiffness = 400f)) {
         val k = 1f - value
         tx = start[0] * k; tz = start[1] * k; rx = start[2] * k; ry = start[3] * k
-        banLabel = start[4] * k; returnLabel = start[5] * k
+        banLabel = max(0f, start[4] * k); returnLabel = max(0f, start[5] * k)
       }
     }
   }
@@ -319,14 +300,13 @@ internal fun CardStage(
     if (reduced) return
     rx = x.coerceIn(-TILT_MAX, TILT_MAX)
     ry = y.coerceIn(-TILT_MAX, TILT_MAX)
-    holoOn = true
   }
 
-  GyroTilt(enabled = revealed && !reduced) { x, y ->
+  val resumed = LocalLifecycleOwner.current.lifecycle.currentStateAsState().value.isAtLeast(Lifecycle.State.RESUMED)
+  GyroTilt(enabled = revealed && !reduced && resumed) { x, y ->
     if (dragging || returnJob?.isActive == true) return@GyroTilt
     if (abs(x) + abs(y) < 0.6f) {
       rx = 0f; ry = 0f
-      holoOn = false
     } else {
       applyTilt(x, y)
     }
@@ -334,8 +314,9 @@ internal fun CardStage(
 
   val tier = heightClass()
   val landscape = isShortLandscape()
+  val frameRate = Modifier.preferredFrameRate(if (lively) FrameRateCategory.High else FrameRateCategory.Default)
   BoxWithConstraints(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-    // The web's stage sizes, from tall phones down to a phone on its side.
+    // The stage sizes, from tall phones down to a phone on its side.
     val (stageW, stageH) = when {
       landscape -> min(245f, maxHeight.value * 0.57f) to min(360f, maxHeight.value * 0.84f)
       tier == HeightClass.TINY -> min(260f, maxWidth.value * 0.72f) to min(360f, maxHeight.value * 0.6f)
@@ -344,83 +325,46 @@ internal fun CardStage(
     }
     val cardW = min(stageW, stageH * CARD_ASPECT)
     val cardH = cardW / CARD_ASPECT
-    particles.cardHalf = Size(cardW / 2, cardH / 2)
-    particles.screenHalfWidth = maxWidth.value / 2
-    val glowDiameter = min(900f, max(maxWidth.value, maxHeight.value) * 0.9f)
 
-    // Behind the card: the breathing glow, the dust and the ground shadow.
-    Canvas(Modifier.fillMaxSize()) {
-      val center = Offset(size.width / 2, size.height / 2)
-      val g = glow.value
-      if (g > 0f) {
-        val r = glowDiameter.dp.toPx() / 2 * (breathe?.value ?: 1f)
-        val reach = r * 1.4142f
-        drawCircle(
-          Brush.radialGradient(
-            0f to accent2.copy(alpha = 0.32f),
-            0.22f to violet.copy(alpha = 0.20f),
-            0.42f to violet.copy(alpha = 0.08f),
-            0.62f to Color.Transparent,
-            center = center,
-            radius = reach
-          ),
-          radius = reach,
-          center = center,
-          alpha = if (reduced) g * 0.4f else g
-        )
+    Canvas(Modifier.fillMaxSize().then(frameRate)) {
+      val c = charge.value
+      val b = burst.value
+      val at = (c * (1f - b)).coerceIn(0f, 1f)
+      if (at != backdropAt[0]) {
+        morph.toPath(at, backdrop)
+        backdropAt[0] = at
       }
-      particles.drawBehind(this)
-      val gr = ground.value
-      if (gr > 0f) {
-        val breath = groundBreath?.value ?: 0f
-        val w = cardW.dp.toPx() * 0.68f * (1f - 0.14f * breath)
-        val h = 22.dp.toPx()
-        val cy = center.y + cardH.dp.toPx() / 2 + cardH.dp.toPx() * 0.06f - h / 2
-        scale(scaleX = w / h, scaleY = 1f, pivot = Offset(center.x, cy)) {
-          drawCircle(
-            Brush.radialGradient(
-              0f to groundShade,
-              0.7f to Color.Transparent,
-              center = Offset(center.x, cy),
-              radius = h / 2
-            ),
-            radius = h / 2,
-            center = Offset(center.x, cy),
-            alpha = gr * (1f - 0.3f * breath)
-          )
-        }
-      }
+      drawShape(
+        path = backdrop,
+        color = backdropColor,
+        center = Offset(size.width / 2, size.height / 2),
+        side = cardH.dp.toPx() * (1.16f + 0.3f * c - 0.16f * b),
+        degrees = (spin?.value ?: 0f) + 90f * c
+      )
     }
 
     // The tilt layer carries the swipe; the flip layer inside it the reveal.
     Box(
       modifier = Modifier
         .size(cardW.dp, cardH.dp)
-        .graphicsLayer {
-          translationX = tx.dp.toPx()
-          rotationZ = tz
-          rotationX = rx
-          rotationY = ry
-          this.alpha = exitAlpha
-          cameraDistance = 22f * this.density
-        }
+        .then(frameRate)
+        .then(cardModifier)
+        // Before the layer below: inside it, the positions would follow the card
+        // as it moves, and the swipe would chase its own tail.
         .pointerInput(swipeEnabled) {
           awaitEachGesture {
             val down = awaitFirstDown(requireUnconsumed = false)
             if (!revealed) return@awaitEachGesture
             val start = down.position
-            val startTime = down.uptimeMillis
             val tracker = VelocityTracker()
             tracker.addPosition(down.uptimeMillis, down.position)
             var mode = 0 // 0 idle, 1 swipe, 2 tilt
             var past = false
             var last = down.position
-            var lastTime = down.uptimeMillis
             while (true) {
               val event = awaitPointerEvent()
               val change = event.changes.firstOrNull { it.id == down.id } ?: break
               last = change.position
-              lastTime = change.uptimeMillis
               if (!change.pressed) break
               val dx = (change.position.x - start.x) / density.density
               val dy = (change.position.y - start.y) / density.density
@@ -457,13 +401,14 @@ internal fun CardStage(
               val dx = (last.x - start.x) / density.density
               val dy = (last.y - start.y) / density.density
               val velocity = tracker.calculateVelocity().x / density.density
-              val flick = abs(velocity) > FLICK_VELOCITY && abs(dx) > 30 && abs(dx) > abs(dy)
-              val distance = abs(dx) > SWIPE_MIN && abs(dx) > abs(dy) * SWIPE_RATIO &&
-                lastTime - startTime < SWIPE_MAX_MS
-              if (flick || distance) {
-                val direction = if (flick) sign(velocity).toInt() else sign(dx).toInt()
+              val fast = abs(velocity) > FLICK_VELOCITY
+              // Thrown back toward the middle: the player changed their mind.
+              val takenBack = fast && sign(velocity) != sign(dx)
+              val flick = fast && abs(dx) > 30 && abs(dx) > abs(dy)
+              val distance = abs(dx) > SWIPE_MIN && abs(dx) > abs(dy) * SWIPE_RATIO
+              if (!takenBack && (flick || distance)) {
+                val direction = sign(dx).toInt()
                 revealed = false
-                particles.stopAmbient()
                 currentOnSwipeCommit()
                 scope.launch {
                   val from = floatArrayOf(tx, tz)
@@ -479,10 +424,18 @@ internal fun CardStage(
                 smoothReturn()
               }
             } else if (mode == 2) {
-              holoOn = false
               smoothReturn()
             }
           }
+        }
+        .graphicsLayer {
+          translationX = tx.dp.toPx()
+          rotationZ = tz
+          rotationX = rx
+          rotationY = ry
+          this.alpha = exitAlpha
+          compositingStrategy = CompositingStrategy.ModulateAlpha
+          cameraDistance = 22f * this.density
         }
     ) {
       Box(
@@ -490,53 +443,61 @@ internal fun CardStage(
           .fillMaxSize()
           .graphicsLayer {
             this.alpha = alpha.value
+            // Fades each drawing by itself: the default draws the whole card
+            // aside first, which is slower and cuts its shadow off.
+            compositingStrategy = CompositingStrategy.ModulateAlpha
             scaleX = scale.value
             scaleY = scale.value
             translationY = (lift.value + float.value).dp.toPx()
             rotationY = turn.value
             cameraDistance = 22f * this.density
           }
-          .drawBehind { drawHalo(card.pile, heartbeat?.value ?: 0f, reduced) }
       ) {
         if (!showFace) {
-          CardBack(card.pile, Modifier.fillMaxSize(), edgeLight = { if (reduced) 0f else edge.value })
-        } else {
+          CardBack(card.pile, Modifier.fillMaxSize(), charge = { charge.value })
+        }
+        if (faceReady) {
           CardFront(
             card = card,
             label = label,
             text = text,
             modifier = Modifier
               .fillMaxSize()
-              .graphicsLayer { rotationY = 180f },
+              .graphicsLayer {
+                rotationY = 180f
+                this.alpha = if (turn.value > 90f) 1f else 0f
+              }
+              .then(if (showFace) Modifier else Modifier.clearAndSetSemantics {}),
             textShown = textShown,
             cascade = cascade,
-            shine = settled,
-            announce = revealed,
-            holoPoint = { Offset(0.5f + (ry / TILT_MAX) * 0.4f, 0.5f - (rx / TILT_MAX) * 0.4f) },
-            holoAlpha = { holoAlpha },
-            streak = { streak.value }
+            // A preview shows a card, it does not draw one.
+            announce = revealed && swipeEnabled,
+            tilt = { Offset(ry / TILT_MAX, -rx / TILT_MAX) }
           )
         }
       }
-      SwipeLabel(
-        text = stringResource(R.string.draw_swipe_ban),
-        color = appColors.dangerBright,
-        angle = 14f,
-        alpha = { banLabel },
-        modifier = Modifier.align(Alignment.TopEnd).padding(top = 22.dp, end = 20.dp)
-      )
-      SwipeLabel(
-        text = stringResource(R.string.draw_swipe_return),
-        color = appColors.successBright,
-        angle = -14f,
-        alpha = { returnLabel },
-        modifier = Modifier.align(Alignment.TopStart).padding(top = 22.dp, start = 20.dp)
-      )
+      if (swipeEnabled) {
+        SwipeLabel(
+          text = stringResource(R.string.draw_swipe_ban),
+          icon = R.drawable.ic_ban,
+          container = scheme.error,
+          content = scheme.onError,
+          progress = { banLabel },
+          modifier = Modifier.align(Alignment.Center)
+        )
+        SwipeLabel(
+          text = stringResource(R.string.draw_swipe_return),
+          icon = R.drawable.ic_return,
+          container = scheme.inverseSurface,
+          content = scheme.inverseOnSurface,
+          progress = { returnLabel },
+          modifier = Modifier.align(Alignment.Center)
+        )
+      }
     }
 
-    // Over the card: the landing shockwaves and the falling embers.
-    Canvas(Modifier.fillMaxSize()) {
-      particles.drawAbove(this, Size(cardW.dp.toPx(), cardH.dp.toPx()))
+    Canvas(Modifier.fillMaxSize().then(frameRate)) {
+      with(confetti) { draw(confettiColors) }
     }
   }
 }
@@ -557,80 +518,42 @@ private suspend fun Animatable<Float, AnimationVector1D>.keys(
   )
 }
 
-/**
- * The pile-tinted halo behind the card, beating twice then resting
- * (`halo-heartbeat`): an ellipse reaching 20 dp past the card on every side.
- */
-private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawHalo(pile: Pile, t: Float, reduced: Boolean) {
-  val (opacity, scale) = if (reduced) {
-    0.55f to 0.92f
-  } else {
-    heartbeatAt(t)
-  }
-  val color = if (pile == Pile.HOME) HomeHalo else OutdoorHalo
-  val inset = 20.dp.toPx()
-  val w = (size.width + 2 * inset) * scale
-  val h = (size.height + 2 * inset) * scale
-  val center = Offset(size.width / 2, size.height / 2)
-  val reach = kotlin.math.hypot(w / 2, h / 2)
-  drawOval(
-    Brush.radialGradient(0f to color, 0.65f to Color.Transparent, center = center, radius = reach),
-    topLeft = Offset((size.width - w) / 2, (size.height - h) / 2),
-    size = Size(w, h),
-    alpha = opacity
-  )
-}
-
-private val HeartbeatKeys = floatArrayOf(0f, 0.08f, 0.18f, 0.28f, 0.38f, 1f)
-private val HeartbeatOpacity = floatArrayOf(0.55f, 1f, 0.7f, 0.95f, 0.6f, 0.55f)
-private val HeartbeatScale = floatArrayOf(0.92f, 1.18f, 1f, 1.14f, 0.96f, 0.92f)
-
-private fun heartbeatAt(t: Float): Pair<Float, Float> {
-  for (i in 0 until HeartbeatKeys.size - 1) {
-    if (t <= HeartbeatKeys[i + 1]) {
-      val local = (t - HeartbeatKeys[i]) / (HeartbeatKeys[i + 1] - HeartbeatKeys[i])
-      val e = EaseInOut.transform(local.coerceIn(0f, 1f))
-      return (HeartbeatOpacity[i] + (HeartbeatOpacity[i + 1] - HeartbeatOpacity[i]) * e) to
-        (HeartbeatScale[i] + (HeartbeatScale[i + 1] - HeartbeatScale[i]) * e)
-    }
-  }
-  return HeartbeatOpacity.last() to HeartbeatScale.last()
-}
-
+/** The verdict of a swipe, popping over the card as it nears the threshold. */
 @Composable
 private fun SwipeLabel(
   text: String,
-  color: Color,
-  angle: Float,
-  alpha: () -> Float,
+  icon: Int,
+  container: Color,
+  content: Color,
+  progress: () -> Float,
   modifier: Modifier
 ) {
-  Text(
-    text = text.uppercase(),
+  Column(
     modifier = modifier
       .graphicsLayer {
-        this.alpha = alpha()
-        rotationZ = angle
+        val p = progress()
+        alpha = (p * 1.6f).coerceAtMost(1f)
+        scaleX = 0.5f + 0.5f * p
+        scaleY = 0.5f + 0.5f * p
       }
-      .border(3.dp, color, RoundedCornerShape(10.dp))
-      .padding(horizontal = 14.dp, vertical = 6.dp),
-    style = TextStyle(
-      fontFamily = Inter,
-      fontWeight = FontWeight.Black,
-      fontSize = 18.sp,
-      lineHeight = 1.1.em,
-      letterSpacing = 0.06.em,
-      color = color,
-      textAlign = TextAlign.Center,
-      shadow = Shadow(color.copy(alpha = 0.4f), Offset(0f, 2f), 10f)
-    )
-  )
+      .size(168.dp)
+      .clip(MaterialShapes.Cookie9Sided.toShape())
+      .background(container)
+      .padding(28.dp)
+      // The buttons below say the same.
+      .clearAndSetSemantics {},
+    horizontalAlignment = Alignment.CenterHorizontally,
+    verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterVertically)
+  ) {
+    AppIcon(icon, size = 40.dp, tint = content)
+    Text(text, color = content, style = MaterialTheme.typography.titleSmallEmphasized, textAlign = TextAlign.Center)
+  }
 }
 
 /**
- * Tilts the card with the phone, like the web's `deviceorientation`: the
- * first reading is the rest position, and the angle away from it (clamped
- * to 22 degrees) maps to at most 14 degrees of tilt.
+ * Tilts the card with the phone: the first reading is the rest position, and
+ * the angle away from it (clamped to 22 degrees) maps to at most 14 degrees
+ * of tilt.
  */
 @Composable
 private fun GyroTilt(enabled: Boolean, onTilt: (rx: Float, ry: Float) -> Unit) {

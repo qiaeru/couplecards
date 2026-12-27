@@ -11,21 +11,23 @@ import com.qiaeru.couplecards.draw.drawCard
 import com.qiaeru.couplecards.draw.pileCounts
 import com.qiaeru.couplecards.draw.recentCardIds
 import com.qiaeru.couplecards.state.HistoryAction
-import com.qiaeru.couplecards.state.ThemeMode
+import com.qiaeru.couplecards.state.PaletteChoice
 import com.qiaeru.couplecards.state.PlayerState
 import com.qiaeru.couplecards.state.PlayerStateRepository
+import com.qiaeru.couplecards.state.Settings
+import com.qiaeru.couplecards.state.ThemeMode
 import com.qiaeru.couplecards.ui.collection.CollectionFilter
 import com.qiaeru.couplecards.ui.history.HistoryFilter
 import kotlin.random.Random
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
-import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.launch
 
 /** How a drawn card left the table; only a ban can be undone. */
@@ -105,32 +107,51 @@ class GameViewModel(
     return true
   }
 
-  fun returnCurrent() {
-    val card = mutableCurrentCard.value ?: return
-    mutableCurrentCard.value = null
+  // Set from the tap on "Draw another" until its new card is drawn. The card on
+  // screen has then been returned already: no other verdict may touch it.
+  private var redrawing = false
+
+  /** False when there is no card to decide on, or its fate is already sealed. */
+  fun returnCurrent(): Boolean {
+    val card = takeCurrent() ?: return false
     viewModelScope.launch {
       repository.addHistory(card.id, HistoryAction.RETURNED)
       drawChannel.trySend(DrawEvent.Returned)
     }
+    return true
   }
 
-  fun banCurrent() {
-    val card = mutableCurrentCard.value ?: return
-    mutableCurrentCard.value = null
+  /** Same result as [returnCurrent]. */
+  fun banCurrent(): Boolean {
+    val card = takeCurrent() ?: return false
     viewModelScope.launch {
       val entry = repository.banDrawn(card.id)
       drawChannel.trySend(DrawEvent.Banned(card.id, entry.id))
     }
+    return true
+  }
+
+  private fun takeCurrent(): Card? {
+    if (redrawing) return null
+    return mutableCurrentCard.value.also { mutableCurrentCard.value = null }
   }
 
   fun redraw() {
     val card = mutableCurrentCard.value ?: return
+    if (redrawing) return
+    redrawing = true
+    val draw = mutableDraws.value
     viewModelScope.launch {
       repository.addHistory(card.id, HistoryAction.RETURNED)
       // Read the store again rather than latestState, which may not have seen
       // the entry just written: the returned card must count as recent. The
       // current card stays on screen until the replacement is drawn.
-      drawFrom(repository.state.first(), card.pile)
+      val state = repository.state.first()
+      redrawing = false
+      // Back may have left the draw meanwhile: a card drawn now would have no
+      // screen, and Home would wait for it forever. A new draw may even have
+      // started, on the same card: the count tells.
+      if (mutableCurrentCard.value === card && mutableDraws.value == draw) drawFrom(state, card.pile)
     }
   }
 
@@ -152,28 +173,18 @@ class GameViewModel(
     mutableCollectionFilter.value = filter
   }
 
-  fun setVibrations(enabled: Boolean) {
-    viewModelScope.launch {
-      repository.setVibrations(enabled)
-    }
-  }
+  fun setVibrations(enabled: Boolean) = updateSettings { it.copy(vibrations = enabled) }
 
-  fun setSounds(enabled: Boolean) {
-    viewModelScope.launch {
-      repository.setSounds(enabled)
-    }
-  }
+  fun setSounds(enabled: Boolean) = updateSettings { it.copy(sounds = enabled) }
 
-  fun setTheme(theme: ThemeMode) {
-    viewModelScope.launch {
-      repository.setTheme(theme)
-    }
-  }
+  fun setTheme(theme: ThemeMode) = updateSettings { it.copy(theme = theme) }
 
-  fun markTutorialSeen() {
-    viewModelScope.launch {
-      repository.setTutorialSeen()
-    }
+  fun setPalette(palette: PaletteChoice) = updateSettings { it.copy(palette = palette) }
+
+  fun markTutorialSeen() = updateSettings { it.copy(tutorialSeen = true) }
+
+  private fun updateSettings(change: (Settings) -> Settings) {
+    viewModelScope.launch { repository.updateSettings(change) }
   }
 
   fun resetData() {
@@ -182,7 +193,7 @@ class GameViewModel(
     }
   }
 
-  // Preview ban and restore never write a history entry, like the web app.
+  // Preview ban and restore never write a history entry: no card was drawn.
   fun banCard(cardId: String) {
     viewModelScope.launch {
       repository.ban(cardId)

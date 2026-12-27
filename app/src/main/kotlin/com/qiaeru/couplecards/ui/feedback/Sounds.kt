@@ -18,13 +18,31 @@ object Sounds {
   private val handler = Handler(Looper.getMainLooper())
 
   private val drawPcm by lazy { SoundSynth.draw() }
+  private val chargePcm by lazy { SoundSynth.charge() }
   private val revealPcm by lazy { SoundSynth.reveal(false) }
   private val revealFoilPcm by lazy { SoundSynth.reveal(true) }
   private val banPcm by lazy { SoundSynth.ban() }
   private val returnedPcm by lazy { SoundSynth.returned() }
   private val redrawPcm by lazy { SoundSynth.redraw() }
 
+  // Used on the executor only.
+  private var chargeTrack: AudioTrack? = null
+
+  /** Renders every sound ahead, so none of them starts late the first time. */
+  fun prepare() = schedule {
+    val sounds = listOf(drawPcm, chargePcm, revealPcm, revealFoilPcm, banPcm, returnedPcm, redrawPcm)
+    check(sounds.all { it.isNotEmpty() })
+  }
+
   fun draw() = schedule { play(drawPcm) }
+
+  fun charge() = schedule { chargeTrack = play(chargePcm) }
+
+  /** Cuts [charge] short, for a draw left before the card turns over. */
+  fun stopCharge() = schedule {
+    chargeTrack?.setVolume(0f)
+    chargeTrack = null
+  }
 
   fun reveal(foil: Boolean) = schedule { play(if (foil) revealFoilPcm else revealPcm) }
 
@@ -38,10 +56,15 @@ object Sounds {
     // Rendering and track creation must not block the UI thread. A sound
     // effect is best effort: it must never crash the app, so any failure
     // (no audio device, emulator without audio) is ignored.
-    executor.execute { runCatching(action) }
+    executor.execute {
+      try {
+        action()
+      } catch (_: Exception) {
+      }
+    }
   }
 
-  private fun play(pcm: ShortArray) {
+  private fun play(pcm: ShortArray): AudioTrack? {
     // One static track per play so several sounds can overlap.
     val track = AudioTrack.Builder()
       .setAudioAttributes(
@@ -59,15 +82,17 @@ object Sounds {
       )
       .setBufferSizeInBytes(pcm.size * 2)
       .setTransferMode(AudioTrack.MODE_STATIC)
+      .setPerformanceMode(AudioTrack.PERFORMANCE_MODE_LOW_LATENCY)
       .build()
     try {
       track.write(pcm, 0, pcm.size)
       track.play()
-    } catch (e: RuntimeException) {
+    } catch (_: RuntimeException) {
       track.release()
-      return
+      return null
     }
     val durationMs = pcm.size.toLong() * 1000L / SoundSynth.SAMPLE_RATE
     handler.postDelayed({ track.release() }, durationMs + 100)
+    return track
   }
 }

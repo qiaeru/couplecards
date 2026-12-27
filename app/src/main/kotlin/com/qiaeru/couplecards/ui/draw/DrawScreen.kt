@@ -1,40 +1,30 @@
 package com.qiaeru.couplecards.ui.draw
 
 import android.os.SystemClock
-import androidx.activity.compose.BackHandler
-import androidx.compose.runtime.collectAsState
-import androidx.compose.ui.input.pointer.PointerEventPass
-import androidx.compose.ui.input.pointer.pointerInput
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.compose.LocalLifecycleOwner
-import kotlinx.coroutines.delay
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.CubicBezierEasing
-import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
-import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.Text
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
@@ -44,69 +34,41 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.dropShadow
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.shadow.Shadow
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.role
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import androidx.compose.ui.zIndex
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.qiaeru.couplecards.R
 import com.qiaeru.couplecards.deck.Pile
 import com.qiaeru.couplecards.deck.textFor
 import com.qiaeru.couplecards.ui.GameViewModel
+import com.qiaeru.couplecards.ui.common.BigButton
 import com.qiaeru.couplecards.ui.common.HeightClass
 import com.qiaeru.couplecards.ui.common.Logo
+import com.qiaeru.couplecards.ui.common.PileClip
 import com.qiaeru.couplecards.ui.common.cardLanguage
 import com.qiaeru.couplecards.ui.common.heightClass
 import com.qiaeru.couplecards.ui.common.isShortLandscape
+import com.qiaeru.couplecards.ui.common.pileKey
+import com.qiaeru.couplecards.ui.common.sharedContainer
+import com.qiaeru.couplecards.ui.feedback.Haptic
 import com.qiaeru.couplecards.ui.feedback.Haptics
+import com.qiaeru.couplecards.ui.feedback.LocalReducedMotion
 import com.qiaeru.couplecards.ui.feedback.Sounds
-import com.qiaeru.couplecards.ui.feedback.rememberReducedMotion
 import com.qiaeru.couplecards.ui.pileLabel
-import com.qiaeru.couplecards.ui.theme.Inter
-import com.qiaeru.couplecards.ui.theme.accent2
-import com.qiaeru.couplecards.ui.theme.primary
-import com.qiaeru.couplecards.ui.theme.appColors
-import com.qiaeru.couplecards.ui.theme.pileText
+import com.qiaeru.couplecards.ui.theme.pileColors
+import kotlinx.coroutines.delay
 
 private const val INACTIVITY_MS = 30 * 60 * 1000L
-
-private val BanPattern = longArrayOf(20, 40, 20)
-private val ReturnPattern = longArrayOf(25)
-private val RedrawPattern = longArrayOf(15)
-private val RevealPattern = longArrayOf(30, 40, 60)
-private val ThresholdPattern = longArrayOf(8)
-
-private val DangerButton = Color(0xFFFF6677)
-private val Success = Color(0xFF2FCF8A)
-private val SuccessDark = Color(0xFF239B68)
-
-/** The radial backdrop of the draw overlay (`#screen-draw`), in the theme's colors. */
-internal val drawBackdrop: Brush
-  @Composable
-  get() {
-    val colors = appColors
-    val edge = colors.cards.stageEdge
-    return Brush.radialGradient(
-      0f to colors.backgroundGlow.copy(alpha = 0.7f).compositeOver(edge),
-      1f to edge
-    )
-  }
 
 @Composable
 fun DrawScreen(
@@ -122,7 +84,7 @@ fun DrawScreen(
   val uiState by viewModel.uiState.collectAsStateWithLifecycle()
   val settings = uiState.playerState.settings
 
-  // The card that already played its reveal, so a rotation does not replay it.
+  // The card whose reveal has played to the end, so a rotation does not replay it.
   var revealedId by rememberSaveable { mutableStateOf<String?>(null) }
   var actionsShown by remember { mutableStateOf(false) }
 
@@ -131,7 +93,7 @@ fun DrawScreen(
     onDispose { view.keepScreenOn = false }
   }
 
-  // Back to Home after 30 minutes without a touch, as on the web. The count
+  // Back to Home after 30 minutes without a touch. The count
   // only runs while the app is in the foreground, and restarts on return.
   // A plain holder, not Compose state: a touch must not recompose the screen.
   val lastTouch = remember { longArrayOf(0L) }
@@ -156,39 +118,40 @@ fun DrawScreen(
     }
   }
 
-  // System Back leaves without any decision on the card: no history, no ban.
-  BackHandler {
-    viewModel.clearCurrentCard()
-    onExit()
+  // The card is let go before the screen leaves: keep showing it meanwhile.
+  var lastCard by remember { mutableStateOf(currentCard) }
+  LaunchedEffect(currentCard) {
+    if (currentCard == null) Sounds.stopCharge() else lastCard = currentCard
   }
-
-  val card = currentCard ?: return
+  val card = currentCard ?: lastCard ?: return
   val landscape = isShortLandscape()
   val compact = heightClass() != HeightClass.REGULAR
   val text = card.textFor(cardLanguage())
 
-  fun vibrate(pattern: LongArray) {
-    if (settings.vibrations) Haptics.vibrate(context, pattern)
+  fun vibrate(haptic: Haptic) {
+    if (settings.vibrations) Haptics.play(context, haptic)
   }
 
+  // Both ignore a second tap while the screen is leaving.
   fun ban() {
-    vibrate(BanPattern)
+    if (!viewModel.banCurrent()) return
+    vibrate(Haptic.BAN)
     if (settings.sounds) Sounds.ban()
-    viewModel.banCurrent()
     onExit()
   }
 
   fun returnCard() {
-    vibrate(ReturnPattern)
+    if (!viewModel.returnCurrent()) return
+    vibrate(Haptic.RETURN)
     if (settings.sounds) Sounds.returned()
-    viewModel.returnCurrent()
     onExit()
   }
 
   Box(
     modifier = Modifier
       .fillMaxSize()
-      .background(drawBackdrop)
+      .sharedContainer(pileKey(pile), PileClip)
+      .background(pileColors(pile).container)
       // Watches every touch without consuming it, so the card keeps its gestures.
       .pointerInput(Unit) {
         awaitPointerEventScope {
@@ -214,15 +177,16 @@ fun DrawScreen(
           actionsShown = false
           if (settings.sounds) Sounds.draw()
         },
+        onCharge = { if (settings.sounds) Sounds.charge() },
+        onLanded = {
+          vibrate(Haptic.REVEAL)
+          if (settings.sounds) Sounds.reveal(card.foil)
+        },
         onRevealed = {
-          if (revealedId != card.id) {
-            revealedId = card.id
-            vibrate(RevealPattern)
-            if (settings.sounds) Sounds.reveal(card.foil)
-          }
+          revealedId = card.id
           actionsShown = true
         },
-        onSwipeThreshold = { vibrate(ThresholdPattern) },
+        onSwipeThreshold = { vibrate(Haptic.SWIPE_THRESHOLD) },
         onSwipeCommit = { actionsShown = false },
         onSwipe = { direction -> if (direction > 0) returnCard() else ban() }
       )
@@ -230,7 +194,7 @@ fun DrawScreen(
     val onRedraw = {
       actionsShown = false
       revealedId = null
-      vibrate(RedrawPattern)
+      vibrate(Haptic.REDRAW)
       if (settings.sounds) Sounds.redraw()
       viewModel.redraw()
     }
@@ -243,28 +207,35 @@ fun DrawScreen(
         horizontalArrangement = Arrangement.spacedBy(32.dp)
       ) {
         stage(Modifier.weight(1f))
-        Box(Modifier.width(220.dp)) {
+        Box(Modifier.width(260.dp)) {
           if (actionsShown) {
-            DrawActions(Modifier, stacked = true, compact = true, onBan = ::ban, onReturn = ::returnCard, onRedraw = onRedraw)
+            DrawActions(Modifier, pile, stacked = true, compact = true, onBan = ::ban, onReturn = ::returnCard, onRedraw = onRedraw)
           }
         }
       }
     } else {
       Logo(
+        // Above the big shape, which can reach it as the card charges.
         modifier = Modifier
+          .zIndex(1f)
           .align(Alignment.TopCenter)
-          .padding(top = if (compact) 12.dp else 20.dp)
+          .padding(top = if (compact) 12.dp else 20.dp),
+        style = MaterialTheme.typography.titleLargeEmphasized,
+        color = pileColors(pile).onContainer
       )
       // The buttons at the bottom take more room than the logo at the top:
-      // lift the card back to the middle of the free space, as the web does.
-      stage(Modifier.padding(bottom = if (compact) 56.dp else 68.dp))
+      // lift the card back to the middle of the free space.
+      // With a large font each button takes a row of its own.
+      val largeFont = LocalDensity.current.fontScale >= 1.5f
+      stage(Modifier.padding(bottom = if (largeFont) 200.dp else if (compact) 72.dp else 104.dp))
       if (actionsShown) {
         DrawActions(
           modifier = Modifier
             .align(Alignment.BottomCenter)
             .padding(start = 16.dp, end = 16.dp, bottom = if (compact) 12.dp else 20.dp),
-          stacked = false,
-          compact = compact,
+          pile = pile,
+          stacked = largeFont,
+          compact = compact || largeFont,
           onBan = ::ban,
           onReturn = ::returnCard,
           onRedraw = onRedraw
@@ -274,129 +245,69 @@ fun DrawScreen(
   }
 }
 
+/** The three verdicts, springing up from the bottom one after the other. */
 @Composable
 private fun DrawActions(
   modifier: Modifier,
+  pile: Pile,
   stacked: Boolean,
   compact: Boolean,
   onBan: () -> Unit,
   onReturn: () -> Unit,
   onRedraw: () -> Unit
 ) {
-  val reduced = rememberReducedMotion()
-  val gap = if (compact) 6.dp else 8.dp
+  val scheme = MaterialTheme.colorScheme
+  val colors = pileColors(pile)
+  val height = if (compact) ButtonDefaults.MinHeight else ButtonDefaults.MediumContainerHeight
+  val gap = 8.dp
+  val ban: @Composable (Modifier) -> Unit = {
+    BigButton(
+      stringResource(R.string.draw_action_ban), R.drawable.ic_ban, onBan, it, height,
+      ButtonDefaults.buttonColors(containerColor = scheme.surfaceContainerLowest, contentColor = scheme.error)
+    )
+  }
+  val giveBack: @Composable (Modifier) -> Unit = {
+    BigButton(
+      stringResource(R.string.draw_action_return), R.drawable.ic_return, onReturn, it, height,
+      ButtonDefaults.buttonColors(containerColor = colors.accent, contentColor = colors.onAccent)
+    )
+  }
+  val redraw: @Composable (Modifier) -> Unit = {
+    BigButton(
+      stringResource(R.string.draw_action_redraw), R.drawable.ic_redraw, onRedraw, it, height,
+      ButtonDefaults.buttonColors(containerColor = lerp(colors.container, colors.accent, 0.16f), contentColor = colors.onContainer)
+    )
+  }
   Column(
-    modifier = modifier
-      .widthIn(max = 420.dp)
-      .fillMaxWidth()
-      .enterFrom(if (reduced) 0f else 20f, 0),
+    modifier = modifier.widthIn(max = 480.dp).fillMaxWidth(),
     verticalArrangement = Arrangement.spacedBy(gap)
   ) {
     if (stacked) {
-      ActionButton(stringResource(R.string.draw_action_ban), ActionStyle.DANGER, Modifier.fillMaxWidth(), compact, onBan)
-      ActionButton(stringResource(R.string.draw_action_return), ActionStyle.SUCCESS, Modifier.fillMaxWidth(), compact, onReturn)
-      ActionButton(stringResource(R.string.draw_action_redraw), ActionStyle.GHOST, Modifier.fillMaxWidth(), compact, onRedraw)
-      return@Column
+      ban(Modifier.fillMaxWidth().springIn(0))
+      giveBack(Modifier.fillMaxWidth().springIn(1))
+    } else {
+      Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(gap)) {
+        // As wide as its label, which is a single word in some languages and must not break.
+        ban(Modifier.widthIn(min = 136.dp).width(IntrinsicSize.Max).fillMaxHeight().springIn(0))
+        giveBack(Modifier.weight(1f).fillMaxHeight().springIn(1))
+      }
     }
-    Row(
-      modifier = Modifier.height(IntrinsicSize.Min),
-      horizontalArrangement = Arrangement.spacedBy(gap)
-    ) {
-      ActionButton(
-        text = stringResource(R.string.draw_action_ban),
-        style = ActionStyle.DANGER,
-        modifier = Modifier.weight(1f).fillMaxHeight().enterFrom(if (reduced) 0f else 12f, 0),
-        compact = compact,
-        onClick = onBan
-      )
-      ActionButton(
-        text = stringResource(R.string.draw_action_return),
-        style = ActionStyle.SUCCESS,
-        modifier = Modifier.weight(1f).fillMaxHeight().enterFrom(if (reduced) 0f else 12f, 60),
-        compact = compact,
-        onClick = onReturn
-      )
-    }
-    ActionButton(
-      text = stringResource(R.string.draw_action_redraw),
-      style = ActionStyle.GHOST,
-      modifier = Modifier.fillMaxWidth().enterFrom(if (reduced) 0f else 12f, 140),
-      compact = compact,
-      onClick = onRedraw
-    )
+    redraw(Modifier.fillMaxWidth().springIn(2))
   }
 }
 
-/** Slides up and fades in on first composition, like `action-btn-in`. */
+/** Springs up into place on first composition, [index] steps after the first. */
 @Composable
-private fun Modifier.enterFrom(offsetDp: Float, delayMs: Int): Modifier {
-  val progress = remember { Animatable(if (offsetDp == 0f) 1f else 0f) }
+private fun Modifier.springIn(index: Int): Modifier {
+  val reduced = LocalReducedMotion.current
+  val progress = remember { Animatable(if (reduced) 1f else 0f) }
   LaunchedEffect(Unit) {
-    progress.animateTo(1f, tween(350, delayMs, CubicBezierEasing(0.2f, 0.8f, 0.2f, 1f)))
+    delay(index * 60L)
+    progress.animateTo(1f, spring(dampingRatio = 0.6f, stiffness = 420f))
   }
   return graphicsLayer {
     val p = progress.value
-    alpha = p
-    translationY = (1f - p) * offsetDp.dp.toPx()
-    val s = 0.97f + 0.03f * p
-    scaleX = s
-    scaleY = s
+    alpha = p.coerceIn(0f, 1f)
+    translationY = (1f - p) * 72.dp.toPx()
   }
 }
-
-internal enum class ActionStyle { DANGER, SUCCESS, PRIMARY, GHOST }
-
-/** The pill buttons of the draw and preview screens (`.btn` on the web). */
-@Composable
-internal fun ActionButton(
-  text: String,
-  style: ActionStyle,
-  modifier: Modifier = Modifier,
-  compact: Boolean = false,
-  onClick: () -> Unit
-) {
-  val (background, textColor) = when (style) {
-    ActionStyle.DANGER -> SolidColor(DangerButton) to pileText
-    ActionStyle.SUCCESS -> cssButtonGradient(Success, SuccessDark) to pileText
-    ActionStyle.PRIMARY -> cssButtonGradient(primary, accent2) to pileText
-    ActionStyle.GHOST -> SolidColor(appColors.wash.copy(alpha = 0.10f)) to appColors.text
-  }
-  val glow = when (style) {
-    ActionStyle.SUCCESS -> Success.copy(alpha = 0.3f)
-    ActionStyle.PRIMARY -> primary.copy(alpha = 0.3f)
-    else -> null
-  }
-  Box(
-    modifier = modifier
-      .then(
-        if (glow != null) {
-          Modifier.dropShadow(CircleShape, Shadow(40.dp, glow, offset = DpOffset(0.dp, 14.dp)))
-        } else {
-          Modifier
-        }
-      )
-      .clip(CircleShape)
-      .background(background)
-      .then(
-        if (style == ActionStyle.GHOST) Modifier.border(1.dp, appColors.wash.copy(alpha = 0.18f), CircleShape) else Modifier
-      )
-      .clickable(onClick = onClick)
-      .semantics { role = Role.Button }
-      .heightIn(min = if (compact) 40.dp else 48.dp)
-      .padding(horizontal = if (compact) 12.dp else 14.dp, vertical = if (compact) 9.dp else 12.dp),
-    contentAlignment = Alignment.Center
-  ) {
-    Text(
-      text = text,
-      style = TextStyle(
-        fontFamily = Inter,
-        fontWeight = FontWeight.SemiBold,
-        fontSize = if (compact) 14.sp else 16.sp,
-        color = textColor,
-        textAlign = TextAlign.Center
-      )
-    )
-  }
-}
-
-private fun cssButtonGradient(from: Color, to: Color) = Brush.linearGradient(listOf(from, to))

@@ -3,15 +3,17 @@
   <string name="app_name" translatable="false">Couplecards</string>
   <string name="common_cancel">Cancel</string>
   <string name="common_undo">Undo</string>
-  <string name="common_confirm">Confirm</string>
   <string name="common_showAll">Show all</string>
-  <string name="common_back">Back</string>
   <string name="common_dismiss">Dismiss</string>
   <string name="common_dateAtTime">%1$s at %2$s</string>
   <string name="piles_home_label">Home</string>
   <string name="piles_outdoor_label">Outdoor</string>
   <string name="home_pile_home_aria">Draw from the \"Home\" pile</string>
   <string name="home_pile_outdoor_aria">Draw from the \"Outdoor\" pile</string>
+  <plurals name="home_pile_count_aria">
+    <item quantity="one">%1$d card left out of %2$d</item>
+    <item quantity="other">%1$d cards left out of %2$d</item>
+  </plurals>
   <string name="home_pile_lowHint">Almost empty</string>
   <string name="home_pile_empty_allBanned">The \"%1$s\" pile is empty: every card in it is banned. Restore a few from the Collection to play it again.</string>
   <string name="home_pile_empty_restore">Restore cards</string>
@@ -59,8 +61,8 @@
   <string name="collection_tile_locked_placeholder">\?</string>
   <string name="collection_tile_banned_label">Banned card: %1$s</string>
   <string name="collection_tile_bannedRare_label">Banned rare card: %1$s</string>
-  <string name="collection_tile_drawn_label">Drawn card: %1$s</string>
-  <string name="collection_tile_drawnRare_label">Drawn rare card: %1$s</string>
+  <string name="collection_tile_drawn_label">Discovered card: %1$s</string>
+  <string name="collection_tile_drawnRare_label">Discovered rare card: %1$s</string>
   <string name="collection_action_ban">Ban</string>
   <string name="collection_action_unban">Restore</string>
   <string name="collection_toast_banned">Card banned</string>
@@ -78,13 +80,22 @@
   <string name="settings_theme_dark">Dark</string>
   <string name="settings_theme_light">Light</string>
   <string name="settings_theme_system">Auto</string>
+  <string name="settings_appearance">Appearance</string>
+  <string name="settings_feedback">Sound and vibration</string>
+  <string name="settings_game">Game</string>
+  <string name="settings_palette">Colors</string>
+  <string name="settings_palette_sunset">Sunset</string>
+  <string name="settings_palette_lagoon">Lagoon</string>
+  <string name="settings_palette_meadow">Meadow</string>
+  <string name="settings_icon">App icon</string>
+  <string name="settings_icon_hint">It changes when you leave the app.</string>
+  <string name="settings_palette_dynamic" translatable="false">Material You</string>
   <string name="settings_resetData">Reset my data</string>
   <string name="settings_resetData_action">Reset</string>
   <string name="settings_resetData_confirm">This will erase your history and your banned cards. This action cannot be undone.</string>
   <string name="settings_resetData_toast">Your data has been reset</string>
   <string name="nav_home">Home</string>
   <string name="settings_tutorial">Tutorial</string>
-  <string name="settings_tutorial_action">Replay</string>
   <string name="tutorial_welcome_text">A quick tour, then on to the fun part. You can replay it anytime from Settings.</string>
   <string name="tutorial_home">The \"%1$s\" pile has things to do at home, from the couch all the way to the bedroom.</string>
   <string name="tutorial_outdoor">The \"%1$s\" pile gets you out of the house: walks, outings and a few daring moves in the open air.</string>

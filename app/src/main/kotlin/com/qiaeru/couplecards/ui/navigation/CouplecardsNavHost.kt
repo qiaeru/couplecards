@@ -1,64 +1,78 @@
 package com.qiaeru.couplecards.ui.navigation
 
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.qiaeru.couplecards.ui.tutorial.ProvideTutorialTargets
-import com.qiaeru.couplecards.ui.tutorial.TutorialOverlay
-import com.qiaeru.couplecards.ui.tutorial.TutorialTargets
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.SharedTransitionLayout
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.calculateEndPadding
+import androidx.compose.foundation.layout.calculateStartPadding
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.ScaffoldDefaults
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.WindowInsetsSides
-import androidx.compose.foundation.layout.only
+import androidx.compose.material3.MotionScheme
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.focus.focusProperties
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.platform.LocalAccessibilityManager
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import com.qiaeru.couplecards.R
-import com.qiaeru.couplecards.ui.GameViewModel
 import com.qiaeru.couplecards.ui.DrawEvent
+import com.qiaeru.couplecards.ui.GameViewModel
+import com.qiaeru.couplecards.ui.collection.CollectionFilter
 import com.qiaeru.couplecards.ui.collection.CollectionScreen
-import com.qiaeru.couplecards.ui.common.AppBackground
+import com.qiaeru.couplecards.ui.common.LocalScreenPadding
+import com.qiaeru.couplecards.ui.common.LocalSharedTransition
 import com.qiaeru.couplecards.ui.common.Toast
 import com.qiaeru.couplecards.ui.common.isShortLandscape
-import com.qiaeru.couplecards.ui.theme.appColors
 import com.qiaeru.couplecards.ui.draw.DrawScreen
 import com.qiaeru.couplecards.ui.history.HistoryScreen
 import com.qiaeru.couplecards.ui.home.HomeScreen
 import com.qiaeru.couplecards.ui.preview.PreviewScreen
 import com.qiaeru.couplecards.ui.settings.SettingsScreen
+import com.qiaeru.couplecards.ui.tutorial.ProvideTutorialTargets
+import com.qiaeru.couplecards.ui.tutorial.TutorialOverlay
+import com.qiaeru.couplecards.ui.tutorial.TutorialTargets
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
 @Composable
@@ -66,6 +80,7 @@ fun CouplecardsNavHost(viewModel: GameViewModel, onSystemBars: (light: Boolean) 
   val backStack = rememberNavBackStack(Home)
   val snackbarHostState = remember { SnackbarHostState() }
   val scope = rememberCoroutineScope()
+  val accessibility = LocalAccessibilityManager.current
 
   // Resolved at composition time so the snackbars never read stale strings.
   val returnedMessage = stringResource(R.string.draw_toast_returned)
@@ -76,16 +91,16 @@ fun CouplecardsNavHost(viewModel: GameViewModel, onSystemBars: (light: Boolean) 
 
   val inactivityMessage = stringResource(R.string.draw_inactivity)
 
-  // As on the web: a plain toast leaves after 1.8 s, one with an action stays
-  // until the user taps it or closes it. A new toast replaces the one on
+  // A plain toast leaves after 1.8 s, or longer when the user asked Android for
+  // more time to read. One with an action stays until it is tapped or closed. A new toast replaces the one on
   // screen instead of queuing behind it, so a quick run of draws never
   // leaves a backlog of stale undo offers.
-  fun showToast(message: String, actionLabel: String? = null, onAction: () -> Unit = {}) {
+  fun showToast(message: String, actionLabel: String? = null, onClosed: () -> Unit = {}, onAction: () -> Unit = {}) {
     snackbarHostState.currentSnackbarData?.dismiss()
     scope.launch {
       val timer = if (actionLabel == null) {
         launch {
-          delay(TOAST_MS)
+          delay(accessibility?.calculateRecommendedTimeoutMillis(TOAST_MS, containsText = true) ?: TOAST_MS)
           snackbarHostState.currentSnackbarData?.takeIf { it.visuals.message == message }?.dismiss()
         }
       } else {
@@ -98,8 +113,23 @@ fun CouplecardsNavHost(viewModel: GameViewModel, onSystemBars: (light: Boolean) 
         duration = SnackbarDuration.Indefinite
       )
       timer?.cancel()
+      onClosed()
       if (result == SnackbarResult.ActionPerformed) onAction()
     }
+  }
+
+  // The ban the toast on screen offers to undo, as card id and history entry
+  // id (empty from a preview). Saved, so a rotation brings the offer back.
+  var pendingUndo by rememberSaveable { mutableStateOf<List<String>?>(null) }
+  fun offerUndo(message: String, cardId: String, entryId: String = "") {
+    val offer = listOf(message, cardId, entryId)
+    showToast(message, undoActionLabel, onClosed = { if (pendingUndo == offer) pendingUndo = null }) {
+      if (entryId.isEmpty()) viewModel.unbanCard(cardId) else viewModel.undoBan(DrawEvent.Banned(cardId, entryId))
+    }
+    pendingUndo = offer
+  }
+  LaunchedEffect(Unit) {
+    pendingUndo?.let { (message, cardId, entryId) -> offerUndo(message, cardId, entryId) }
   }
 
   // Collected here rather than in the Draw screen so the toast outlives it.
@@ -108,12 +138,12 @@ fun CouplecardsNavHost(viewModel: GameViewModel, onSystemBars: (light: Boolean) 
       when (event) {
         // Nothing to undo: the card is simply back in the pile.
         DrawEvent.Returned -> showToast(returnedMessage)
-        is DrawEvent.Banned -> showToast(bannedMessage, undoActionLabel) { viewModel.undoBan(event) }
+        is DrawEvent.Banned -> offerUndo(bannedMessage, event.cardId, event.entryId)
       }
     }
   }
 
-  // Leaving a screen dismisses its message, like the web app does on navigation.
+  // Leaving a screen dismisses its message.
   // The draw toasts are not caught by it: they arrive once the store is written,
   // after the draw screen has left.
   fun dismissToast() {
@@ -125,6 +155,11 @@ fun CouplecardsNavHost(viewModel: GameViewModel, onSystemBars: (light: Boolean) 
     backStack.clear()
     backStack.add(Home)
     backStack.add(key)
+  }
+
+  // A double tap on a tile must not stack the same card twice.
+  fun openPreview(cardId: String) {
+    if (backStack.lastOrNull() !is Preview) backStack.add(Preview(cardId))
   }
 
   // Leaves [key] only if it is still on top: a second tap on a closing
@@ -153,78 +188,96 @@ fun CouplecardsNavHost(viewModel: GameViewModel, onSystemBars: (light: Boolean) 
     popToHome()
     tutorialOpen = true
   }
-  val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-  LaunchedEffect(uiState.loaded) {
-    if (uiState.loaded && !uiState.playerState.settings.tutorialSeen) tutorialOpen = true
+  // Collecting the whole state here would recompose the host on every player
+  // state write, so only the one Boolean the tutorial needs comes through.
+  val tutorialDue by remember(viewModel) {
+    viewModel.uiState
+      .map { it.loaded && !it.playerState.settings.tutorialSeen }
+      .distinctUntilChanged()
+  }.collectAsStateWithLifecycle(initialValue = false)
+  LaunchedEffect(tutorialDue) {
+    if (tutorialDue) tutorialOpen = true
   }
   val targets = remember { TutorialTargets() }
-  // The draw and preview screens cover the bottom bar and keep their buttons
-  // at the bottom, so their toasts show at the top, under the logo.
+  // The draw and preview screens hide the navigation and keep their buttons
+  // at the bottom, so their toasts show at the top.
   val onStage = current is Draw || current is Preview
 
   val tabs = listOf(
-    NavTab(stringResource(R.string.nav_home), R.drawable.ic_nav_home, current == Home && !tutorialOpen) {
+    NavTab(stringResource(R.string.nav_home), R.drawable.ic_nav_home, current == Home) {
       dismissToast()
       popToHome()
     },
-    NavTab(stringResource(R.string.collection_title), R.drawable.ic_nav_collection, current is Collection) {
-      switchTab(Collection())
+    NavTab(stringResource(R.string.collection_title), R.drawable.ic_nav_collection, current == Collection) {
+      switchTab(Collection)
     },
     NavTab(stringResource(R.string.history_title), R.drawable.ic_nav_history, current is History) { switchTab(History) },
     NavTab(stringResource(R.string.settings_title), R.drawable.ic_nav_settings, current is Settings) {
       switchTab(Settings)
     }
   )
-  // A phone on its side keeps its height for the content: the bar moves to
+  // A phone on its side keeps its height for the content: the tabs move to
   // the left edge.
-  val sideNav = !onStage && isShortLandscape()
-  val lightBars = appColors.isLight
+  val sideNav = isShortLandscape()
+  val lightBars = MaterialTheme.colorScheme.surface.luminance() > 0.5f
   LaunchedEffect(lightBars) { onSystemBars(lightBars) }
 
+  val motion = MaterialTheme.motionScheme
+  val direction = LocalLayoutDirection.current
+  val bars = WindowInsets.safeDrawing.asPaddingValues()
+  // The same with and without the navigation on screen: a tab must not move
+  // while a draw opens over it.
+  val screenPadding = PaddingValues(
+    start = bars.calculateStartPadding(direction) + if (sideNav) SideNavWidth else 0.dp,
+    top = bars.calculateTopPadding(),
+    end = bars.calculateEndPadding(direction),
+    bottom = bars.calculateBottomPadding() + if (sideNav) 0.dp else NavClearance
+  )
+
   ProvideTutorialTargets(targets) {
-    Box(modifier = Modifier.fillMaxSize()) {
-      AppBackground()
-      Row(Modifier.fillMaxSize()) {
-        if (sideNav) SideNav(tabs)
-        Scaffold(
-          modifier = Modifier.weight(1f),
-          containerColor = Color.Transparent,
-          contentColor = MaterialTheme.colorScheme.onSurface,
-          snackbarHost = {
-            if (!onStage) SnackbarHost(snackbarHostState, Modifier.padding(bottom = 12.dp)) { Toast(it) }
-          },
-          contentWindowInsets = if (sideNav) {
-            ScaffoldDefaults.contentWindowInsets.only(WindowInsetsSides.End + WindowInsetsSides.Vertical)
+    SharedTransitionLayout(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface)) {
+      CompositionLocalProvider(
+        LocalSharedTransition provides this,
+        LocalScreenPadding provides screenPadding,
+        LocalContentColor provides MaterialTheme.colorScheme.onSurface
+      ) {
+        Box(Modifier.fillMaxSize()) {
+          // The tour covers the screen: neither TalkBack nor a keyboard must
+          // wander behind it.
+          val behindTour = if (tutorialOpen && current == Home) {
+            Modifier.clearAndSetSemantics {}.focusProperties { canFocus = false }
           } else {
-            ScaffoldDefaults.contentWindowInsets
-          },
-          bottomBar = {
-            if (!onStage && !sideNav) BottomNav(tabs)
+            Modifier
           }
-        ) { innerPadding ->
           NavDisplay(
             backStack = backStack,
             onBack = {
               dismissToast()
+              // Back leaves a draw without any decision: no history, no ban.
+              if (backStack.lastOrNull() is Draw) viewModel.clearCurrentCard()
               backStack.removeLastOrNull()
             },
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier.fillMaxSize().then(behindTour),
+            transitionSpec = { screenEnter(motion) togetherWith fadeOut(motion.defaultEffectsSpec()) },
+            popTransitionSpec = { screenEnter(motion) togetherWith fadeOut(motion.defaultEffectsSpec()) },
+            // The Back swipe follows the finger through the same transition: by
+            // default, the whole screen shrinks on top of the one below.
+            predictivePopTransitionSpec = { screenEnter(motion) togetherWith fadeOut(motion.defaultEffectsSpec()) },
             entryProvider = entryProvider {
               entry<Home> {
-                Padded(innerPadding) {
-                  HomeScreen(
-                    viewModel = viewModel,
-                    onOpenDraw = { pile ->
-                      dismissToast()
-                      backStack.add(Draw(pile))
-                    },
-                    onOpenBannedCollection = {
-                      dismissToast()
-                      backStack.add(Collection(filter = "banned"))
-                    },
-                    onEmptyPile = { showToast(emptyPileMessage) }
-                  )
-                }
+                HomeScreen(
+                  viewModel = viewModel,
+                  onOpenDraw = { pile ->
+                    dismissToast()
+                    backStack.add(Draw(pile))
+                  },
+                  onOpenBannedCollection = {
+                    dismissToast()
+                    viewModel.setCollectionFilter(CollectionFilter.BANNED)
+                    if (backStack.lastOrNull() == Home) backStack.add(Collection)
+                  },
+                  onEmptyPile = { showToast(emptyPileMessage) }
+                )
               }
               entry<Draw> { key ->
                 DrawScreen(
@@ -238,66 +291,74 @@ fun CouplecardsNavHost(viewModel: GameViewModel, onSystemBars: (light: Boolean) 
                   }
                 )
               }
-              entry<Collection> { key ->
-                Padded(innerPadding) {
-                  CollectionScreen(
-                    initialFilter = key.filter,
-                    viewModel = viewModel,
-                    onOpenPreview = { cardId -> backStack.add(Preview(cardId)) },
-                    onBack = { popToHome() }
-                  )
-                }
+              entry<Collection> {
+                CollectionScreen(
+                  viewModel = viewModel,
+                  onOpenPreview = ::openPreview
+                )
               }
               entry<History> {
-                Padded(innerPadding) {
-                  HistoryScreen(
-                    viewModel = viewModel,
-                    onOpenPreview = { cardId -> backStack.add(Preview(cardId)) },
-                    onBack = { popToHome() }
-                  )
-                }
+                HistoryScreen(
+                  viewModel = viewModel,
+                  onOpenPreview = ::openPreview
+                )
               }
               entry<Preview> { key ->
                 PreviewScreen(
                   cardId = key.cardId,
                   viewModel = viewModel,
                   onExit = { leave(key) },
-                  showSnackbar = { message, actionLabel, onAction ->
-                    showToast(message, actionLabel, onAction)
+                  onToast = { message, undoBan ->
+                    if (undoBan) offerUndo(message, key.cardId) else showToast(message)
                   }
                 )
               }
               entry<Settings> {
-                Padded(innerPadding) {
-                  SettingsScreen(
-                    viewModel = viewModel,
-                    onBack = { popToHome() },
-                    onReplayTutorial = { openTutorial() },
-                    onResetData = {
-                      viewModel.resetData()
-                      showToast(resetDataMessage)
-                    }
-                  )
-                }
+                SettingsScreen(
+                  viewModel = viewModel,
+                  onReplayTutorial = { openTutorial() },
+                  onResetData = {
+                    viewModel.resetData()
+                    showToast(resetDataMessage)
+                  }
+                )
               }
             }
           )
+          AnimatedVisibility(
+            visible = !onStage && !sideNav,
+            modifier = behindTour
+              .align(Alignment.BottomCenter)
+              .windowInsetsPadding(WindowInsets.navigationBars)
+              .padding(bottom = 12.dp),
+            enter = slideInVertically(motion.defaultSpatialSpec()) { it * 2 },
+            exit = slideOutVertically(motion.fastSpatialSpec()) { it * 2 }
+          ) {
+            FloatingNav(tabs)
+          }
+          AnimatedVisibility(
+            visible = !onStage && sideNav,
+            modifier = behindTour.align(Alignment.CenterStart),
+            enter = slideInHorizontally(motion.defaultSpatialSpec()) { if (direction == LayoutDirection.Ltr) -it else it },
+            exit = slideOutHorizontally(motion.fastSpatialSpec()) { if (direction == LayoutDirection.Ltr) -it else it }
+          ) {
+            SideNav(tabs)
+          }
+          SnackbarHost(
+            snackbarHostState,
+            if (onStage) {
+              Modifier.align(Alignment.TopCenter).windowInsetsPadding(WindowInsets.safeDrawing).padding(top = 12.dp)
+            } else {
+              Modifier.align(Alignment.BottomCenter).padding(bottom = screenPadding.calculateBottomPadding())
+            }
+          ) { Toast(it) }
+          if (tutorialOpen && current == Home) {
+            TutorialOverlay(onFinish = {
+              tutorialOpen = false
+              if (!viewModel.uiState.value.playerState.settings.tutorialSeen) viewModel.markTutorialSeen()
+            })
+          }
         }
-      }
-      if (onStage) {
-        SnackbarHost(
-          snackbarHostState,
-          Modifier
-            .align(Alignment.TopCenter)
-            .windowInsetsPadding(WindowInsets.safeDrawing)
-            .padding(top = if (isShortLandscape()) 12.dp else 68.dp)
-        ) { Toast(it) }
-      }
-      if (tutorialOpen && current == Home) {
-        TutorialOverlay(onFinish = {
-          tutorialOpen = false
-          if (!uiState.playerState.settings.tutorialSeen) viewModel.markTutorialSeen()
-        })
       }
     }
   }
@@ -305,15 +366,11 @@ fun CouplecardsNavHost(viewModel: GameViewModel, onSystemBars: (light: Boolean) 
 
 private const val TOAST_MS = 1_800L
 
-/** Tab screens sit between the system bars and the bottom navigation. */
-@Composable
-private fun Padded(padding: PaddingValues, content: @Composable () -> Unit) {
-  Box(
-    Modifier
-      .fillMaxSize()
-      .padding(padding)
-      .consumeWindowInsets(padding)
-  ) {
-    content()
-  }
-}
+/** The floating navigation with its margins: what a tab must leave free below. */
+private val NavClearance = 88.dp
+
+/** The width Material gives a collapsed rail. */
+private val SideNavWidth = 96.dp
+
+private fun screenEnter(motion: MotionScheme) =
+  fadeIn(motion.defaultEffectsSpec()) + scaleIn(motion.defaultSpatialSpec(), initialScale = 0.94f)

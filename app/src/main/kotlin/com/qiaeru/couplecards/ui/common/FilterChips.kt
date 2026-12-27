@@ -1,15 +1,21 @@
 package com.qiaeru.couplecards.ui.common
 
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.material3.FilledTonalToggleButton
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 
-/** The chip row of the Collection and History toolbars: wraps, as on the web. */
-@OptIn(ExperimentalLayoutApi::class)
+/** A row of filters that scrolls sideways; the chosen one changes shape and color. */
 @Composable
 internal fun <T> FilterChips(
   options: List<Pair<T, String>>,
@@ -17,13 +23,21 @@ internal fun <T> FilterChips(
   onSelect: (T) -> Unit,
   modifier: Modifier = Modifier
 ) {
-  FlowRow(
-    modifier = modifier.selectableGroup(),
-    horizontalArrangement = Arrangement.spacedBy(6.dp),
-    verticalArrangement = Arrangement.spacedBy(6.dp)
+  Row(
+    modifier = modifier
+      .horizontalScroll(rememberScrollState())
+      .padding(horizontal = 16.dp)
+      .selectableGroup(),
+    horizontalArrangement = Arrangement.spacedBy(8.dp)
   ) {
     for ((value, label) in options) {
-      Chip(text = label, selected = value == selected, onClick = { onSelect(value) })
+      FilledTonalToggleButton(
+        checked = value == selected,
+        onCheckedChange = { onSelect(value) },
+        modifier = Modifier.semantics { role = Role.RadioButton }
+      ) {
+        Text(label, maxLines = 1)
+      }
     }
   }
 }

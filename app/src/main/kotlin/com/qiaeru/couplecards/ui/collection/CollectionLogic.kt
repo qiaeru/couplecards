@@ -39,7 +39,7 @@ fun searchCards(
   val needle = query.trim().folded()
   if (needle.isEmpty()) return scoped
   return scoped.filter { card ->
-    // The search covers discovered cards only, like the web app.
+    // The search covers discovered cards only, or it would give the others away.
     if (card.id !in discovered) return@filter false
     val text = card.textFor(language)
     text.title.folded().contains(needle) || text.description.folded().contains(needle)

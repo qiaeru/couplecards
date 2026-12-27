@@ -2,15 +2,18 @@
 <resources>
   <string name="common_cancel">Cancelar</string>
   <string name="common_undo">Deshacer</string>
-  <string name="common_confirm">Confirmar</string>
   <string name="common_showAll">Mostrar todo</string>
-  <string name="common_back">Atrás</string>
   <string name="common_dismiss">Cerrar</string>
   <string name="common_dateAtTime">%1$s a las %2$s</string>
   <string name="piles_home_label">Casa</string>
   <string name="piles_outdoor_label">Fuera</string>
   <string name="home_pile_home_aria">Robar del montón «Casa»</string>
   <string name="home_pile_outdoor_aria">Robar del montón «Fuera»</string>
+  <plurals name="home_pile_count_aria">
+    <item quantity="one">queda %1$d carta de %2$d</item>
+    <item quantity="many">quedan %1$d cartas de %2$d</item>
+    <item quantity="other">quedan %1$d cartas de %2$d</item>
+  </plurals>
   <string name="home_pile_lowHint">Casi vacío</string>
   <string name="home_pile_empty_allBanned">El montón «%1$s» está vacío: todas sus cartas están vetadas. Restaura algunas desde la Colección para volver a jugar.</string>
   <string name="home_pile_empty_restore">Restaurar cartas</string>
@@ -77,13 +80,21 @@
   <string name="settings_theme_dark">Oscuro</string>
   <string name="settings_theme_light">Claro</string>
   <string name="settings_theme_system">Auto</string>
+  <string name="settings_appearance">Apariencia</string>
+  <string name="settings_feedback">Sonido y vibración</string>
+  <string name="settings_game">Juego</string>
+  <string name="settings_palette">Colores</string>
+  <string name="settings_palette_sunset">Atardecer</string>
+  <string name="settings_palette_lagoon">Laguna</string>
+  <string name="settings_palette_meadow">Pradera</string>
+  <string name="settings_icon">Icono de la app</string>
+  <string name="settings_icon_hint">Cambia al salir de la app.</string>
   <string name="settings_resetData">Restablecer mis datos</string>
   <string name="settings_resetData_action">Restablecer</string>
   <string name="settings_resetData_confirm">Se borrarán tu historial y tus cartas vetadas. No se puede deshacer.</string>
   <string name="settings_resetData_toast">Tus datos se han restablecido</string>
   <string name="nav_home">Inicio</string>
   <string name="settings_tutorial">Tutorial</string>
-  <string name="settings_tutorial_action">Volver a ver</string>
   <string name="tutorial_welcome_text">Un recorrido rápido y a jugar. Puedes repetirlo cuando quieras desde Ajustes.</string>
   <string name="tutorial_home">El montón «%1$s» trae planes para hacer en casa, del sofá hasta el dormitorio.</string>
   <string name="tutorial_outdoor">El montón «%1$s» os saca de casa: paseos, salidas y alguna osadía al aire libre.</string>

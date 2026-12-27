@@ -1,115 +1,84 @@
 package com.qiaeru.couplecards.ui.feedback
 
-import org.junit.Assert.assertEquals
+import kotlin.math.PI
+import kotlin.math.abs
+import kotlin.math.cos
+import kotlin.math.hypot
+import kotlin.math.sin
+import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import kotlin.math.abs
-import kotlin.math.roundToInt
 
 class SoundSynthTest {
 
-  @Test
-  fun soundLengths() {
-    // Latest voice end plus the 0.02 s tail, converted to samples.
-    assertEquals(samples(0.005 + 0.08 + 0.12 + 0.02), SoundSynth.draw().size)
-    assertEquals(samples(0.16 + 0.22 + 0.3 + 0.02), SoundSynth.reveal(false).size)
-    assertEquals(samples(0.26 + 0.3 + 0.5 + 0.02), SoundSynth.reveal(true).size)
-    assertTrue(SoundSynth.reveal(true).size > SoundSynth.reveal(false).size)
-    assertEquals(samples(0.32 + 0.02), SoundSynth.ban().size)
-    assertEquals(samples(0.24 + 0.02), SoundSynth.returned().size)
-    assertEquals(samples(0.06 + 0.1 + 0.02), SoundSynth.redraw().size)
-  }
-
-  @Test
-  fun samplesStayInRangeWithQuietEdges() {
-    for (pcm in allSounds()) {
-      for (sample in pcm) {
-        assertTrue(sample >= Short.MIN_VALUE && sample <= Short.MAX_VALUE)
-      }
-      for (i in 0 until 10) {
-        assertTrue(abs(pcm[i].toInt()) < 200)
-        assertTrue(abs(pcm[pcm.size - 1 - i].toInt()) < 200)
-      }
-    }
-  }
-
-  @Test
-  fun soundsAreNotSilent() {
-    // Threshold from SoundSynth's voice peaks times the 0.35 master gain. redraw
-    // tops out at 0.22 * 0.35 * 32767 ~= 2523, below the 3000 used elsewhere.
-    assertNotSilent(SoundSynth.draw(), 3000)
-    assertNotSilent(SoundSynth.reveal(false), 3000)
-    assertNotSilent(SoundSynth.reveal(true), 3000)
-    assertNotSilent(SoundSynth.ban(), 3000)
-    assertNotSilent(SoundSynth.returned(), 3000)
-    assertNotSilent(SoundSynth.redraw(), 2000)
-  }
-
-  @Test
-  fun envelopePeaksNearAttackEnd() {
-    val pcm = SoundSynth.render(
-      listOf(Voice(freq = 440.0, attack = 0.01, decayEnd = 0.3, peak = 0.5, wave = Wave.SINE)),
-    )
-    val nearAttack = maxAbs(pcm, 0.005, 0.02)
-    val nearEnd = maxAbs(pcm, 0.25, 0.3)
-    assertTrue(nearAttack > nearEnd)
-  }
-
-  @Test
-  fun glideRaisesFrequencyOverTime() {
-    val pcm = SoundSynth.render(
-      listOf(
-        Voice(
-          freq = 200.0,
-          endFreq = 400.0,
-          glideSeconds = 0.2,
-          attack = 0.01,
-          decayEnd = 5.0,
-          peak = 0.5,
-          wave = Wave.SINE,
-        ),
-      ),
-    )
-    val earlyCrossings = zeroCrossings(pcm, 0.0, 0.05)
-    val lateCrossings = zeroCrossings(pcm, 0.15, 0.2)
-    assertTrue(lateCrossings > earlyCrossings)
-  }
-
-  private fun allSounds(): List<ShortArray> = listOf(
-    SoundSynth.draw(),
-    SoundSynth.reveal(false),
-    SoundSynth.reveal(true),
-    SoundSynth.ban(),
-    SoundSynth.returned(),
-    SoundSynth.redraw(),
+  private val sounds = mapOf(
+    "draw" to SoundSynth.draw(),
+    "charge" to SoundSynth.charge(),
+    "reveal" to SoundSynth.reveal(false),
+    "reveal-rare" to SoundSynth.reveal(true),
+    "ban" to SoundSynth.ban(),
+    "returned" to SoundSynth.returned(),
+    "redraw" to SoundSynth.redraw()
   )
 
-  private fun assertNotSilent(pcm: ShortArray, minPeak: Int) {
-    assertTrue(peak(pcm) > minPeak)
+  @Test
+  fun everySoundIsAudibleAndNeverSaturates() {
+    for ((name, pcm) in sounds) {
+      val loudest = pcm.maxOf { abs(it.toInt()) }
+      assertTrue("$name peaks at $loudest", loudest in 5_000..20_000)
+    }
   }
 
-  private fun samples(seconds: Double): Int = (seconds * SoundSynth.SAMPLE_RATE).roundToInt()
-
-  private fun maxAbs(pcm: ShortArray, fromSeconds: Double, toSeconds: Double): Int =
-    (pcm.indices
-      .filter { it >= samples(fromSeconds) && it < samples(toSeconds) }
-      .maxOf { abs(pcm[it].toInt()) })
-
-  private fun peak(pcm: ShortArray): Int = pcm.maxOf { abs(it.toInt()) }
-
-  private fun zeroCrossings(pcm: ShortArray, fromSeconds: Double, toSeconds: Double): Int {
-    var crossings = 0
-    var previous: Short? = null
-    for (i in samples(fromSeconds) until samples(toSeconds)) {
-      val current = pcm[i]
-      if (current.toInt() != 0) {
-        val before = previous
-        if (before != null && (current > 0.toShort()) != (before > 0.toShort())) {
-          crossings++
-        }
-        previous = current
-      }
+  @Test
+  fun everySoundStartsAndEndsWithoutAClick() {
+    for ((name, pcm) in sounds) {
+      assertTrue("$name starts at ${pcm.first()}", abs(pcm.first().toInt()) < 100)
+      assertTrue("$name ends at ${pcm.last()}", abs(pcm.last().toInt()) < 10)
     }
-    return crossings
+  }
+
+  @Test
+  fun theSameSoundIsRenderedEachTime() {
+    assertArrayEquals(SoundSynth.reveal(true), sounds.getValue("reveal-rare"))
+    assertArrayEquals(SoundSynth.redraw(), sounds.getValue("redraw"))
+  }
+
+  @Test
+  fun theChargeSwellsUntilTheCardTurns() {
+    val charge = sounds.getValue("charge")
+    val half = (SoundSynth.CHARGE_SECONDS / 2 * SoundSynth.SAMPLE_RATE).toInt()
+
+    assertTrue(energy(charge, half, 2 * half) > 1.5 * energy(charge, 0, half))
+  }
+
+  @Test
+  fun aRareCardRingsLonger() {
+    assertTrue(sounds.getValue("reveal-rare").size > 1.5 * sounds.getValue("reveal").size)
+  }
+
+  @Test
+  fun aBanStepsDownAndAReturnStepsUp() {
+    fun stepsUp(pcm: ShortArray, first: Double, second: Double): Boolean {
+      val start = SoundSynth.SAMPLE_RATE / 50
+      val later = SoundSynth.SAMPLE_RATE / 5
+      return strength(pcm, first, start) > strength(pcm, second, start) &&
+        strength(pcm, second, later) > strength(pcm, first, later)
+    }
+    assertTrue(stepsUp(sounds.getValue("ban"), first = 440.0, second = 293.66))
+    assertTrue(stepsUp(sounds.getValue("returned"), first = 440.0, second = 587.33))
+  }
+
+  private fun energy(pcm: ShortArray, from: Int, to: Int): Double = (from until to).sumOf { pcm[it].toDouble() * pcm[it] }
+
+  /** How strongly [freq] sounds over the 60 ms after sample [from]. */
+  private fun strength(pcm: ShortArray, freq: Double, from: Int): Double {
+    var re = 0.0
+    var im = 0.0
+    for (i in from until from + SoundSynth.SAMPLE_RATE * 60 / 1_000) {
+      val angle = 2 * PI * freq * i / SoundSynth.SAMPLE_RATE
+      re += pcm[i] * cos(angle)
+      im += pcm[i] * sin(angle)
+    }
+    return hypot(re, im)
   }
 }

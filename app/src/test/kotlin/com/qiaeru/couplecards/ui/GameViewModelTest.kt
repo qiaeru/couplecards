@@ -1,17 +1,21 @@
 package com.qiaeru.couplecards.ui
 
+import androidx.datastore.core.DataStore
 import androidx.datastore.core.DataStoreFactory
 import com.qiaeru.couplecards.deck.Card
 import com.qiaeru.couplecards.deck.CardText
 import com.qiaeru.couplecards.deck.Pile
 import com.qiaeru.couplecards.state.HistoryAction
+import com.qiaeru.couplecards.state.PlayerState
 import com.qiaeru.couplecards.state.PlayerStateRepository
 import com.qiaeru.couplecards.state.PlayerStateSerializer
 import kotlin.random.Random
-import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
@@ -154,6 +158,54 @@ class GameViewModelTest {
   }
 
   @Test
+  fun leavingDuringARedrawLeavesNoCardBehind() = runTest {
+    val store = GatedStore()
+    val viewModel = GameViewModel(deck, PlayerStateRepository(store), Random(42))
+    assertTrue(viewModel.startDraw(Pile.HOME))
+
+    viewModel.redraw()
+    viewModel.clearCurrentCard()
+    store.gate.complete(Unit)
+
+    assertNull(viewModel.currentCard.value)
+    assertTrue(viewModel.startDraw(Pile.HOME))
+  }
+
+  @Test
+  fun leavingARedrawForANewDrawOfTheSameCardDrawsOnce() = runTest {
+    val store = GatedStore()
+    val viewModel = GameViewModel(listOf(card("home-a", Pile.HOME)), PlayerStateRepository(store), Random(42))
+    assertTrue(viewModel.startDraw(Pile.HOME))
+    viewModel.redraw()
+    viewModel.clearCurrentCard()
+    assertTrue(viewModel.startDraw(Pile.HOME))
+    val drawsBefore = viewModel.draws.value
+
+    store.gate.complete(Unit)
+
+    assertEquals(drawsBefore, viewModel.draws.value)
+  }
+
+  @Test
+  fun aRedrawInFlightIgnoresEveryOtherVerdict() = runTest {
+    val store = GatedStore()
+    val viewModel = GameViewModel(deck, PlayerStateRepository(store), Random(42))
+    assertTrue(viewModel.startDraw(Pile.HOME))
+    val drawsBefore = viewModel.draws.value
+
+    viewModel.redraw()
+    viewModel.redraw()
+    assertFalse(viewModel.banCurrent())
+    assertFalse(viewModel.returnCurrent())
+    store.gate.complete(Unit)
+
+    assertEquals(1, store.data.value.history.size)
+    assertTrue(store.data.value.bans.isEmpty())
+    assertEquals(drawsBefore + 1, viewModel.draws.value)
+    assertTrue(viewModel.returnCurrent())
+  }
+
+  @Test
   fun banCardBansWithoutWritingHistory() = runTest {
     val viewModel = viewModel()
 
@@ -206,6 +258,17 @@ class GameViewModelTest {
     assertTrue(state.bans.isEmpty())
     assertTrue(state.history.isEmpty())
     assertFalse(state.settings.vibrations)
+  }
+
+  /** Holds every write until [gate] opens, to act while one is in flight. */
+  private class GatedStore : DataStore<PlayerState> {
+    val gate = CompletableDeferred<Unit>()
+    override val data = MutableStateFlow(PlayerState())
+
+    override suspend fun updateData(transform: suspend (t: PlayerState) -> PlayerState): PlayerState {
+      gate.await()
+      return transform(data.value).also { data.value = it }
+    }
   }
 
   private fun viewModel(

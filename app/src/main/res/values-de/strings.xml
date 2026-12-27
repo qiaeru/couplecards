@@ -2,20 +2,22 @@
 <resources>
   <string name="common_cancel">Abbrechen</string>
   <string name="common_undo">Rückgängig</string>
-  <string name="common_confirm">Bestätigen</string>
   <string name="common_showAll">Alle anzeigen</string>
-  <string name="common_back">Zurück</string>
   <string name="common_dismiss">Schließen</string>
   <string name="common_dateAtTime">%1$s um %2$s</string>
   <string name="piles_home_label">Zuhause</string>
   <string name="piles_outdoor_label">Draußen</string>
   <string name="home_pile_home_aria">Aus dem Stapel „Zuhause“ ziehen</string>
   <string name="home_pile_outdoor_aria">Aus dem Stapel „Draußen“ ziehen</string>
+  <plurals name="home_pile_count_aria">
+    <item quantity="one">noch %1$d Karte von %2$d</item>
+    <item quantity="other">noch %1$d Karten von %2$d</item>
+  </plurals>
   <string name="home_pile_lowHint">Fast leer</string>
   <string name="home_pile_empty_allBanned">Der Stapel „%1$s“ ist leer: Alle seine Karten sind verbannt. Stelle einige aus der Sammlung wieder her, um weiterzuspielen.</string>
   <string name="home_pile_empty_restore">Karten wiederherstellen</string>
   <string name="draw_action_ban">Verbannen</string>
-  <string name="draw_action_return">Auf den Stapel zurücklegen</string>
+  <string name="draw_action_return">Zurück in den Stapel</string>
   <string name="draw_action_redraw">Noch eine aus diesem Stapel</string>
   <string name="draw_action_close">Vorschau schließen</string>
   <string name="draw_swipe_ban">Verbannen</string>
@@ -51,7 +53,7 @@
   <string name="collection_empty_filter_title">Keine Treffer</string>
   <string name="collection_empty_filter_hint">Keine Karte passt zu diesem Filter.</string>
   <string name="collection_search">Karte suchen…</string>
-  <string name="collection_search_clear">Suche leeren</string>
+  <string name="collection_search_clear">Suche löschen</string>
   <string name="collection_search_empty_title">Keine Treffer</string>
   <string name="collection_search_empty_hint">Keine Karte passt zu deiner Suche.</string>
   <string name="collection_tile_locked_label">Unentdeckte Karte</string>
@@ -77,13 +79,21 @@
   <string name="settings_theme_dark">Dunkel</string>
   <string name="settings_theme_light">Hell</string>
   <string name="settings_theme_system">Auto</string>
+  <string name="settings_appearance">Darstellung</string>
+  <string name="settings_feedback">Ton und Vibration</string>
+  <string name="settings_game">Spiel</string>
+  <string name="settings_palette">Farben</string>
+  <string name="settings_palette_sunset">Sonnenuntergang</string>
+  <string name="settings_palette_lagoon">Lagune</string>
+  <string name="settings_palette_meadow">Wiese</string>
+  <string name="settings_icon">App-Symbol</string>
+  <string name="settings_icon_hint">Es ändert sich, sobald du die App verlässt.</string>
   <string name="settings_resetData">Meine Daten zurücksetzen</string>
   <string name="settings_resetData_action">Zurücksetzen</string>
   <string name="settings_resetData_confirm">Damit werden Verlauf und verbannte Karten gelöscht. Der Vorgang ist nicht umkehrbar.</string>
   <string name="settings_resetData_toast">Deine Daten wurden zurückgesetzt</string>
   <string name="nav_home">Start</string>
   <string name="settings_tutorial">Tutorial</string>
-  <string name="settings_tutorial_action">Ansehen</string>
   <string name="tutorial_welcome_text">Eine kurze Tour, dann geht der Spaß los. Du kannst sie jederzeit in den Einstellungen wiederholen.</string>
   <string name="tutorial_home">Der Stapel „%1$s“ hat Ideen für zu Hause, vom Sofa bis ins Schlafzimmer.</string>
   <string name="tutorial_outdoor">Der Stapel „%1$s“ lockt euch nach draußen: Spaziergänge, Ausflüge und ein paar Wagnisse an der frischen Luft.</string>

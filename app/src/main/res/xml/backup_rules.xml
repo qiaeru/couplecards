@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 8 cannot encrypt a backup with the screen lock, so nothing is
+     backed up there. See xml-v28 for Android 9 to 11. -->
+<full-backup-content>
+    <exclude domain="file" path="." />
+</full-backup-content>

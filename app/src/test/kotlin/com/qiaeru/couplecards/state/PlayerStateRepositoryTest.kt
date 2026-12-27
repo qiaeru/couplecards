@@ -98,10 +98,26 @@ class PlayerStateRepositoryTest {
   }
 
   @Test
+  fun updateSettingsStoresOneSettingAndLeavesTheOtherSettingsAlone() = runTest {
+    val repository = repository()
+    repository.updateSettings { it.copy(vibrations = false) }
+    repository.updateSettings { it.copy(theme = ThemeMode.DARK) }
+
+    repository.updateSettings { it.copy(palette = PaletteChoice.SUNSET) }
+
+    val state = repository.state.first()
+    assertEquals(PaletteChoice.SUNSET, state.settings.palette)
+    assertFalse(state.settings.vibrations)
+    assertEquals(ThemeMode.DARK, state.settings.theme)
+    assertTrue(state.settings.sounds)
+  }
+
+  @Test
   fun resetDataClearsBansAndHistoryButKeepsSettings() = runTest {
     var counter = 0
     val repository = repository(newId = { "id-${++counter}" })
-    repository.setSounds(false)
+    repository.updateSettings { it.copy(sounds = false) }
+    repository.updateSettings { it.copy(palette = PaletteChoice.LAGOON) }
     repository.ban("card-a")
     repository.addHistory("card-b", HistoryAction.BANNED)
 
@@ -111,6 +127,7 @@ class PlayerStateRepositoryTest {
     assertTrue(state.bans.isEmpty())
     assertTrue(state.history.isEmpty())
     assertFalse(state.settings.sounds)
+    assertEquals(PaletteChoice.LAGOON, state.settings.palette)
   }
 
   private fun repository(

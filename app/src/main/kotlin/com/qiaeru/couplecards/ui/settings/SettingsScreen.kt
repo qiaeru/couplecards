@@ -1,95 +1,98 @@
+@file:OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
+
 package com.qiaeru.couplecards.ui.settings
 
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
+import androidx.annotation.DrawableRes
 import androidx.appcompat.app.AppCompatDelegate
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.selection.toggleable
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
-import androidx.annotation.DrawableRes
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.StrokeJoin
-import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.text.style.TextAlign
-import com.qiaeru.couplecards.state.ThemeMode
-import com.qiaeru.couplecards.ui.card.cssLinearGradient
-import com.qiaeru.couplecards.ui.common.AppDialog
-import com.qiaeru.couplecards.ui.theme.accent2
-import com.qiaeru.couplecards.ui.theme.appColors
-import com.qiaeru.couplecards.ui.theme.gold
-import com.qiaeru.couplecards.ui.theme.pileText
-import com.qiaeru.couplecards.ui.theme.primary
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.ButtonGroupDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.Icon
+import androidx.compose.material3.ListItemDefaults
+import androidx.compose.material3.MaterialShapes
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.SegmentedListItem
+import androidx.compose.material3.SheetValue
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.ToggleButton
+import androidx.compose.material3.ToggleButtonDefaults
+import androidx.compose.material3.rememberBottomSheetState
+import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.scale
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.unit.em
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.colorResource
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.core.net.toUri
 import androidx.core.os.LocaleListCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.qiaeru.couplecards.R
 import com.qiaeru.couplecards.deck.FALLBACK_LOCALE
 import com.qiaeru.couplecards.deck.SUPPORTED_LOCALES
+import com.qiaeru.couplecards.state.PaletteChoice
+import com.qiaeru.couplecards.state.ThemeMode
 import com.qiaeru.couplecards.ui.GameViewModel
-import com.qiaeru.couplecards.ui.common.PillSwitch
-import com.qiaeru.couplecards.ui.common.SmallButton
-import com.qiaeru.couplecards.ui.common.SmallButtonStyle
-import com.qiaeru.couplecards.ui.common.SurfaceBorder
+import com.qiaeru.couplecards.ui.common.AppIcon
 import com.qiaeru.couplecards.ui.common.TabScreen
-import com.qiaeru.couplecards.ui.common.TextColor
-import com.qiaeru.couplecards.ui.common.TextMuted
-import com.qiaeru.couplecards.ui.common.TextSoft
-import com.qiaeru.couplecards.ui.common.rememberPressScale
-import com.qiaeru.couplecards.ui.common.tileSurface
-import com.qiaeru.couplecards.ui.theme.Inter
+import com.qiaeru.couplecards.ui.common.TabTitle
+import com.qiaeru.couplecards.ui.theme.MorphShape
+import com.qiaeru.couplecards.ui.theme.Morphs
+import com.qiaeru.couplecards.ui.theme.colorScheme
+import com.qiaeru.couplecards.ui.theme.supportsDynamicColor
 
 // License names are proper nouns, not translated wording, so they live in code.
 private val LICENSES = listOf(
   "Couplecards: MIT License",
   "Fluent UI Emoji (Microsoft): MIT License",
-  "Inter (The Inter Project Authors): SIL Open Font License 1.1",
-  "Fraunces (The Fraunces Project Authors): SIL Open Font License 1.1",
+  "Google Sans Flex (The Google Sans Flex Authors): SIL Open Font License 1.1",
   "AndroidX and Jetpack Compose (Google): Apache License 2.0",
   "Kotlin and kotlinx libraries (JetBrains): Apache License 2.0"
 )
@@ -99,77 +102,71 @@ private const val SOURCE_CODE_URL = "https://github.com/qiaeru/couplecards-andro
 @Composable
 fun SettingsScreen(
   viewModel: GameViewModel,
-  onBack: () -> Unit,
   onReplayTutorial: () -> Unit,
   onResetData: () -> Unit
 ) {
   val uiState by viewModel.uiState.collectAsStateWithLifecycle()
   val settings = uiState.playerState.settings
   val context = LocalContext.current
-  var showLanguageDialog by remember { mutableStateOf(false) }
-  var showResetDialog by remember { mutableStateOf(false) }
-  var showLicensesDialog by remember { mutableStateOf(false) }
+  // Asking the package manager costs a binder call: remember it for this context.
+  val versionName = remember(context) { context.appVersionName() }
+  var showLanguageDialog by rememberSaveable { mutableStateOf(false) }
+  var showResetDialog by rememberSaveable { mutableStateOf(false) }
+  var showLicensesDialog by rememberSaveable { mutableStateOf(false) }
 
-  TabScreen(title = stringResource(R.string.settings_title), onBack = onBack) {
+  var icon by remember { mutableStateOf(AppIconChoice.current(context)) }
+
+  TabScreen { padding ->
     Column(
-      modifier = Modifier
+      Modifier
         .fillMaxSize()
         .verticalScroll(rememberScrollState())
-        .padding(start = 16.dp, end = 16.dp, bottom = 24.dp),
-      verticalArrangement = Arrangement.spacedBy(10.dp)
+        .padding(padding)
     ) {
-      LanguageRow(
-        label = stringResource(R.string.settings_language),
-        onOpenDialog = { showLanguageDialog = true }
-      )
-      ThemeRow(selected = settings.theme, onSelect = viewModel::setTheme)
-      TutorialRow(onReplay = onReplayTutorial)
-      ToggleRow(
-        label = stringResource(R.string.settings_vibrations),
-        enabled = settings.vibrations,
-        onEnabledChange = viewModel::setVibrations
-      )
-      ToggleRow(
-        label = stringResource(R.string.settings_sounds),
-        enabled = settings.sounds,
-        onEnabledChange = viewModel::setSounds
-      )
-      ResetRow(onOpenDialog = { showResetDialog = true })
-      Text(
-        text = stringResource(R.string.settings_about).uppercase(),
-        modifier = Modifier
-          .padding(start = 4.dp, top = 14.dp, bottom = 2.dp)
-          .semantics { heading() },
-        style = TextStyle(
-          fontFamily = Inter,
-          fontWeight = FontWeight.Bold,
-          fontSize = 12.sp,
-          letterSpacing = 0.18.em,
-          color = TextMuted
-        )
-      )
-      InfoRow(
-        title = stringResource(R.string.settings_sourceCode),
-        iconRes = R.drawable.ic_github,
-        onClick = { context.openSourceCode() }
-      )
-      InfoRow(
-        title = stringResource(R.string.settings_licenses),
-        onClick = { showLicensesDialog = true }
-      )
+      TabTitle(stringResource(R.string.settings_title))
+      Section(stringResource(R.string.settings_appearance), first = true) {
+        BlockRow(0, 4, R.drawable.ic_theme, stringResource(R.string.settings_theme)) {
+          ThemePicker(settings.theme, viewModel::setTheme)
+        }
+        BlockRow(1, 4, R.drawable.ic_palette, stringResource(R.string.settings_palette), paletteLabel(settings.palette)) {
+          PalettePicker(settings.palette, viewModel::setPalette)
+        }
+        BlockRow(2, 4, R.drawable.ic_app_icon, stringResource(R.string.settings_icon), stringResource(R.string.settings_icon_hint)) {
+          IconPicker(icon) {
+            it.select()
+            icon = it
+          }
+        }
+        val language = currentLanguage()
+        ActionRow(3, 4, R.drawable.ic_language, stringResource(R.string.settings_language), languageLabel(language), { showLanguageDialog = true }) {
+          Flag(language)
+        }
+      }
+      Section(stringResource(R.string.settings_feedback)) {
+        ToggleRow(0, 2, R.drawable.ic_vibration, stringResource(R.string.settings_vibrations), settings.vibrations, viewModel::setVibrations)
+        ToggleRow(1, 2, R.drawable.ic_sound, stringResource(R.string.settings_sounds), settings.sounds, viewModel::setSounds)
+      }
+      Section(stringResource(R.string.settings_game)) {
+        ActionRow(0, 2, R.drawable.ic_tour, stringResource(R.string.settings_tutorial), null, onReplayTutorial)
+        ActionRow(1, 2, R.drawable.ic_delete, stringResource(R.string.settings_resetData), null, { showResetDialog = true }, danger = true)
+      }
+      Section(stringResource(R.string.settings_about)) {
+        ActionRow(0, 2, R.drawable.ic_github, stringResource(R.string.settings_sourceCode), null, { context.openSourceCode() })
+        ActionRow(1, 2, R.drawable.ic_license, stringResource(R.string.settings_licenses), null, { showLicensesDialog = true })
+      }
       // Plain text, not a row: nothing happens on a tap.
       Text(
-        text = stringResource(R.string.settings_version, context.appVersionName()),
-        modifier = Modifier
-          .fillMaxWidth()
-          .padding(top = 18.dp),
-        style = TextStyle(fontFamily = Inter, fontSize = 13.sp, color = TextMuted, textAlign = TextAlign.Center)
+        text = stringResource(R.string.settings_version, versionName),
+        modifier = Modifier.fillMaxWidth().padding(top = 24.dp),
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        textAlign = TextAlign.Center
       )
     }
   }
 
   if (showLanguageDialog) {
-    LanguageDialog(onDismiss = { showLanguageDialog = false })
+    LanguageSheet(onDismiss = { showLanguageDialog = false })
   }
   if (showResetDialog) {
     ResetDialog(
@@ -181,260 +178,300 @@ fun SettingsScreen(
     )
   }
   if (showLicensesDialog) {
-    LicensesDialog(onDismiss = { showLicensesDialog = false })
+    LicensesSheet(onDismiss = { showLicensesDialog = false })
   }
 }
 
+/** A titled group of rows that read as one block. */
 @Composable
-private fun LanguageRow(label: String, onOpenDialog: () -> Unit) {
-  CardRow(onClick = onOpenDialog) {
-    RowLabel(label)
-    // Looks like the web's `.setting-select`; the list opens in a dialog.
-    Row(
-      modifier = Modifier
-        .clip(RoundedCornerShape(12.dp))
-        .background(appColors.wash.copy(alpha = 0.08f))
-        .border(1.dp, SurfaceBorder, RoundedCornerShape(12.dp))
-        .padding(start = 12.dp, end = 8.dp, top = 7.dp, bottom = 7.dp),
-      verticalAlignment = Alignment.CenterVertically,
-      horizontalArrangement = Arrangement.spacedBy(6.dp)
-    ) {
-      val language = currentLanguage()
-      Flag(language, width = 22.dp)
-      Text(languageLabel(language), style = rowText())
-      Text("▾", modifier = Modifier.clearAndSetSemantics {}, style = rowText().copy(color = TextSoft, fontSize = 12.sp))
+private fun Section(title: String, first: Boolean = false, rows: @Composable ColumnScope.() -> Unit) {
+  Text(
+    text = title,
+    modifier = Modifier
+      .padding(start = 8.dp, top = if (first) 0.dp else 24.dp, bottom = 8.dp)
+      .semantics { heading() },
+    style = MaterialTheme.typography.titleSmallEmphasized,
+    color = MaterialTheme.colorScheme.primary
+  )
+  Column(verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap), content = rows)
+}
+
+@Composable
+private fun rowColors() = with(MaterialTheme.colorScheme) {
+  // The switch shows the state: the row itself stays the same when on.
+  ListItemDefaults.segmentedColors(
+    containerColor = surfaceContainer,
+    selectedContainerColor = surfaceContainer,
+    selectedContentColor = onSurface
+  )
+}
+
+/** The icon of a row, on a small shape of its own. */
+@Composable
+private fun RowIcon(@DrawableRes icon: Int, danger: Boolean = false) {
+  val scheme = MaterialTheme.colorScheme
+  Box(
+    Modifier
+      .size(40.dp)
+      .clip(MaterialShapes.Cookie9Sided.toShape())
+      .background(if (danger) scheme.errorContainer else scheme.secondaryContainer),
+    contentAlignment = Alignment.Center
+  ) { AppIcon(icon, size = 20.dp, tint = if (danger) scheme.onErrorContainer else scheme.onSecondaryContainer) }
+}
+
+@Composable
+private fun RowTitle(text: String) = Text(text, style = MaterialTheme.typography.titleMediumEmphasized)
+
+@Composable
+private fun ActionRow(
+  index: Int,
+  count: Int,
+  @DrawableRes icon: Int,
+  title: String,
+  value: String?,
+  onClick: () -> Unit,
+  danger: Boolean = false,
+  trailing: @Composable () -> Unit = { AppIcon(R.drawable.ic_chevron, size = 20.dp) }
+) {
+  SegmentedListItem(
+    onClick = onClick,
+    shapes = ListItemDefaults.segmentedShapes(index, count),
+    leadingContent = { RowIcon(icon, danger) },
+    supportingContent = value?.let { { Text(it) } },
+    trailingContent = trailing,
+    verticalAlignment = Alignment.CenterVertically,
+    colors = rowColors()
+  ) { RowTitle(title) }
+}
+
+@Composable
+private fun ToggleRow(index: Int, count: Int, @DrawableRes icon: Int, title: String, checked: Boolean, onChange: (Boolean) -> Unit) {
+  SegmentedListItem(
+    checked = checked,
+    onCheckedChange = onChange,
+    shapes = ListItemDefaults.segmentedShapes(index, count),
+    modifier = Modifier.semantics { role = Role.Switch },
+    leadingContent = { RowIcon(icon) },
+    trailingContent = {
+      Switch(
+        checked = checked,
+        // The row takes the tap.
+        onCheckedChange = null,
+        thumbContent = { AppIcon(if (checked) R.drawable.ic_check else R.drawable.ic_close, size = SwitchDefaults.IconSize) }
+      )
+    },
+    verticalAlignment = Alignment.CenterVertically,
+    colors = rowColors()
+  ) { RowTitle(title) }
+}
+
+/** A row that holds its choices right below its title. */
+@Composable
+private fun BlockRow(
+  index: Int,
+  count: Int,
+  @DrawableRes icon: Int,
+  title: String,
+  value: String? = null,
+  choices: @Composable () -> Unit
+) {
+  Surface(shape = ListItemDefaults.segmentedShapes(index, count).shape, color = MaterialTheme.colorScheme.surfaceContainer) {
+    Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+      Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        RowIcon(icon)
+        Column {
+          RowTitle(title)
+          if (value != null) {
+            Text(value, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+          }
+        }
+      }
+      choices()
     }
   }
 }
 
 @Composable
-private fun LanguageDialog(onDismiss: () -> Unit) {
-  val selected = currentLanguage()
-  AppDialog(title = stringResource(R.string.settings_language), onDismiss = onDismiss) {
-    Column(
-      modifier = Modifier.selectableGroup(),
-      verticalArrangement = Arrangement.spacedBy(6.dp)
-    ) {
-      for (code in SUPPORTED_LOCALES) {
-        LanguageOption(code, code == selected) {
+private fun ThemePicker(selected: ThemeMode, onSelect: (ThemeMode) -> Unit) {
+  val modes = listOf(
+    ThemeMode.SYSTEM to R.string.settings_theme_system,
+    ThemeMode.LIGHT to R.string.settings_theme_light,
+    ThemeMode.DARK to R.string.settings_theme_dark
+  )
+  Row(
+    Modifier.fillMaxWidth().selectableGroup(),
+    horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween)
+  ) {
+    modes.forEachIndexed { i, (mode, label) ->
+      ToggleButton(
+        checked = mode == selected,
+        onCheckedChange = { onSelect(mode) },
+        modifier = Modifier.weight(1f).semantics { role = Role.RadioButton },
+        shapes = when (i) {
+          0 -> ButtonGroupDefaults.connectedLeadingButtonShapes()
+          modes.lastIndex -> ButtonGroupDefaults.connectedTrailingButtonShapes()
+          else -> ButtonGroupDefaults.connectedMiddleButtonShapes()
+        },
+        colors = ToggleButtonDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerHighest),
+        contentPadding = PaddingValues(horizontal = 6.dp, vertical = 10.dp)
+      ) { Text(stringResource(label), maxLines = 1) }
+    }
+  }
+}
+
+/** One choice of a picker: its shape blooms into a cookie once chosen. */
+@Composable
+private fun Swatch(selected: Boolean, label: String, onClick: () -> Unit, content: @Composable BoxScope.() -> Unit) {
+  val progress by animateFloatAsState(if (selected) 1f else 0f, MaterialTheme.motionScheme.defaultSpatialSpec(), label = "swatch")
+  Box(Modifier.size(56.dp)) {
+    Box(
+      Modifier
+        .fillMaxSize()
+        .clip(MorphShape(Morphs.swatch, progress))
+        .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
+        .semantics { contentDescription = label },
+      contentAlignment = Alignment.Center,
+      content = content
+    )
+    if (selected) SelectedMark(Modifier.align(Alignment.BottomEnd))
+  }
+}
+
+@Composable
+private fun Swatches(content: @Composable () -> Unit) {
+  FlowRow(
+    modifier = Modifier.fillMaxWidth().selectableGroup(),
+    horizontalArrangement = Arrangement.spacedBy(8.dp),
+    verticalArrangement = Arrangement.spacedBy(8.dp)
+  ) { content() }
+}
+
+@Composable
+private fun PalettePicker(selected: PaletteChoice, onSelect: (PaletteChoice) -> Unit) {
+  val context = LocalContext.current
+  val light = MaterialTheme.colorScheme.surface.luminance() > 0.5f
+  Swatches {
+    for (palette in PaletteChoice.entries) {
+      if (palette == PaletteChoice.DYNAMIC && !supportsDynamicColor) continue
+      val scheme = remember(palette, light) { colorScheme(context, palette, light) }
+      Swatch(palette == selected, paletteLabel(palette), { onSelect(palette) }) {
+        // The two pile colors, side by side.
+        Row(Modifier.fillMaxSize()) {
+          Box(Modifier.weight(1f).fillMaxHeight().background(scheme.primary))
+          Box(Modifier.weight(1f).fillMaxHeight().background(scheme.tertiary))
+        }
+      }
+    }
+  }
+}
+
+@Composable
+private fun IconPicker(selected: AppIconChoice, onSelect: (AppIconChoice) -> Unit) {
+  Swatches {
+    for (icon in AppIconChoice.entries) {
+      if (icon == AppIconChoice.DYNAMIC && !supportsDynamicColor) continue
+      Swatch(icon == selected, paletteLabel(icon.palette), { if (icon != selected) onSelect(icon) }) {
+        Box(Modifier.fillMaxSize().background(colorResource(icon.background)), contentAlignment = Alignment.Center) {
+          Icon(painterResource(R.drawable.ic_logo), null, Modifier.size(30.dp), tint = colorResource(icon.foreground))
+        }
+      }
+    }
+  }
+}
+
+@Composable
+private fun SelectedMark(modifier: Modifier) {
+  val scheme = MaterialTheme.colorScheme
+  Box(modifier.size(22.dp).clip(CircleShape).background(scheme.inverseSurface), contentAlignment = Alignment.Center) {
+    AppIcon(R.drawable.ic_check, size = 14.dp, tint = scheme.inverseOnSurface)
+  }
+}
+
+@Composable
+private fun paletteLabel(palette: PaletteChoice): String = stringResource(
+  when (palette) {
+    PaletteChoice.COUPLECARDS -> R.string.app_name
+    PaletteChoice.SUNSET -> R.string.settings_palette_sunset
+    PaletteChoice.LAGOON -> R.string.settings_palette_lagoon
+    PaletteChoice.MEADOW -> R.string.settings_palette_meadow
+    PaletteChoice.DYNAMIC -> R.string.settings_palette_dynamic
+  }
+)
+
+@Composable
+private fun Sheet(title: String, onDismiss: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
+  val state = rememberBottomSheetState(SheetValue.Hidden, enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded))
+  ModalBottomSheet(onDismissRequest = onDismiss, sheetState = state) {
+    Column(Modifier.verticalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, bottom = 24.dp)) {
+      Text(
+        text = title,
+        modifier = Modifier.padding(start = 8.dp, bottom = 16.dp).semantics { heading() },
+        style = MaterialTheme.typography.headlineMediumEmphasized
+      )
+      Column(verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap), content = content)
+    }
+  }
+}
+
+@Composable
+private fun LanguageSheet(onDismiss: () -> Unit) {
+  val current = currentLanguage()
+  val scheme = MaterialTheme.colorScheme
+  Sheet(stringResource(R.string.settings_language), onDismiss) {
+    SUPPORTED_LOCALES.forEachIndexed { i, code ->
+      SegmentedListItem(
+        selected = code == current,
+        onClick = {
           // The activity recreates itself with the new locale.
           AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(code))
           onDismiss()
-        }
-      }
-    }
-  }
-}
-
-@Composable
-private fun LanguageOption(code: String, selected: Boolean, onClick: () -> Unit) {
-  val shape = RoundedCornerShape(16.dp)
-  val wash = appColors.wash
-  Row(
-    modifier = Modifier
-      .fillMaxWidth()
-      .heightIn(min = 56.dp)
-      .clip(shape)
-      .background(if (selected) gold.copy(alpha = 0.10f) else wash.copy(alpha = 0.05f))
-      .border(1.dp, if (selected) gold.copy(alpha = 0.45f) else SurfaceBorder, shape)
-      .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
-      .padding(horizontal = 16.dp),
-    verticalAlignment = Alignment.CenterVertically,
-    horizontalArrangement = Arrangement.spacedBy(14.dp)
-  ) {
-    Flag(code)
-    Text(
-      text = languageLabel(code),
-      modifier = Modifier.weight(1f),
-      style = rowText().copy(fontWeight = FontWeight.Medium)
-    )
-    if (selected) {
-      val check = if (appColors.isLight) GoldDeep else gold
-      Canvas(Modifier.size(20.dp).clearAndSetSemantics {}) {
-        val u = size.width / 24f
-        val path = Path().apply {
-          moveTo(5f * u, 12.5f * u)
-          lineTo(10f * u, 17.5f * u)
-          lineTo(19f * u, 7f * u)
-        }
-        drawPath(path, check, style = Stroke(2.6f * u, cap = StrokeCap.Round, join = StrokeJoin.Round))
-      }
-    }
-  }
-}
-
-// The gold reads too faint on the light page: the check mark goes deeper.
-private val GoldDeep = Color(0xFFB07A1E)
-
-/** Dark, light or auto, as a segmented pill like the web's `.segmented`. */
-@Composable
-private fun ThemeRow(selected: ThemeMode, onSelect: (ThemeMode) -> Unit) {
-  CardRow(onClick = null) {
-    RowLabel(stringResource(R.string.settings_theme))
-    val wash = appColors.wash
-    Row(
-      modifier = Modifier
-        .clip(CircleShape)
-        .background(wash.copy(alpha = 0.08f))
-        .border(1.dp, SurfaceBorder, CircleShape)
-        .padding(3.dp)
-        .selectableGroup(),
-      horizontalArrangement = Arrangement.spacedBy(2.dp)
-    ) {
-      for ((mode, label) in listOf(
-        ThemeMode.DARK to R.string.settings_theme_dark,
-        ThemeMode.LIGHT to R.string.settings_theme_light,
-        ThemeMode.SYSTEM to R.string.settings_theme_system
-      )) {
-        val on = mode == selected
-        Text(
-          text = stringResource(label),
-          modifier = Modifier
-            .clip(CircleShape)
-            .then(
-              if (on) {
-                Modifier.drawBehind { drawRect(cssLinearGradient(135f, size, 0f to primary, 1f to accent2)) }
-              } else {
-                Modifier
-              }
-            )
-            .selectable(selected = on, role = Role.RadioButton) { onSelect(mode) }
-            .heightIn(min = 36.dp)
-            .padding(horizontal = 12.dp, vertical = 8.dp),
-          style = TextStyle(
-            fontFamily = Inter,
-            fontWeight = FontWeight.SemiBold,
-            fontSize = 14.sp,
-            color = if (on) pileText else TextSoft
-          )
+        },
+        shapes = ListItemDefaults.segmentedShapes(i, SUPPORTED_LOCALES.size),
+        leadingContent = { Flag(code) },
+        trailingContent = if (code == current) ({ AppIcon(R.drawable.ic_check) }) else null,
+        colors = ListItemDefaults.segmentedColors(
+          containerColor = scheme.surfaceContainerHighest,
+          selectedContainerColor = scheme.primaryContainer,
+          selectedContentColor = scheme.onPrimaryContainer,
+          selectedTrailingContentColor = scheme.onPrimaryContainer
         )
-      }
+      ) { RowTitle(languageLabel(code)) }
     }
   }
 }
 
 @Composable
-private fun ToggleRow(label: String, enabled: Boolean, onEnabledChange: (Boolean) -> Unit) {
-  CardRow(
-    onClick = null,
-    modifier = Modifier.toggleable(
-      value = enabled,
-      onValueChange = onEnabledChange,
-      role = Role.Switch
-    )
-  ) {
-    RowLabel(label)
-    PillSwitch(checked = enabled)
-  }
-}
-
-@Composable
-private fun TutorialRow(onReplay: () -> Unit) {
-  CardRow(onClick = null) {
-    RowLabel(stringResource(R.string.settings_tutorial))
-    SmallButton(
-      text = stringResource(R.string.settings_tutorial_action),
-      style = SmallButtonStyle.DEFAULT,
-      onClick = onReplay
-    )
-  }
-}
-
-@Composable
-private fun ResetRow(onOpenDialog: () -> Unit) {
-  CardRow(onClick = null) {
-    RowLabel(stringResource(R.string.settings_resetData))
-    SmallButton(
-      text = stringResource(R.string.settings_resetData_action),
-      style = SmallButtonStyle.DANGER_OUTLINE,
-      onClick = onOpenDialog
-    )
-  }
-}
-
-@Composable
-private fun InfoRow(title: String, @DrawableRes iconRes: Int? = null, onClick: (() -> Unit)? = null) {
-  CardRow(onClick = onClick) {
-    if (iconRes != null) {
-      Icon(painterResource(iconRes), contentDescription = null, tint = TextColor, modifier = Modifier.size(22.dp))
-    }
-    RowLabel(title)
-    if (onClick != null) {
-      Text("›", modifier = Modifier.clearAndSetSemantics {}, style = rowText().copy(color = TextSoft, fontSize = 22.sp))
+private fun LicensesSheet(onDismiss: () -> Unit) {
+  Sheet(stringResource(R.string.settings_licenses), onDismiss) {
+    LICENSES.forEachIndexed { i, license ->
+      val (name, terms) = license.split(": ", limit = 2)
+      SegmentedListItem(
+        shapes = ListItemDefaults.segmentedShapes(i, LICENSES.size),
+        supportingContent = { Text(terms) },
+        colors = ListItemDefaults.segmentedColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHighest)
+      ) { RowTitle(name) }
     }
   }
-}
-
-@Composable
-private fun rowText() = TextStyle(fontFamily = Inter, fontSize = 16.sp, color = TextColor)
-
-@Composable
-private fun RowScope.RowLabel(text: String) {
-  Text(text = text, modifier = Modifier.weight(1f), style = rowText().copy(fontWeight = FontWeight.Medium))
 }
 
 @Composable
 private fun ResetDialog(onDismiss: () -> Unit, onConfirm: () -> Unit) {
-  AppDialog(
-    title = stringResource(R.string.settings_resetData),
-    onDismiss = onDismiss,
-    actions = {
-      SmallButton(stringResource(R.string.common_cancel), SmallButtonStyle.DEFAULT, onDismiss)
-      SmallButton(stringResource(R.string.settings_resetData_action), SmallButtonStyle.DANGER_OUTLINE, onConfirm)
+  val scheme = MaterialTheme.colorScheme
+  AlertDialog(
+    onDismissRequest = onDismiss,
+    icon = { RowIcon(R.drawable.ic_delete, danger = true) },
+    title = { Text(stringResource(R.string.settings_resetData), textAlign = TextAlign.Center) },
+    text = { Text(stringResource(R.string.settings_resetData_confirm)) },
+    confirmButton = {
+      Button(
+        onClick = onConfirm,
+        shapes = ButtonDefaults.shapes(),
+        colors = ButtonDefaults.buttonColors(containerColor = scheme.error, contentColor = scheme.onError)
+      ) { Text(stringResource(R.string.settings_resetData_action)) }
+    },
+    dismissButton = {
+      TextButton(onClick = onDismiss, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.common_cancel)) }
     }
-  ) {
-    Text(
-      stringResource(R.string.settings_resetData_confirm),
-      style = TextStyle(fontFamily = Inter, fontSize = 15.sp, lineHeight = 1.5.em, color = TextSoft, textAlign = TextAlign.Center)
-    )
-  }
-}
-
-@Composable
-private fun LicensesDialog(onDismiss: () -> Unit) {
-  AppDialog(
-    title = stringResource(R.string.settings_licenses),
-    onDismiss = onDismiss,
-    actions = { SmallButton(stringResource(R.string.common_confirm), SmallButtonStyle.PRIMARY, onDismiss) }
-  ) {
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-      for (license in LICENSES) {
-        val (name, terms) = license.split(": ", limit = 2)
-        Column {
-          Text(name, style = TextStyle(fontFamily = Inter, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, color = TextColor))
-          Text(terms, style = TextStyle(fontFamily = Inter, fontSize = 13.sp, color = TextMuted))
-        }
-      }
-    }
-  }
-}
-
-/** A settings row with the parchment finish of the web's `.setting-row`. */
-@Composable
-private fun CardRow(
-  onClick: (() -> Unit)?,
-  modifier: Modifier = Modifier,
-  content: @Composable RowScope.() -> Unit
-) {
-  val interaction = remember { MutableInteractionSource() }
-  Row(
-    modifier = Modifier
-      .fillMaxWidth()
-      .scale(if (onClick != null) rememberPressScale(interaction) else 1f)
-      .tileSurface()
-      .then(modifier)
-      .then(
-        if (onClick != null) {
-          Modifier.clickable(interactionSource = interaction, indication = null, onClick = onClick)
-        } else {
-          Modifier
-        }
-      )
-      .heightIn(min = 58.dp)
-      .padding(horizontal = 18.dp, vertical = 14.dp),
-    verticalAlignment = Alignment.CenterVertically,
-    horizontalArrangement = Arrangement.spacedBy(12.dp),
-    content = content
   )
 }
 

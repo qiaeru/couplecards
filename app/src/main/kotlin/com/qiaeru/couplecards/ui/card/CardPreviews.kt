@@ -13,7 +13,7 @@ import com.qiaeru.couplecards.deck.CardText
 import com.qiaeru.couplecards.deck.Pile
 import com.qiaeru.couplecards.deck.ResolvedText
 import com.qiaeru.couplecards.ui.theme.CouplecardsTheme
-import com.qiaeru.couplecards.ui.theme.backgroundTop
+import com.qiaeru.couplecards.ui.theme.pileColors
 
 private val SampleText = ResolvedText(
   title = "Scientific curiosity",
@@ -30,26 +30,26 @@ private fun sample(pile: Pile, foil: Boolean) = Card(
 )
 
 @Composable
-private fun Stage(content: @Composable () -> Unit) {
+private fun Stage(pile: Pile, content: @Composable () -> Unit) {
   CouplecardsTheme {
-    Box(Modifier.background(backgroundTop).padding(32.dp)) { content() }
+    Box(Modifier.background(pileColors(pile).container).padding(32.dp)) { content() }
   }
 }
 
 @Preview(widthDp = 400, heightDp = 620)
 @Composable
-private fun HomeCardPreview() = Stage {
-  CardFront(sample(Pile.HOME, foil = false), "Home", SampleText, Modifier.width(320.dp), shine = false)
+private fun HomeCardPreview() = Stage(Pile.HOME) {
+  CardFront(sample(Pile.HOME, foil = false), "Home", SampleText, Modifier.width(320.dp))
 }
 
 @Preview(widthDp = 400, heightDp = 620)
 @Composable
-private fun FoilCardPreview() = Stage {
-  CardFront(sample(Pile.OUTDOOR, foil = true), "Outdoor", SampleText, Modifier.width(320.dp), shine = false)
+private fun FoilCardPreview() = Stage(Pile.OUTDOOR) {
+  CardFront(sample(Pile.OUTDOOR, foil = true), "Outdoor", SampleText, Modifier.width(320.dp))
 }
 
 @Preview(widthDp = 400, heightDp = 620)
 @Composable
-private fun CardBackPreview() = Stage {
-  CardBack(Pile.HOME, Modifier.width(320.dp), edgeLight = { 1f })
+private fun CardBackPreview() = Stage(Pile.HOME) {
+  CardBack(Pile.HOME, Modifier.width(320.dp), charge = { 0.6f })
 }

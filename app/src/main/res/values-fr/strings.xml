@@ -2,15 +2,18 @@
 <resources>
   <string name="common_cancel">Annuler</string>
   <string name="common_undo">Annuler</string>
-  <string name="common_confirm">Confirmer</string>
   <string name="common_showAll">Tout afficher</string>
-  <string name="common_back">Retour</string>
   <string name="common_dismiss">Fermer</string>
   <string name="common_dateAtTime">%1$s à %2$s</string>
   <string name="piles_home_label">Domicile</string>
   <string name="piles_outdoor_label">Extérieur</string>
   <string name="home_pile_home_aria">Tirer une carte de la pioche « Domicile »</string>
   <string name="home_pile_outdoor_aria">Tirer une carte de la pioche « Extérieur »</string>
+  <plurals name="home_pile_count_aria">
+    <item quantity="one">%1$d carte restante sur %2$d</item>
+    <item quantity="many">%1$d cartes restantes sur %2$d</item>
+    <item quantity="other">%1$d cartes restantes sur %2$d</item>
+  </plurals>
   <string name="home_pile_lowHint">Presque vide</string>
   <string name="home_pile_empty_allBanned">La pioche « %1$s » est vide : toutes ses cartes sont bannies. Restaurez-en dans la Collection pour rejouer.</string>
   <string name="home_pile_empty_restore">Restaurer des cartes</string>
@@ -77,13 +80,21 @@
   <string name="settings_theme_dark">Sombre</string>
   <string name="settings_theme_light">Clair</string>
   <string name="settings_theme_system">Auto</string>
+  <string name="settings_appearance">Apparence</string>
+  <string name="settings_feedback">Sons et vibrations</string>
+  <string name="settings_game">Jeu</string>
+  <string name="settings_palette">Couleurs</string>
+  <string name="settings_palette_sunset">Coucher de soleil</string>
+  <string name="settings_palette_lagoon">Lagon</string>
+  <string name="settings_palette_meadow">Prairie</string>
+  <string name="settings_icon">Icône de l\'application</string>
+  <string name="settings_icon_hint">Elle change quand vous quittez l\'application.</string>
   <string name="settings_resetData">Réinitialiser mes données</string>
   <string name="settings_resetData_action">Réinitialiser</string>
   <string name="settings_resetData_confirm">Cette action effacera votre historique et vos cartes bannies. Elle est irréversible.</string>
   <string name="settings_resetData_toast">Vos données ont été réinitialisées</string>
   <string name="nav_home">Accueil</string>
   <string name="settings_tutorial">Tutoriel</string>
-  <string name="settings_tutorial_action">Revoir</string>
   <string name="tutorial_welcome_text">Un petit tour, et ensuite place au jeu. Vous pourrez le revoir quand vous voudrez depuis les Paramètres.</string>
   <string name="tutorial_home">La pioche « %1$s » propose des activités à faire chez vous, du canapé jusqu’à la chambre.</string>
   <string name="tutorial_outdoor">La pioche « %1$s » vous fait sortir : balades, sorties et quelques audaces au grand air.</string>

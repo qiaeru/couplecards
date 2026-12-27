@@ -2,9 +2,9 @@ package com.qiaeru.couplecards.state
 
 import androidx.datastore.core.CorruptionException
 import androidx.datastore.core.Serializer
-import kotlinx.serialization.json.Json
 import java.io.InputStream
 import java.io.OutputStream
+import kotlinx.serialization.json.Json
 
 object PlayerStateSerializer : Serializer<PlayerState> {
 

@@ -1,41 +1,18 @@
 package com.qiaeru.couplecards.ui.theme
 
 import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.lightColorScheme
+import androidx.compose.material3.MaterialExpressiveTheme
+import androidx.compose.material3.MotionScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
+import com.qiaeru.couplecards.state.PaletteChoice
 import com.qiaeru.couplecards.state.ThemeMode
-
-private val DarkColorScheme = darkColorScheme(
-  primary = primary,
-  onPrimary = onPrimary,
-  secondary = secondary,
-  background = backgroundTop,
-  onBackground = onBackground,
-  surface = surface,
-  onSurface = onSurface,
-  surfaceVariant = surfaceVariant,
-  onSurfaceVariant = onSurfaceVariant,
-  error = error,
-  outline = outline
-)
-
-private val LightColorScheme = lightColorScheme(
-  primary = LightColors.accentText,
-  onPrimary = LightColors.chrome,
-  secondary = secondary,
-  background = LightColors.backgroundTop,
-  onBackground = LightColors.text,
-  surface = LightColors.chrome,
-  onSurface = LightColors.text,
-  surfaceVariant = LightColors.backgroundGlow,
-  onSurfaceVariant = LightColors.textSoft,
-  error = LightColors.danger,
-  outline = LightColors.textMuted
-)
+import com.qiaeru.couplecards.ui.feedback.LocalReducedMotion
+import com.qiaeru.couplecards.ui.feedback.systemReducedMotion
 
 /** Whether [mode] resolves to the light palette right now. */
 @Composable
@@ -47,19 +24,20 @@ fun ThemeMode.isLight(): Boolean = when (this) {
 }
 
 @Composable
-fun CouplecardsTheme(mode: ThemeMode = ThemeMode.SYSTEM, content: @Composable () -> Unit) {
+fun CouplecardsTheme(
+  mode: ThemeMode = ThemeMode.SYSTEM,
+  palette: PaletteChoice = PaletteChoice.COUPLECARDS,
+  content: @Composable () -> Unit
+) {
+  val context = LocalContext.current
   val light = mode.isLight()
-  CompositionLocalProvider(LocalAppColors provides if (light) LightColors else DarkColors) {
-    MaterialTheme(
-      colorScheme = if (light) LightColorScheme else DarkColorScheme,
-      typography = Typography,
-      content = content
-    )
+  // The configuration changes with the wallpaper colors: read them again.
+  val configuration = LocalConfiguration.current
+  MaterialExpressiveTheme(
+    colorScheme = remember(palette, light, configuration) { colorScheme(context, palette, light) },
+    motionScheme = MotionScheme.expressive(),
+    typography = Typography
+  ) {
+    CompositionLocalProvider(LocalReducedMotion provides systemReducedMotion(), content = content)
   }
 }
-
-/** The palette of the current theme. */
-val appColors: AppColors
-  @Composable
-  @ReadOnlyComposable
-  get() = LocalAppColors.current

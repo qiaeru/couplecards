@@ -45,8 +45,10 @@ android {
 
   buildTypes {
     release {
-      isMinifyEnabled = true
-      isShrinkResources = true
+      // scripts/baseline-profile.sh needs the real names of the methods.
+      val capture = providers.gradleProperty("couplecards.profileCapture").isPresent
+      isMinifyEnabled = !capture
+      isShrinkResources = !capture
       proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
       signingConfig = signingConfigs.findByName("release")
       // No commit hash in the APK: a rebuild from the same tag must give the
@@ -97,7 +99,6 @@ dependencies {
   implementation(libs.androidx.core.ktx)
   implementation(libs.androidx.datastore)
   implementation(libs.kotlinx.serialization.json)
-  implementation(libs.androidx.lifecycle.runtime.ktx)
   implementation(libs.androidx.activity.compose)
 
   implementation(libs.androidx.lifecycle.runtime.compose)
@@ -111,6 +112,7 @@ dependencies {
   testImplementation(libs.junit)
   testImplementation(libs.kotlinx.coroutines.test)
 
+  implementation(libs.androidx.graphics.shapes)
   implementation(libs.androidx.navigation3.ui)
   implementation(libs.androidx.navigation3.runtime)
 }
