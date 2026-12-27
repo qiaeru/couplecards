@@ -1,0 +1,11 @@
+name: Card or feature idea
+description: Suggest a card or an improvement.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: For a card, give the activity, and say whether it is for home or outdoors.
+    validations:
+      required: true

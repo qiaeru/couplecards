@@ -2,7 +2,7 @@ Couplecards ist ein Kartenspiel mit Aktivitäten für Paare, die aus der Routine
 
 Das Spiel hat zwei Stapel: „Zuhause“ für Aktivitäten in den eigenen vier Wänden, „Draußen“ für Aktivitäten im Freien. Jede Karte springt hervor, zittert und dreht sich um. Manche Karten sind selten: Sie sind pikanter, kommen seltener und schimmern beim Aufdecken.
 
-Ist eine Karte aufgedeckt, legt ihr sie auf den Stapel zurück, damit sie ein andermal wiederkommt, oder verbannt sie, wenn sie nichts für euch ist. Wischen geht auch: nach rechts zum Zurücklegen, nach links zum Verbannen. Verbannte Karten lassen sich jederzeit wiederherstellen.
+Ist eine Karte aufgedeckt, legt sie auf den Stapel zurück, damit sie ein andermal wiederkommt, oder verbannt sie, wenn sie nichts für euch ist. Wischen geht auch: nach rechts zum Zurücklegen, nach links zum Verbannen. Verbannte Karten lassen sich jederzeit wiederherstellen.
 
 Die Sammlung zeigt alle Karten, die ihr schon gezogen habt, und der Verlauf listet jede Ziehung mit eurer Entscheidung auf.
 
@@ -10,4 +10,4 @@ Couplecards ist für ein Paar gedacht, das sich ein Handy teilt. Kein Konto, kei
 
 Verfügbar auf Französisch, Englisch, Deutsch, Italienisch und Spanisch.
 
-Hinweis: Die seltenen Karten sind anzüglich, aber nie explizit. Die App richtet sich an Erwachsene.
+Hinweis: Die seltenen Karten sind etwas frecher als die anderen. Die App richtet sich an Erwachsene.

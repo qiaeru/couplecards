@@ -1,8 +1,8 @@
-# Couplecards for Android: specification
+# Couplecards: specification
 
 Couplecards is a native Android app for one couple on one phone. A card drawn from a pile, a decision, and a collection that fills up.
 
-This document is the reference for how the app behaves: when the code and this document disagree, one of the two is a bug. Couplecards began in 2026 as a self-hosted web app; the draw rules come from it, and nothing else depends on it.
+This document is the reference for how the app behaves: when the code and this document disagree, one of the two is a bug. The draw rules come from the self-hosted web app that Couplecards started as in 2026.
 
 ## Product rules
 
@@ -49,7 +49,7 @@ Home is the root screen. A floating bar leads to Home, Collection, History and S
 - **Draw.** The reveal choreography (see below), the card, then three actions: Ban, Draw another, Return to the pile. Swipe gestures with labels fading in as the card moves. Tilt follows the finger and the phone's orientation. Preview mode (opened from History or Collection) shows a discovered card without the reveal and with Ban or Restore instead of the draw actions.
 - **History.** Entries grouped by Today, Yesterday, This week, This month, Older. Stats line: "N draws · M banned" (plural forms). Filters: All, Home, Outdoor, Returned, Banned. Tapping an entry opens the card preview.
 - **Collection.** Grid of the whole deck. A card is discovered once it appears in history. Undiscovered tiles show "?". Counter "X / Y cards discovered" with a wavy progress bar, scoped to the active filter. Filters: All, Home, Outdoor, Rare, Banned, Undiscovered. Search over title and description of discovered cards only. Tapping a discovered tile makes it grow into the preview.
-- **Settings.** Appearance: theme (Auto, Light, Dark), color palette, app icon, language (5 options, with flags). Sound and vibration: one switch each. Game: Tutorial (replays the guided tour), Reset my data (confirmation, erases history and bans). About: source code link, licenses. The version is the footer.
+- **Settings.** Appearance: theme (Auto, Light, Dark), color palette, app icon, language (5 options, with flags). Sound and vibration: one switch each. Game: Tutorial (replays the guided tour), Reset my data (confirmation, erases history and bans). About: links to the Ko-fi page, the privacy policy and the source code, which open in the browser, then the licenses, whose first line carries the version of the app. The Google Play version has no Ko-fi link, since Play forbids links to other ways to pay.
 - **Tutorial.** A guided tour over Home, not a screen: the screen dims, a ring lights each part in turn (each pile, both piles, the navigation) and a bubble explains it. It opens once on the first launch and again from Settings.
 
 ## Look and motion
@@ -58,14 +58,14 @@ The look is the product. It is built on Material 3 Expressive: solid colors, lar
 
 - **Theme.** Auto by default (follows the system), plus Light and Dark.
 - **Palettes.** Couplecards (default), Sunset, Lagoon, Meadow, and Material You on Android 12 and later. Home takes the primary color of the palette and Outdoor the tertiary one, so the two hues must stay far apart. The built-in schemes are computed from three hues each in `ui/theme/Color.kt`. With Material You, the two pile containers come from the wallpaper palettes at the same tones.
-- **App icon.** One icon per palette, each an `activity-alias` in the manifest. The new one is applied when the app goes to the background, because Android closes an app whose launcher entry gets disabled. The default alias is named `.MainActivity`, like the activity of earlier versions, so that existing home screen shortcuts keep working. Every icon has a monochrome layer for Android's themed icons.
+- **App icon.** One icon per palette, each an `activity-alias` in the manifest. The new one is applied when the app goes to the background, because Android closes an app whose launcher entry gets disabled. Home screen shortcuts point to an alias by name, so never rename one. Every icon has a monochrome layer for Android's themed icons.
 - **Font.** Google Sans Flex (OFL), one variable file: fully rounded and wide for titles, plainer for text.
 - **Cards.** Each card keeps one shape, chosen from its id, on every screen. Rare cards are iridescent: an AGSL shader on Android 13 and later, a gradient before that.
 - **Reveal.** The card springs in (480 ms), shakes for 1150 ms while the shape on its back swells from a cookie into a burst, flips over with a bounce and throws confetti (hearts only for a rare card). The title and text follow line by line, then the buttons, and the card floats gently.
 - Halve the confetti on phones with 4 cores or fewer.
 - Reduced motion (system "Remove animations"): short fade and flip only, no confetti, no float, no turning shape.
 - Vibrations are listed in `ui/feedback/Haptics.kt`. Phones with a precise motor (Android 11 and later) play short clicks and ticks; the others fall back to plain patterns (ms): pile tap 20, reveal [30, 40, 60], return 25, ban [20, 40, 20], redraw 15, swipe threshold 8.
-- Sounds are synthesized in `ui/feedback/SoundSynth.kt`, not shipped as files: marimba notes and bubble pops, all in D major pentatonic. A pop as the card springs in, a run of notes that climbs while it shakes, a chord as it lands (longer and with bells for a rare card), two notes down for a ban, two up for a return, a swish for another draw. Unlike the rules of the game, they are the Android app's own.
+- Sounds are synthesized in `ui/feedback/SoundSynth.kt`, not shipped as files: marimba notes and bubble pops, all in D major pentatonic. A pop as the card springs in, a run of notes that climbs while it shakes, a chord as it lands (longer and with bells for a rare card), two notes down for a ban, two up for a return, a swish for another draw.
 - The reveal asks for the screen's highest refresh rate, since Android 15 and later hold animations to 60 Hz by default on some phones. The slow idle loops do not, to save battery.
 - Animate with `graphicsLayer` transforms and alpha. Confetti is drawn on a `Canvas`, not as one composable each.
 - A screen that opens from a pile or a tile grows out of it, and the Back swipe takes it back there under the finger. The tabs keep the same margins while another screen covers them, so nothing moves underneath.
@@ -88,14 +88,7 @@ The look is the product. It is built on Material 3 Expressive: solid colors, lar
 - State: one JSON document through DataStore with kotlinx.serialization.
 - Per-app language: AppCompat (1.7 or later) `setApplicationLocales` with `autoStoreLocales`.
 - minSdk 26, targetSdk 37. R8 enabled on release.
-- Tests: JUnit for the draw rules, the state store, the view model and the sounds.
-
-## Milestones
-
-1. **Core.** Deck loading, state store, draw rules, settings, unit tests. No real UI yet.
-2. **Screens.** All screens with plain styling, navigation, the five languages, accessibility.
-3. **Look and reveal.** Theme, font, emoji art, the cards, the rare finish, the reveal, tilt and swipe, sounds, vibrations.
-4. **Release.** App icon, signing, GitHub Actions build, README, CREDITS, privacy note, fastlane metadata for F-Droid and IzzyOnDroid, first GitHub release.
+- Tests: JUnit for the deck files, the draw rules, the state store, the view model, the sounds and the contrast of the palettes.
 
 ## Releases and updates
 

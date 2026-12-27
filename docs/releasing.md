@@ -64,11 +64,21 @@ Because of this, F-Droid can publish the APK signed with this key instead of sig
 The store texts and images live in `fastlane/metadata/android/`, one folder per locale (`en-US`, `fr-FR`, `de-DE`, `it-IT`, `es-ES`). Both F-Droid and IzzyOnDroid read that layout from the repository.
 
 - `title.txt`, `short_description.txt` (80 characters at most) and `full_description.txt`.
-- `images/icon.png` (512 by 512) and `images/phoneScreenshots/`, in `en-US` only; the other languages fall back to it.
+- `images/icon.png` (512 by 512), `images/featureGraphic.png` (1024 by 500) and `images/phoneScreenshots/`, in `en-US` only; the other languages fall back to it.
 - `changelogs/<versionCode>.txt`, one per release.
 
-The descriptions say that the rare cards are suggestive and that the app is meant for adults. Declare the same in each store's content rating.
+The descriptions say that the rare cards are cheekier and that the app is meant for adults. Declare the same in each store's content rating.
 
-IzzyOnDroid takes apps that publish APKs on GitHub. Ask for inclusion by opening an issue on its [data repository](https://gitlab.com/IzzyOnDroid/repo), with the link to this repository and a mention of the suggestive cards. After that, new Releases are picked up on their own.
+IzzyOnDroid takes apps that publish APKs on GitHub. Ask for inclusion by opening an issue on its [data repository](https://gitlab.com/IzzyOnDroid/repo), with the link to this repository and a mention of the rare cards. After that, new Releases are picked up on their own.
 
 F-Droid builds the app itself from a recipe in [fdroiddata](https://gitlab.com/fdroid/fdroiddata). The recipe points to this repository, builds each tag, and lists the certificate above under `AllowedAPKSigningKeys` so F-Droid ships the developer-signed APK once its own build matches it.
+
+### Google Play
+
+Google Play takes an app bundle, built without the Ko-fi link because its payments policy forbids links to other ways to pay:
+
+```sh
+./gradlew bundleRelease -Pcouplecards.play
+```
+
+The file is `app/build/outputs/bundle/release/app-release.aab`. Upload it in Play Console and never attach it to a GitHub Release, which must hold one APK. Before the first open test or production release, give Play App Signing a copy of the key above instead of letting Google create one, so that an install from Play and one from GitHub update each other.

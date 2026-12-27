@@ -1,9 +1,9 @@
-# Couplecards for Android
+# Couplecards
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
-[![Release](https://img.shields.io/github/v/release/qiaeru/couplecards-android)](https://github.com/qiaeru/couplecards-android/releases/latest)
+[![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg)](./LICENSE)
+[![Release](https://img.shields.io/github/v/release/qiaeru/couplecards)](https://github.com/qiaeru/couplecards/releases/latest)
 
-Couplecards is a deck of activity cards for couples who want to break the routine. Pick a pile, draw a card, and do what it says, or put it back. This is the Android version: one couple, one phone, no account and no internet connection.
+Couplecards is a deck of activity cards for couples who want to break the routine. Pick a pile, draw a card, and do what it says, or put it back. It's an Android app for one couple on one phone, free, with no ads, no account and no internet connection.
 
 The deck has two piles. "Home" holds things to do at home, "Outdoor" things to do outside. Some cards are rare: they're spicier, come up less often, and shimmer when they're revealed.
 
@@ -19,9 +19,9 @@ The deck has two piles. "Home" holds things to do at home, "Outdoor" things to d
 
 Couplecards runs on Android 8.0 and later.
 
-Download `couplecards-X.Y.Z.apk` from the [latest release](https://github.com/qiaeru/couplecards-android/releases/latest) and open it on your phone. Android asks once for permission to install apps from your browser or file manager.
+Download `couplecards-X.Y.Z.apk` from the [latest release](https://github.com/qiaeru/couplecards/releases/latest) and open it on your phone. Android asks once for permission to install apps from your browser or file manager.
 
-To get each new version as soon as it's published, [add Couplecards to Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/qiaeru/couplecards-android) instead. Listings on IzzyOnDroid and F-Droid are planned.
+To get each new version as soon as it's published, [add Couplecards to Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/qiaeru/couplecards) instead. Listings on IzzyOnDroid and F-Droid are planned.
 
 Every release is signed with the same key, so an update installs over the previous version and keeps your history and bans. The certificate's SHA-256 fingerprint is:
 
@@ -49,7 +49,7 @@ Settings also has a light and a dark theme, five color palettes and a matching a
 
 The app asks for no permission besides vibration. It has no internet permission, so it can't send anything anywhere: no account, no analytics, no ads, no crash reports.
 
-Your bans, history and settings live in the app's private storage on the phone. If Android backup is turned on in your system settings, they join it only when your phone encrypts the backup with your screen lock, which takes Android 9 or later. A direct transfer to a new phone includes them too. On Android 13 and later, the list of recent apps doesn't show what's on screen. Uninstalling the app deletes them all; Settings > Reset my data deletes the bans and the history, and keeps your settings.
+Your bans, history and settings live in the app's private storage on the phone. If Android backup is turned on in your system settings, they join it only when your phone encrypts the backup with your screen lock, which takes Android 9 or later. A direct transfer to a new phone includes them too. On Android 13 and later, the list of recent apps doesn't show what's on screen. Uninstalling the app deletes them all; Settings > Reset my data deletes the bans and the history, and keeps your settings. The [privacy policy](./PRIVACY.md) says the same in full.
 
 ## Build from source
 
@@ -61,10 +61,18 @@ You need JDK 21 and the Android SDK with platform `android-37.2` and build tools
 
 The APK lands in `app/build/outputs/apk/debug/`. [CONTRIBUTING.md](./CONTRIBUTING.md) covers the checks, the project layout and how to add a card, and [docs/releasing.md](./docs/releasing.md) covers signed releases.
 
+## Report a problem
+
+To report a bug or suggest a card, [open an issue](https://github.com/qiaeru/couplecards/issues/new/choose). The app's version is under Settings > Licenses.
+
+## Support
+
+Couplecards is free, with no ads, no telemetry and nothing to buy. Keeping it going still costs money, starting with the fees to publish it on an app store. If you enjoy it, a donation on [Ko-fi](https://ko-fi.com/qiaeru) helps pay for its upkeep and for the improvements to come.
+
 ## Origin
 
-Couplecards started as a [self-hosted web app](https://github.com/qiaeru/couplecards), with accounts and an admin panel. The cards and the draw rules come from there; the Android app now stands on its own.
+Couplecards started in 2026 as a self-hosted web app, with accounts and an admin panel. The Android app took its place and carries on its cards and draw rules. The web app is no longer maintained.
 
 ## License
 
-MIT, see [LICENSE](./LICENSE). The font, emoji and libraries the app ships are listed with their licenses in [CREDITS.md](./CREDITS.md).
+Copyright © 2026 Qiaeru. Couplecards is free software under the GNU General Public License, version 3 or any later version; see [LICENSE](./LICENSE). You can use, change and share it, and an app built on it must stay free software, with its source code available. The font, emoji and libraries the app ships are listed with their licenses in [CREDITS.md](./CREDITS.md).
