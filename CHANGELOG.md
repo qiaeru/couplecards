@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file.
 
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
@@ -20,3 +20,6 @@ First release of Couplecards for Android. It replaces the self-hosted web app of
 - Sounds and vibrations, which can be turned off in Settings.
 - A guided tour on the first launch.
 - No account, no ads, no tracking, and no internet permission. Android backup includes your data only when it is encrypted.
+
+[Unreleased]: https://github.com/qiaeru/couplecards/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/qiaeru/couplecards/releases/tag/v1.0.0

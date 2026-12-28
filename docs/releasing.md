@@ -27,7 +27,7 @@ The workflow also checks the APK's certificate against the SHA-256 written in `.
 
 1. If the screens or the animations changed since the last release, record the baseline profile again (see below).
 2. Set the new version in `gradle.properties` (`couplecards.version=X.Y.Z`). The build derives `versionName` (`X.Y.Z`) and `versionCode` (`X * 10000 + Y * 100 + Z`) from it.
-3. In `CHANGELOG.md`, rename `[Unreleased]` to `[X.Y.Z] - YYYY-MM-DD` and open a new empty `[Unreleased]` above it.
+3. In `CHANGELOG.md`, rename `[Unreleased]` to `[X.Y.Z] - YYYY-MM-DD` and open a new empty `[Unreleased]` above it. At the bottom of the file, point the `[Unreleased]` link at the new tag and add a comparison link for the new version.
 4. Add the store changelogs: `fastlane/metadata/android/<locale>/changelogs/<versionCode>.txt`, at most 500 characters, in each of the five languages.
 5. Commit, tag `vX.Y.Z`, and push the commit and the tag.
 
