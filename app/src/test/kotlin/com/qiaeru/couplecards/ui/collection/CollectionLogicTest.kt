@@ -100,6 +100,20 @@ class CollectionLogicTest {
   }
 
   @Test
+  fun searchIgnoresLigaturesAndCurlyApostrophes() {
+    val french = Card(
+      id = "fr-b",
+      pile = Pile.HOME,
+      foil = false,
+      emoji = null,
+      translations = mapOf("fr" to CardText(title = "Chef-d'œuvre", description = "Große Straße"))
+    )
+    listOf("oeuvre", "ŒUVRE", "d’oeuvre", "strasse", "GROß").forEach { query ->
+      assertEquals(query, listOf(french), searchCards(listOf(french), query, setOf("fr-b"), "fr"))
+    }
+  }
+
+  @Test
   fun searchOnlyCoversDiscoveredCards() {
     val byTitle = searchCards(cards, "home-b", emptySet(), "en")
     assertEquals(emptyList<Card>(), byTitle)

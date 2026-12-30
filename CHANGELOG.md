@@ -13,6 +13,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 ### Fixed
 
 - A card you have drawn is still there when you come back, even if Android closed the app in the meantime.
+- Searching the Collection for "oeufs" finds "Œufs", and curly apostrophes no longer hide a card.
 - Home no longer flashes behind the celebration of a card you play.
 
 ## [1.2.0] - 2026-12-30

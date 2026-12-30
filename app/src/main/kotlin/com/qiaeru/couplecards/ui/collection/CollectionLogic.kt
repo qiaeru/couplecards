@@ -48,6 +48,11 @@ fun searchCards(
 
 private val Marks = Regex("\\p{M}+")
 
-/** Lowercase without accents, so "ete" finds "été". */
+/** Lowercase without accents, so "ete" finds "été". Unicode does not split ligatures or "ß", hence the replacements. */
 private fun String.folded(): String =
-  Normalizer.normalize(lowercase(Locale.ROOT), Normalizer.Form.NFD).replace(Marks, "")
+  Normalizer.normalize(lowercase(Locale.ROOT), Normalizer.Form.NFD)
+    .replace(Marks, "")
+    .replace("œ", "oe")
+    .replace("æ", "ae")
+    .replace("ß", "ss")
+    .replace('’', '\'')
