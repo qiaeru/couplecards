@@ -21,6 +21,8 @@
   <string name="draw_action_skip">Pasar</string>
   <string name="draw_action_play">Jugar</string>
   <string name="draw_action_close">Cerrar vista previa</string>
+  <string name="draw_action_explain">Explicar esta carta</string>
+  <string name="draw_explanation">Dicho claramente</string>
   <string name="draw_foil_rare">Rara</string>
   <string-array name="draw_played">
     <item>¡A disfrutar!</item>
@@ -48,6 +50,7 @@
   <string name="history_action_played">Jugada</string>
   <string name="history_action_skipped">Pasada</string>
   <string name="history_action_banned">Vetada</string>
+  <string name="history_action_restored">Vetada, luego restaurada</string>
   <string name="history_card_deleted">(carta eliminada)</string>
   <string name="history_entry_drawnAt">Robada el %1$s.</string>
   <string name="collection_title">Colección</string>
@@ -113,8 +116,6 @@
   <string name="tutorial_done">Jugar</string>
   <string name="tutorial_step">Paso %1$d de %2$d</string>
   <string name="settings_about">Acerca de</string>
-  <string name="settings_support">Apoyar Couplecards</string>
-  <string name="settings_support_hint">La app es gratuita y sin publicidad. Las donaciones van por Ko-fi.</string>
   <string name="settings_privacy">Política de privacidad</string>
   <string name="settings_sourceCode">Código fuente</string>
   <string name="settings_licenses">Licencias</string>

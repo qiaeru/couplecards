@@ -30,6 +30,14 @@ class DeckFilesTest {
   }
 
   @Test
+  fun `every card has a short explanation in every language`() {
+    for ((locale, cards) in byLocale) for (card in cards) {
+      val explanation = card.translations.getValue(locale).explanation
+      assertTrue("$locale ${card.id}", explanation.isNotBlank() && explanation.length <= 180)
+    }
+  }
+
+  @Test
   fun `the emoji images are those the cards use`() {
     val used = byLocale.getValue(FALLBACK_LOCALE).map { it.emojiOrDefault() }.toSet() + setOf("house", "city")
     val shipped = File(assets, "emoji").list().orEmpty().map { it.removeSuffix(".webp") }.toSet()

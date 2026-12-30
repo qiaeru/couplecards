@@ -22,11 +22,14 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.toPath
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -40,6 +43,7 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.layout.layout
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -49,6 +53,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
@@ -58,6 +63,7 @@ import com.qiaeru.couplecards.deck.Card
 import com.qiaeru.couplecards.deck.Pile
 import com.qiaeru.couplecards.deck.ResolvedText
 import com.qiaeru.couplecards.deck.emojiOrDefault
+import com.qiaeru.couplecards.ui.common.AppIcon
 import com.qiaeru.couplecards.ui.common.HeightClass
 import com.qiaeru.couplecards.ui.common.RareTag
 import com.qiaeru.couplecards.ui.common.Tag
@@ -97,7 +103,8 @@ private fun hyphensFor(title: String) = if (title.split(' ', '-').any { it.lengt
  *
  * [textShown] false hides the texts (the back is still facing the user);
  * when it turns true with [cascade], they rise one after the other. [corner]
- * sits in the top right corner of the panel.
+ * sits in the top right corner of the panel, and [onExplain] adds a button in
+ * the bottom right one.
  */
 @Composable
 internal fun CardFront(
@@ -109,7 +116,8 @@ internal fun CardFront(
   cascade: Boolean = false,
   announce: Boolean = true,
   tilt: () -> Offset = { Offset.Zero },
-  corner: @Composable () -> Unit = {}
+  corner: @Composable () -> Unit = {},
+  onExplain: (() -> Unit)? = null
 ) {
   val reduced = LocalReducedMotion.current
   val scheme = MaterialTheme.colorScheme
@@ -136,78 +144,94 @@ internal fun CardFront(
     translationY = (1f - p) * 28.dp.toPx()
   }
 
-  Box(
-    modifier = modifier
-      .aspectRatio(CARD_ASPECT)
-      .shadow(12.dp, CardShape)
-      .background(scheme.surfaceContainerLowest)
-      .then(if (card.foil) Modifier.iridescent(tilt = tilt).padding(6.dp) else Modifier)
-      .semantics(mergeDescendants = true) {
-        if (announce) {
-          liveRegion = LiveRegionMode.Polite
-          contentDescription = announcement
-        }
-      }
-  ) {
-    Column(
-      Modifier
-        .fillMaxSize()
-        .clip(if (card.foil) RoundedCornerShape(34.dp) else CardShape)
+  // On a short card, a very large font would cut the text off. The explanation
+  // sheet shows it at its full size.
+  val density = LocalDensity.current
+  val capped = if (short) Density(density.density, density.fontScale.coerceAtMost(1.3f)) else density
+  CompositionLocalProvider(LocalDensity provides capped) {
+    Box(
+      modifier = modifier
+        .aspectRatio(CARD_ASPECT)
+        .shadow(12.dp, CardShape)
         .background(scheme.surfaceContainerLowest)
-        .padding(if (card.foil) 6.dp else 10.dp)
-    ) {
-      Box(
-        Modifier
-          .fillMaxWidth()
-          .weight(1f)
-          .clip(ArtShape)
-          .then(if (card.foil) Modifier.iridescent(tilt = tilt) else Modifier.background(pile.container))
-      ) {
-        CardArt(card, pile, still = reduced, emojiSize = if (short) 72.dp else 112.dp)
-        Row(
-          modifier = Modifier.padding(12.dp),
-          horizontalArrangement = Arrangement.spacedBy(6.dp)
-        ) {
-          Tag(label, pile.accent, pile.onAccent)
-          if (card.foil) RareTag(stringResource(R.string.draw_foil_rare))
+        .then(if (card.foil) Modifier.iridescent(tilt = tilt).padding(6.dp) else Modifier)
+        .semantics(mergeDescendants = true) {
+          if (announce) {
+            liveRegion = LiveRegionMode.Polite
+            contentDescription = announcement
+          }
         }
-        Box(Modifier.align(Alignment.TopEnd).padding(4.dp)) { corner() }
-      }
+    ) {
       Column(
-        // Leaves the art at least a quarter of the card.
-        modifier = Modifier.maxHeightFraction(0.75f).padding(
-          start = 14.dp,
-          top = if (short) 12.dp else 18.dp,
-          end = 14.dp,
-          bottom = if (short) 8.dp else 14.dp
-        ),
-        verticalArrangement = Arrangement.spacedBy(if (short) 4.dp else 8.dp)
+        Modifier
+          .fillMaxSize()
+          .clip(if (card.foil) RoundedCornerShape(34.dp) else CardShape)
+          .background(scheme.surfaceContainerLowest)
+          .padding(if (card.foil) 6.dp else 10.dp)
       ) {
-        val titleStyle = if (short) type.titleLargeEmphasized else type.headlineMediumEmphasized
-        Text(
-          text = text.title.breakableAtHyphens(),
-          modifier = Modifier.cascadeStep(0),
-          color = scheme.onSurface,
-          autoSize = WholeWordAutoSize(min = 8f, max = titleStyle.fontSize.value),
-          style = titleStyle.copy(lineHeight = 1.28.em, lineBreak = LineBreak.Heading, hyphens = hyphensFor(text.title)),
-          maxLines = 3
-        )
-        Text(
-          text = text.description,
-          modifier = Modifier.cascadeStep(140),
-          color = scheme.onSurfaceVariant,
-          // Shrinks only when a very large font would not fit the card.
-          autoSize = TextAutoSize.StepBased(minFontSize = 7.sp, maxFontSize = body.fontSize, stepSize = 0.5.sp),
-          style = body.copy(lineBreak = LineBreak.Paragraph, lineHeight = 1.45.em)
-        )
+        Box(
+          Modifier
+            .fillMaxWidth()
+            .weight(1f)
+            .clip(ArtShape)
+            .then(if (card.foil) Modifier.iridescent(tilt = tilt) else Modifier.background(pile.container))
+        ) {
+          CardArt(card, pile, still = reduced, emojiSize = if (short) 72.dp else 112.dp)
+          Row(
+            modifier = Modifier.padding(12.dp),
+            horizontalArrangement = Arrangement.spacedBy(6.dp)
+          ) {
+            Tag(label, pile.accent, pile.onAccent)
+            if (card.foil) RareTag(stringResource(R.string.draw_foil_rare))
+          }
+          Box(Modifier.align(Alignment.TopEnd).padding(4.dp)) { corner() }
+          if (onExplain != null && textShown) {
+            FilledIconButton(
+              onClick = onExplain,
+              modifier = Modifier.align(Alignment.BottomEnd).padding(4.dp).cascadeStep(280),
+              colors = IconButtonDefaults.filledIconButtonColors(
+                containerColor = scheme.surfaceContainerLowest,
+                contentColor = scheme.onSurface
+              )
+            ) { AppIcon(R.drawable.ic_help, stringResource(R.string.draw_action_explain), 20.dp) }
+          }
+        }
+        Column(
+          modifier = Modifier.leaveRoomForArt().padding(
+            start = 14.dp,
+            top = if (short) 12.dp else 18.dp,
+            end = 14.dp,
+            bottom = if (short) 8.dp else 14.dp
+          ),
+          verticalArrangement = Arrangement.spacedBy(if (short) 4.dp else 8.dp)
+        ) {
+          val titleStyle = if (short) type.titleLargeEmphasized else type.headlineMediumEmphasized
+          Text(
+            text = text.title.breakableAtHyphens(),
+            modifier = Modifier.cascadeStep(0),
+            color = scheme.onSurface,
+            autoSize = WholeWordAutoSize(min = 8f, max = titleStyle.fontSize.value),
+            style = titleStyle.copy(lineHeight = 1.28.em, lineBreak = LineBreak.Heading, hyphens = hyphensFor(text.title)),
+            maxLines = 3
+          )
+          Text(
+            text = text.description,
+            modifier = Modifier.cascadeStep(140),
+            color = scheme.onSurfaceVariant,
+            // Shrinks only when a very large font would not fit the card.
+            autoSize = TextAutoSize.StepBased(minFontSize = 7.sp, maxFontSize = body.fontSize, stepSize = 0.5.sp),
+            style = body.copy(lineBreak = LineBreak.Paragraph, lineHeight = 1.45.em)
+          )
+        }
       }
     }
   }
 }
 
-/** Caps the height at [fraction] of what is available, without filling it. */
-private fun Modifier.maxHeightFraction(fraction: Float) = layout { measurable, constraints ->
-  val placeable = measurable.measure(constraints.copy(maxHeight = (constraints.maxHeight * fraction).toInt()))
+/** Leaves the art at least a quarter of the card, and enough for its two buttons one above the other. */
+private fun Modifier.leaveRoomForArt() = layout { measurable, constraints ->
+  val room = maxOf(constraints.maxHeight / 4, 106.dp.roundToPx())
+  val placeable = measurable.measure(constraints.copy(maxHeight = (constraints.maxHeight - room).coerceAtLeast(0)))
   layout(placeable.width, placeable.height) { placeable.place(0, 0) }
 }
 

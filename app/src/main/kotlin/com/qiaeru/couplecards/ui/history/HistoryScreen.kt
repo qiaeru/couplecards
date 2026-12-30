@@ -75,7 +75,10 @@ fun HistoryScreen(
   }
   val filter by viewModel.historyFilter.collectAsStateWithLifecycle()
   val history = uiState.playerState.history
-  val entries = remember(history, filter, uiState.cardsById) { filterHistory(history, filter, uiState.cardsById) }
+  val entries = remember(history, filter, uiState.cardsById, uiState.bannedIds) {
+    filterHistory(history, filter, uiState.cardsById, uiState.bannedIds)
+  }
+  val standing = remember(history, uiState.bannedIds) { standingBans(history, uiState.bannedIds).mapTo(HashSet()) { it.id } }
   val locale = appLocale()
   val zone = ZoneId.systemDefault()
   val language = locale.language
@@ -88,7 +91,7 @@ fun HistoryScreen(
 
   // The stats always cover the full history, whatever the filter shows.
   val total = history.size
-  val bannedCount = history.count { it.action == HistoryAction.BANNED }
+  val bannedCount = standing.size
   val stats = if (history.isEmpty()) {
     null
   } else {
@@ -173,6 +176,7 @@ fun HistoryScreen(
             HistoryRow(
               entry = entry,
               card = uiState.cardsById[entry.cardId],
+              restored = entry.action == HistoryAction.BANNED && entry.id !in standing,
               locale = locale,
               zone = zone,
               language = language,
@@ -188,11 +192,12 @@ fun HistoryScreen(
   }
 }
 
-/** One entry of the history. Only a card that still exists can be opened. */
+/** One entry of the history, [restored] if its ban was lifted since. Only a card that still exists can be opened. */
 @Composable
 private fun HistoryRow(
   entry: HistoryEntry,
   card: Card?,
+  restored: Boolean,
   locale: Locale,
   zone: ZoneId,
   language: String,
@@ -225,8 +230,8 @@ private fun HistoryRow(
     }
   }
   val trailingContent: @Composable () -> Unit = {
-    val banned = entry.action == HistoryAction.BANNED
-    val (icon, label) = when (entry.action) {
+    val banned = entry.action == HistoryAction.BANNED && !restored
+    val (icon, label) = if (restored) R.drawable.ic_return to R.string.history_action_restored else when (entry.action) {
       HistoryAction.PLAYED -> R.drawable.ic_check to R.string.history_action_played
       HistoryAction.SKIPPED -> R.drawable.ic_redraw to R.string.history_action_skipped
       HistoryAction.BANNED -> R.drawable.ic_ban to R.string.history_action_banned

@@ -10,15 +10,23 @@ import java.time.temporal.ChronoUnit
 
 enum class HistoryFilter { ALL, HOME, OUTDOOR, PLAYED, SKIPPED, BANNED }
 
+/**
+ * The bans still in force: the newest one of each banned card, [entries]
+ * being newest first. The others were lifted since.
+ */
+fun standingBans(entries: List<HistoryEntry>, bannedIds: Set<String>): List<HistoryEntry> =
+  entries.filter { it.action == HistoryAction.BANNED && it.cardId in bannedIds }.distinctBy { it.cardId }
+
 fun filterHistory(
   entries: List<HistoryEntry>,
   filter: HistoryFilter,
-  cardsById: Map<String, Card>
+  cardsById: Map<String, Card>,
+  bannedIds: Set<String>
 ): List<HistoryEntry> = when (filter) {
   HistoryFilter.ALL -> entries
   HistoryFilter.PLAYED -> entries.filter { it.action == HistoryAction.PLAYED }
   HistoryFilter.SKIPPED -> entries.filter { it.action == HistoryAction.SKIPPED }
-  HistoryFilter.BANNED -> entries.filter { it.action == HistoryAction.BANNED }
+  HistoryFilter.BANNED -> standingBans(entries, bannedIds)
   // A card missing from the deck has no pile: such entries only match ALL
   // and the verdicts.
   HistoryFilter.HOME -> entries.filter { cardsById[it.cardId]?.pile == Pile.HOME }

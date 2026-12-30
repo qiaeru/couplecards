@@ -38,6 +38,8 @@ D9:82:71:2F:72:56:73:86:59:0D:D2:05:CC:F1:CD:B2:E6:12:9F:05:22:12:A3:8E:09:EE:FE
 3. Play it, or skip it to draw another one. You can also swipe the card: right to play it, left to skip it. Either way, it stays in the pile and can come back another day.
 4. If a card isn't for you, ban it with the button in its corner.
 
+If a card leaves you puzzled, its "?" button says in plain words what to do.
+
 A banned card leaves the draws for good, until you restore it from the Collection. The Collection keeps every card you've drawn, with a counter of how many you've found, and the History lists each draw with what you decided. A short guided tour of the app opens on the first launch, and Settings can replay it.
 
 Couplecards speaks French, English, German, Italian and Spanish. It follows your phone's language, and you can pick another one in Settings or in Android's per-app language settings.

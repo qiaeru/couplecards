@@ -17,7 +17,8 @@ object DeckParser {
     val foil: Boolean? = null,
     val emoji: String? = null,
     val title: String = "",
-    val description: String = ""
+    val description: String = "",
+    val explanation: String = ""
   )
 
   fun parse(filesByLocale: Map<String, String>): List<Card> {
@@ -56,5 +57,5 @@ object DeckParser {
     }
   }
 
-  private fun DeckCard.toText() = CardText(title = title, description = description)
+  private fun DeckCard.toText() = CardText(title, description, explanation)
 }

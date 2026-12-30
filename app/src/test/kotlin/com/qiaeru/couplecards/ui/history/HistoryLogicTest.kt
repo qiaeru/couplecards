@@ -25,27 +25,40 @@ class HistoryLogicTest {
 
   @Test
   fun allKeepsEveryEntry() {
-    assertEquals(entries, filterHistory(entries, HistoryFilter.ALL, cardsById))
+    assertEquals(entries, filterHistory(entries, HistoryFilter.ALL, cardsById, setOf("outdoor-a")))
   }
 
   @Test
   fun returnedAndBannedMatchTheAction() {
-    assertEquals(listOf(homeEntry, missingEntry), filterHistory(entries, HistoryFilter.SKIPPED, cardsById))
-    assertEquals(listOf(outdoorEntry), filterHistory(entries, HistoryFilter.BANNED, cardsById))
+    assertEquals(listOf(homeEntry, missingEntry), filterHistory(entries, HistoryFilter.SKIPPED, cardsById, setOf("outdoor-a")))
+    assertEquals(listOf(outdoorEntry), filterHistory(entries, HistoryFilter.BANNED, cardsById, setOf("outdoor-a")))
+  }
+
+  @Test
+  fun aRestoredCardLeavesTheBannedFilterButStaysInTheHistory() {
+    assertEquals(emptyList<HistoryEntry>(), filterHistory(entries, HistoryFilter.BANNED, cardsById, emptySet()))
+    assertEquals(entries, filterHistory(entries, HistoryFilter.ALL, cardsById, emptySet()))
+  }
+
+  @Test
+  fun onlyTheLastBanOfACardStands() {
+    val again = entry("e0", "outdoor-a", HistoryAction.BANNED, 3)
+
+    assertEquals(listOf(again), standingBans(listOf(again) + entries, setOf("outdoor-a")))
   }
 
   @Test
   fun pileFiltersMatchTheCardPile() {
-    assertEquals(listOf(homeEntry), filterHistory(entries, HistoryFilter.HOME, cardsById))
-    assertEquals(listOf(outdoorEntry), filterHistory(entries, HistoryFilter.OUTDOOR, cardsById))
+    assertEquals(listOf(homeEntry), filterHistory(entries, HistoryFilter.HOME, cardsById, setOf("outdoor-a")))
+    assertEquals(listOf(outdoorEntry), filterHistory(entries, HistoryFilter.OUTDOOR, cardsById, setOf("outdoor-a")))
   }
 
   @Test
   fun anEntryWithAMissingCardOnlyMatchesAllAndItsVerdict() {
-    val result = filterHistory(entries, HistoryFilter.ALL, cardsById)
+    val result = filterHistory(entries, HistoryFilter.ALL, cardsById, setOf("outdoor-a"))
     assertEquals(listOf(missingEntry), result.filter { it.id == "e3" })
-    assertEquals(emptyList<HistoryEntry>(), filterHistory(entries, HistoryFilter.HOME, cardsById).filter { it.id == "e3" })
-    assertEquals(emptyList<HistoryEntry>(), filterHistory(entries, HistoryFilter.OUTDOOR, cardsById).filter { it.id == "e3" })
+    assertEquals(emptyList<HistoryEntry>(), filterHistory(entries, HistoryFilter.HOME, cardsById, setOf("outdoor-a")).filter { it.id == "e3" })
+    assertEquals(emptyList<HistoryEntry>(), filterHistory(entries, HistoryFilter.OUTDOOR, cardsById, setOf("outdoor-a")).filter { it.id == "e3" })
   }
 
   @Test

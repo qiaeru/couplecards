@@ -6,21 +6,24 @@
       "pile": "home",
       "emoji": "candle",
       "title": "Aristocracia de salón",
-      "description": "Velas y aires altivos. El primero que se ría termina fregando los platos como un plebeyo."
+      "description": "Velas y aires altivos. El primero que se ría termina fregando los platos como un plebeyo.",
+      "explanation": "Encended unas velas y hablaos toda la noche como dos nobles muy esnobs. El primero que se ría friega los platos."
     },
     {
       "id": "home-002",
       "pile": "home",
       "emoji": "game-die",
       "title": "Juegos de mala fe",
-      "description": "Duelo de mesa donde hacer trampas es un deber. El perdedor deberá un favor irrazonable."
+      "description": "Duelo de mesa donde hacer trampas es un deber. El perdedor deberá un favor irrazonable.",
+      "explanation": "Jugad a un juego de mesa en el que hacer trampas está permitido e incluso bien visto. Quien pierde le hace al otro el favor que elija."
     },
     {
       "id": "home-003",
       "pile": "home",
       "emoji": "person-getting-massage",
       "title": "Masaje poco terapéutico",
-      "description": "Masaje que se descontrola rápido. En cuanto cae una prenda, pasamos a otra cosa."
+      "description": "Masaje que se descontrola rápido. En cuanto cae una prenda, pasamos a otra cosa.",
+      "explanation": "Daos un masaje el uno al otro, sin pretensiones. Si a los dos os apetece pasar a los mimos, dejaos llevar."
     },
     {
       "id": "home-004",
@@ -28,49 +31,56 @@
       "foil": true,
       "emoji": "clapper-board",
       "title": "Cine tórrido",
-      "description": "Peli tórrida «por la trama». ¿Apostamos cuántos minutos aguantamos mirando la pantalla?"
+      "description": "Peli tórrida «por la trama». ¿Apostamos cuántos minutos aguantamos mirando la pantalla?",
+      "explanation": "Elegid una película sensual para ver juntos. Cada uno apuesta cuántos minutos pasarán antes de que os interese más el otro que la pantalla."
     },
     {
       "id": "home-005",
       "pile": "home",
       "emoji": "person-in-steamy-room",
       "title": "Dignidad en pausa",
-      "description": "Mascarillas de arcilla y caras de monstruo. El que ría primero pierde su atractivo esta noche."
+      "description": "Mascarillas de arcilla y caras de monstruo. El que ría primero pierde su atractivo esta noche.",
+      "explanation": "Poneos una mascarilla de arcilla y haceos las peores muecas. El primero que se ría pierde."
     },
     {
       "id": "home-006",
       "pile": "home",
       "emoji": "sleeping-face",
       "title": "Duelo de bostezos",
-      "description": "Viendo la peli, el primero que se quede frito prepara el desayuno en la cama."
+      "description": "Viendo la peli, el primero que se quede frito prepara el desayuno en la cama.",
+      "explanation": "Poned una peli e intentad aguantar despiertos hasta el final. Quien se duerma primero lleva mañana el desayuno a la cama."
     },
     {
       "id": "home-007",
       "pile": "home",
       "emoji": "musical-notes",
       "title": "Batalla de playback",
-      "description": "Playback de tu canción fetiche con fervor de rockero. El menos creíble dobla la ropa."
+      "description": "Playback de tu canción fetiche con fervor de rockero. El menos creíble dobla la ropa.",
+      "explanation": "Por turnos, fingid que cantáis vuestra canción favorita con todos los gestos. Quien convenza menos dobla la ropa."
     },
     {
       "id": "home-008",
       "pile": "home",
       "emoji": "bathtub",
       "title": "Sardinas en aceite",
-      "description": "Baño compartido con rodilla en la espalda y jabón en el ojo. Incómodo pero rico."
+      "description": "Baño compartido con rodilla en la espalda y jabón en el ojo. Incómodo pero rico.",
+      "explanation": "Daos un baño juntos, aunque la bañera sea pequeña para dos. Si no hay bañera, vale una ducha a medias."
     },
     {
       "id": "home-009",
       "pile": "home",
       "emoji": "see-no-evil-monkey",
       "title": "Confianza ciega",
-      "description": "Ojos vendados, boca abierta. Pruebas lo que te ofrezco y asumes cada mueca."
+      "description": "Ojos vendados, boca abierta. Pruebas lo que te ofrezco y asumes cada mueca.",
+      "explanation": "Uno cierra los ojos o se los venda y el otro le da a probar alimentos que debe adivinar. Luego cambiad los papeles."
     },
     {
       "id": "home-010",
       "pile": "home",
       "emoji": "bed",
       "title": "Zona sin ley",
-      "description": "Fortín de cojines en el salón. Espacio estrecho para acercamientos poco santos."
+      "description": "Fortín de cojines en el salón. Espacio estrecho para acercamientos poco santos.",
+      "explanation": "Construid una cabaña con cojines y sábanas y acomodaos dentro, bien juntos."
     },
     {
       "id": "home-011",
@@ -78,21 +88,24 @@
       "foil": true,
       "emoji": "camera",
       "title": "Pruebas comprometedoras",
-      "description": "Sesión de fotos improvisada. Empezamos con retratos y acabamos con archivos secretos."
+      "description": "Sesión de fotos improvisada. Empezamos con retratos y acabamos con archivos secretos.",
+      "explanation": "Haceos fotos por turnos, primero retratos serios y luego poses cada vez más seductoras. Las fotos se quedan entre vosotros."
     },
     {
       "id": "home-012",
       "pile": "home",
       "emoji": "woman-dancing",
       "title": "Escuela de espinillas",
-      "description": "Baile en el salón entre la mesita y el sofá. Contamos golpes, no pasos."
+      "description": "Baile en el salón entre la mesita y el sofá. Contamos golpes, no pasos.",
+      "explanation": "Poned música y bailad juntos en el salón sin apartar los muebles. No hace falta saber bailar."
     },
     {
       "id": "home-013",
       "pile": "home",
       "emoji": "headphone",
       "title": "Quiz musical punitivo",
-      "description": "Adivina el artista o acepta el castigo. Tu incultura musical te va a salir cara."
+      "description": "Adivina el artista o acepta el castigo. Tu incultura musical te va a salir cara.",
+      "explanation": "Por turnos, poned un trozo de canción que el otro debe reconocer. Si falla, un pequeño castigo."
     },
     {
       "id": "home-014",
@@ -100,7 +113,8 @@
       "foil": true,
       "emoji": "game-die",
       "title": "Probabilidad textil",
-      "description": "Los dados deciden quién pierde un calcetín o el jersey. Las mates nunca engancharon tanto."
+      "description": "Los dados deciden quién pierde un calcetín o el jersey. Las mates nunca engancharon tanto.",
+      "explanation": "Tirad los dados por turnos. La puntuación más baja se quita una prenda, y se para en cuanto uno de los dos quiera."
     },
     {
       "id": "home-015",
@@ -108,35 +122,40 @@
       "foil": true,
       "emoji": "open-book",
       "title": "Lectura para adultos",
-      "description": "Léeme un texto subido de tono con cara de notario. Si te ríes, empiezas de nuevo con castigo."
+      "description": "Léeme un texto subido de tono con cara de notario. Si te ríes, empiezas de nuevo con castigo.",
+      "explanation": "Uno lee en voz alta un pasaje de una novela sensual sin perder la seriedad. Si se ríe, vuelve a empezar con un pequeño castigo."
     },
     {
       "id": "home-016",
       "pile": "home",
       "emoji": "tropical-drink",
       "title": "Cócteles con rencor",
-      "description": "Cada uno inventa un cóctel con el nombre de un defecto del otro. El Roncador va de un trago."
+      "description": "Cada uno inventa un cóctel con el nombre de un defecto del otro. El Roncador va de un trago.",
+      "explanation": "Cada uno prepara una bebida, con o sin alcohol, y le pone el nombre de un pequeño defecto del otro. Después se prueba."
     },
     {
       "id": "home-017",
       "pile": "home",
       "emoji": "no-mobile-phones",
       "title": "Detox digital",
-      "description": "Teléfonos en un cajón toda la noche. A ver si todavía tenemos algo que decirnos."
+      "description": "Teléfonos en un cajón toda la noche. A ver si todavía tenemos algo que decirnos.",
+      "explanation": "Guardad los dos móviles en un cajón hasta la hora de dormir y pasad la noche charlando, sin pantallas."
     },
     {
       "id": "home-018",
       "pile": "home",
       "emoji": "pizza",
       "title": "Manos en la masa",
-      "description": "Pizza casera y harina por todas partes. El peor cocinero lo compensa con flexibilidad."
+      "description": "Pizza casera y harina por todas partes. El peor cocinero lo compensa con flexibilidad.",
+      "explanation": "Preparad una pizza juntos, masa incluida. Quien lo haga peor lo compensa con unos estiramientos o una postura de yoga."
     },
     {
       "id": "home-019",
       "pile": "home",
       "emoji": "magnifying-glass-tilted-left",
       "title": "Interrogatorio duro",
-      "description": "¿Quién se acabó el chocolate? Un agente, un sospechoso y una coartada que aguante diez minutos."
+      "description": "¿Quién se acabó el chocolate? Un agente, un sospechoso y una coartada que aguante diez minutos.",
+      "explanation": "Representad una escena policiaca. Uno interroga y el otro, acusado de acabarse el chocolate, defiende su coartada durante diez minutos."
     },
     {
       "id": "home-020",
@@ -144,63 +163,72 @@
       "foil": true,
       "emoji": "person-in-lotus-position",
       "title": "Nudos para torpes",
-      "description": "Yoga en pareja, bien pegados. El equilibrio es opcional, caerse encima del otro es obligatorio."
+      "description": "Yoga en pareja, bien pegados. El equilibrio es opcional, caerse encima del otro es obligatorio.",
+      "explanation": "Buscad en internet posturas de yoga para dos y probadlas, bien cerca el uno del otro. Caerse forma parte del juego."
     },
     {
       "id": "home-021",
       "pile": "home",
       "emoji": "candle",
       "title": "Estrategia de ambiente",
-      "description": "Diez minutos para convertir el dormitorio en suite nupcial con lo que haya, Lego incluido."
+      "description": "Diez minutos para convertir el dormitorio en suite nupcial con lo que haya, Lego incluido.",
+      "explanation": "Poned un temporizador de diez minutos y decorad el dormitorio de forma romántica, solo con cosas que ya tengáis en casa."
     },
     {
       "id": "home-022",
       "pile": "home",
       "emoji": "two-hearts",
       "title": "Miel y tópicos",
-      "description": "Romanticona empalagosa y mimos excesivos. Pañuelos a mano (o un cubo)."
+      "description": "Romanticona empalagosa y mimos excesivos. Pañuelos a mano (o un cubo).",
+      "explanation": "Ved la película romántica más empalagosa que encontréis, acurrucados el uno contra el otro."
     },
     {
       "id": "home-023",
       "pile": "home",
       "emoji": "teacup-without-handle",
       "title": "Jubilación anticipada",
-      "description": "Infusión y manta, modo abuelitos. Calma chicha antes de la tormenta bajo el edredón."
+      "description": "Infusión y manta, modo abuelitos. Calma chicha antes de la tormenta bajo el edredón.",
+      "explanation": "Preparad una infusión, compartid una manta y pasad una noche muy tranquila, como una pareja de ancianos. Lo que venga después bajo el edredón lo decidís vosotros."
     },
     {
       "id": "home-024",
       "pile": "home",
       "emoji": "musical-notes",
       "title": "Juicio musical",
-      "description": "Escuchamos los éxitos del momento y los destrozamos. Todo tiempo pasado fue mejor, probado."
+      "description": "Escuchamos los éxitos del momento y los destrozamos. Todo tiempo pasado fue mejor, probado.",
+      "explanation": "Escuchad las canciones más populares del momento y criticadlas con humor, comparándolas con la música de vuestra juventud."
     },
     {
       "id": "home-026",
       "pile": "home",
       "emoji": "artist-palette",
       "title": "Picasso sobre piel",
-      "description": "Pintura con los dedos y batalla de pinceles. Cuanto peor el lienzo, mejor."
+      "description": "Pintura con los dedos y batalla de pinceles. Cuanto peor el lienzo, mejor.",
+      "explanation": "Sacad pintura y pintad juntos con los dedos y pinceles, sobre papel o el uno sobre el otro. El resultado da igual."
     },
     {
       "id": "home-027",
       "pile": "home",
       "emoji": "framed-picture",
       "title": "Museo de la vergüenza",
-      "description": "Fotos antiguas una tras otra. Nos reímos de nuestros looks de antes como abuelos nostálgicos."
+      "description": "Fotos antiguas una tras otra. Nos reímos de nuestros looks de antes como abuelos nostálgicos.",
+      "explanation": "Sacad vuestras fotos antiguas y miradlas juntos, riéndoos con cariño de los peinados y la ropa de entonces."
     },
     {
       "id": "home-029",
       "pile": "home",
       "emoji": "puzzle-piece",
       "title": "Negociación de puzle",
-      "description": "Paciencia y concentración. La última pieza se cambia por un favor no negociable."
+      "description": "Paciencia y concentración. La última pieza se cambia por un favor no negociable.",
+      "explanation": "Haced un puzle juntos. Quien tenga la última pieza puede cambiarla por un favor del otro."
     },
     {
       "id": "home-030",
       "pile": "home",
       "emoji": "takeout-box",
       "title": "Sabores lejanos",
-      "description": "Comida exótica pedida al azar. Si nos atragantamos, es que hemos viajado de verdad."
+      "description": "Comida exótica pedida al azar. Si nos atragantamos, es que hemos viajado de verdad.",
+      "explanation": "Pedid la cena a un restaurante de una cocina que conozcáis poco y elegid los platos al azar de la carta."
     },
     {
       "id": "home-031",
@@ -208,7 +236,8 @@
       "foil": true,
       "emoji": "man-cook",
       "title": "Uniforme ligero",
-      "description": "Cocinar con un delantal y una sonrisa. Mejor evitamos las frituras."
+      "description": "Cocinar con un delantal y una sonrisa. Mejor evitamos las frituras.",
+      "explanation": "Cocinad juntos con ropa ligera bajo el delantal, cada uno como se sienta a gusto. Evitad los platos que salpican."
     },
     {
       "id": "home-033",
@@ -216,7 +245,8 @@
       "foil": true,
       "emoji": "lipstick",
       "title": "Tatuajes efímeros",
-      "description": "Tu espalda es mi lienzo. Dibujo mis deseos con pintalabios y te toca adivinarlos."
+      "description": "Tu espalda es mi lienzo. Dibujo mis deseos con pintalabios y te toca adivinarlos.",
+      "explanation": "Uno dibuja o escribe un deseo con pintalabios en la espalda del otro, que debe adivinarlo por el tacto. Luego se cambia."
     },
     {
       "id": "home-034",
@@ -224,14 +254,16 @@
       "foil": true,
       "emoji": "strawberry",
       "title": "Postre sin manos",
-      "description": "Un postre compartido de boca en boca. Se saborea sin manos, pero con apetito."
+      "description": "Un postre compartido de boca en boca. Se saborea sin manos, pero con apetito.",
+      "explanation": "Compartid un postre sin usar las manos, pasándoos los bocados con los labios. Las fresas y el chocolate funcionan bien."
     },
     {
       "id": "home-035",
       "pile": "home",
       "emoji": "foot",
       "title": "Podólogo impostor",
-      "description": "Masaje de pies con diagnóstico gravísimo para cada dedo. El seguro no lo cubre."
+      "description": "Masaje de pies con diagnóstico gravísimo para cada dedo. El seguro no lo cubre.",
+      "explanation": "Uno masajea los pies del otro e inventa, muy serio, una enfermedad imaginaria para cada dedo. Luego cambiad."
     },
     {
       "id": "home-036",
@@ -239,7 +271,8 @@
       "foil": true,
       "emoji": "coin",
       "title": "Dejarse llevar",
-      "description": "Una moneda decide quién manda esta noche y quién se deja llevar. Se cambia cuando uno lo pida."
+      "description": "Una moneda decide quién manda esta noche y quién se deja llevar. Se cambia cuando uno lo pida.",
+      "explanation": "Lanzad una moneda. Quien gana elige el plan de la noche y el otro se deja guiar. Se cambia o se para en cuanto uno lo pida."
     },
     {
       "id": "home-037",
@@ -247,7 +280,8 @@
       "foil": true,
       "emoji": "feather",
       "title": "Tortura con pluma",
-      "description": "Sin moverte y con los ojos cerrados, a merced de una pluma. Prohibido reír o suplicar."
+      "description": "Sin moverte y con los ojos cerrados, a merced de una pluma. Prohibido reír o suplicar.",
+      "explanation": "Uno se tumba, cierra los ojos e intenta no moverse mientras el otro le hace cosquillas suaves con una pluma. Basta una palabra para parar."
     },
     {
       "id": "home-038",
@@ -255,7 +289,8 @@
       "foil": true,
       "emoji": "shushing-face",
       "title": "Confesiones nocturnas",
-      "description": "Verdad o reto para adultos, a media luz. Un solo comodín por persona, no lo malgastes."
+      "description": "Verdad o reto para adultos, a media luz. Un solo comodín por persona, no lo malgastes.",
+      "explanation": "Jugad a verdad o reto con preguntas y retos algo atrevidos. Cada uno puede negarse una vez sin explicaciones, y nunca se obliga a nada."
     },
     {
       "id": "home-040",
@@ -263,49 +298,56 @@
       "foil": true,
       "emoji": "crown",
       "title": "Devoción exclusiva",
-      "description": "Esta noche mis deseos pueden esperar. Mi única misión es hacerte ver las estrellas."
+      "description": "Esta noche mis deseos pueden esperar. Mi única misión es hacerte ver las estrellas.",
+      "explanation": "Esta noche uno se ocupa por completo del otro y sigue sus deseos de ternura. La próxima vez será al revés."
     },
     {
       "id": "home-041",
       "pile": "home",
       "emoji": "monkey",
       "title": "Mimos de primates",
-      "description": "Caricias craneales infinitas. Perdemos la humanidad y volvemos a ser monitos."
+      "description": "Caricias craneales infinitas. Perdemos la humanidad y volvemos a ser monitos.",
+      "explanation": "Masajeaos la cabeza y acariciaos el pelo por turnos, todo el tiempo que os apetezca."
     },
     {
       "id": "home-042",
       "pile": "home",
       "emoji": "basket",
       "title": "Vivac en la alfombra",
-      "description": "Picnic en el salón. Menos comodidad y migas en tu trasero."
+      "description": "Picnic en el salón. Menos comodidad y migas en tu trasero.",
+      "explanation": "Extended una manta en el suelo del salón y comed encima, como en un picnic."
     },
     {
       "id": "home-043",
       "pile": "home",
       "emoji": "ghost",
       "title": "Escalofríos tácticos",
-      "description": "Peli de terror a oscuras. Excusa perfecta para apretarse el uno contra el otro."
+      "description": "Peli de terror a oscuras. Excusa perfecta para apretarse el uno contra el otro.",
+      "explanation": "Apagad las luces, poned una peli de terror y abrazaos fuerte en cuanto dé miedo."
     },
     {
       "id": "home-044",
       "pile": "home",
       "emoji": "video-game",
       "title": "Duelo de píxeles",
-      "description": "Torneo de videojuegos. El ganador se hace rey, el perdedor su humilde sirviente."
+      "description": "Torneo de videojuegos. El ganador se hace rey, el perdedor su humilde sirviente.",
+      "explanation": "Enfrentaos en uno o varios videojuegos. Quien pierda atiende al otro el resto de la noche."
     },
     {
       "id": "home-045",
       "pile": "home",
       "emoji": "scissors",
       "title": "Taller de arte bruto",
-      "description": "Hacemos juntos un trasto inútil. Acabará en la basura, pero nos habremos reído."
+      "description": "Hacemos juntos un trasto inútil. Acabará en la basura, pero nos habremos reído.",
+      "explanation": "Fabricad juntos un objeto que no sirva para nada, con cartón, pegamento y lo que encontréis. Se trata de reír, no de que quede bien."
     },
     {
       "id": "home-046",
       "pile": "home",
       "emoji": "bowl-with-spoon",
       "title": "MasterChef de sobras",
-      "description": "Improvisación total con la nevera. Si es comestible, hemos hecho trampa en algo."
+      "description": "Improvisación total con la nevera. Si es comestible, hemos hecho trampa en algo.",
+      "explanation": "Preparad la cena solo con lo que haya en la nevera y la despensa, sin receta y sin ir a comprar."
     },
     {
       "id": "home-047",
@@ -313,7 +355,8 @@
       "foil": true,
       "emoji": "hourglass-done",
       "title": "Lentitud insoportable",
-      "description": "Acercarse a cámara lenta, estilo documental de animales. El primero que acelera, pierde."
+      "description": "Acercarse a cámara lenta, estilo documental de animales. El primero que acelera, pierde.",
+      "explanation": "Poneos cara a cara y acercaos lo más despacio posible hasta besaros. El primero que acelere pierde."
     },
     {
       "id": "home-048",
@@ -321,7 +364,8 @@
       "foil": true,
       "emoji": "graduation-cap",
       "title": "Lección privada",
-      "description": "Enséñame cómo te gusta que te besen. Examen práctico al final de la noche."
+      "description": "Enséñame cómo te gusta que te besen. Examen práctico al final de la noche.",
+      "explanation": "Explicaos y mostraos cómo os gusta que os besen. Más tarde, poned la lección en práctica."
     },
     {
       "id": "home-049",
@@ -329,7 +373,8 @@
       "foil": true,
       "emoji": "kiss-mark",
       "title": "Territorio conquistado",
-      "description": "Besos en el cuello, carmín en la camisa. Cúbreme de pruebas visibles."
+      "description": "Besos en el cuello, carmín en la camisa. Cúbreme de pruebas visibles.",
+      "explanation": "Uno se pinta los labios y cubre de besos el cuello del otro, dejando marcas en la piel y en la camisa. Elegid ropa vieja."
     },
     {
       "id": "home-050",
@@ -337,168 +382,192 @@
       "foil": true,
       "emoji": "speech-balloon",
       "title": "Palabras prohibidas",
-      "description": "Susúrrame al oído lo que nunca dirías en voz alta. Sin filtros y a oscuras."
+      "description": "Susúrrame al oído lo que nunca dirías en voz alta. Sin filtros y a oscuras.",
+      "explanation": "A oscuras, susurraos por turnos al oído un deseo o un secreto que normalmente no os atrevéis a decir."
     },
     {
       "id": "home-051",
       "pile": "home",
       "emoji": "hamburger",
       "title": "Crítica de grasa",
-      "description": "Reseñemos un fast-food a domicilio como un Michelin. Hay que hablar del colesterol con pompa."
+      "description": "Reseñemos un fast-food a domicilio como un Michelin. Hay que hablar del colesterol con pompa.",
+      "explanation": "Pedid comida rápida a domicilio y comentad cada bocado como críticos gastronómicos, con palabras muy pretenciosas."
     },
     {
       "id": "home-052",
       "pile": "home",
       "emoji": "balance-scale",
       "title": "Juicio final",
-      "description": "Test de pureza dudoso encontrado en internet. Excusa para reírte de tu pasado."
+      "description": "Test de pureza dudoso encontrado en internet. Excusa para reírte de tu pasado.",
+      "explanation": "Buscad en internet un test de pureza, un cuestionario en broma sobre las locuras de juventud. Hacedlo los dos y comparad resultados."
     },
     {
       "id": "home-053",
       "pile": "home",
       "emoji": "package",
       "title": "Arqueología de cajón",
-      "description": "Vaciamos el cajón de los trastos y nos reímos de nuestros tesoros rotos o caducados."
+      "description": "Vaciamos el cajón de los trastos y nos reímos de nuestros tesoros rotos o caducados.",
+      "explanation": "Vaciad juntos el cajón donde se acumulan los trastos sin sitio. Contaos su historia y tirad lo que ya no sirve."
     },
     {
       "id": "home-054",
       "pile": "home",
       "emoji": "red-question-mark",
       "title": "Vuelta a primaria",
-      "description": "Quiz nivel primaria. Cuidado, tu ego puede llevarse un golpe mortal."
+      "description": "Quiz nivel primaria. Cuidado, tu ego puede llevarse un golpe mortal.",
+      "explanation": "Buscad en internet un quiz de primaria y responded por turnos. Veréis cuánto os queda de aquellas clases."
     },
     {
       "id": "home-055",
       "pile": "home",
       "emoji": "coin",
       "title": "Cara gano, cruz pierdes",
-      "description": "Apostamos castigos descabellados a cara o cruz. El perdedor lo cumple hasta el final."
+      "description": "Apostamos castigos descabellados a cara o cruz. El perdedor lo cumple hasta el final.",
+      "explanation": "Acordad un castigo divertido y lanzad una moneda. Quien pierda lo cumple entero. Repetid cuantas veces queráis."
     },
     {
       "id": "home-056",
       "pile": "home",
       "emoji": "bottle-with-popping-cork",
       "title": "Mezclas mortales",
-      "description": "Vaciemos los fondos de botellas olvidadas. O hallamos un clásico, o nos desmayamos."
+      "description": "Vaciemos los fondos de botellas olvidadas. O hallamos un clásico, o nos desmayamos.",
+      "explanation": "Sacad del armario las botellas casi vacías e inventad cócteles con ellas. Probad a sorbitos y sin pasaros con el alcohol."
     },
     {
       "id": "home-057",
       "pile": "home",
       "emoji": "thumbs-up",
       "title": "Guerra de pulgares",
-      "description": "Brutal y eficaz. El perdedor recoge la mesa o concede un favor al momento."
+      "description": "Brutal y eficaz. El perdedor recoge la mesa o concede un favor al momento.",
+      "explanation": "Enganchad los dedos de una mano e intentad sujetar el pulgar del otro tres segundos. Quien pierda recoge la mesa o hace un favor."
     },
     {
       "id": "home-058",
       "pile": "home",
       "emoji": "performing-arts",
       "title": "Shakespeare de saldo",
-      "description": "Interpreta una escena inverosímil sin pestañear. El primero que ceda pierde el honor."
+      "description": "Interpreta una escena inverosímil sin pestañear. El primero que ceda pierde el honor.",
+      "explanation": "Inventad una situación absurda e interpretadla como actores, sin reíros nunca. El primero que se salga del papel pierde."
     },
     {
       "id": "home-059",
       "pile": "home",
       "emoji": "chess-pawn",
       "title": "Duelo de damas",
-      "description": "Cada ficha comida es excusa para una pequeña exigencia muy personal."
+      "description": "Cada ficha comida es excusa para una pequeña exigencia muy personal.",
+      "explanation": "Jugad a las damas. Por cada ficha comida se pide al otro algo pequeño, como un beso, una confidencia o un favor."
     },
     {
       "id": "home-060",
       "pile": "home",
       "emoji": "eyes",
       "title": "Hipnosis ocular",
-      "description": "El primero que parpadee pierde. Tensión inútil que suele acabar en beso."
+      "description": "El primero que parpadee pierde. Tensión inútil que suele acabar en beso.",
+      "explanation": "Miraos a los ojos sin parpadear. El primero que parpadee pierde y regala un beso."
     },
     {
       "id": "home-061",
       "pile": "home",
       "emoji": "broom",
       "title": "Limpieza subversiva",
-      "description": "Tareas cronometradas en pareja. Cada queja o suspiro se convierte en castigo."
+      "description": "Tareas cronometradas en pareja. Cada queja o suspiro se convierte en castigo.",
+      "explanation": "Poned un temporizador y limpiad la casa juntos. Quien suspire o se queje recibe al momento un pequeño castigo."
     },
     {
       "id": "home-062",
       "pile": "home",
       "emoji": "microphone",
       "title": "Karaoke de salón",
-      "description": "Micro improvisado en YouTube. El más desafinado paga la ronda de agua."
+      "description": "Micro improvisado en YouTube. El más desafinado paga la ronda de agua.",
+      "explanation": "Buscad versiones de karaoke en YouTube y cantad por turnos. Quien desafine más va a por las bebidas."
     },
     {
       "id": "home-063",
       "pile": "home",
       "emoji": "couple-with-heart",
       "title": "Quiz de pareja",
-      "description": "Preguntas trampa sobre el otro. El menos informado demuestra su amor con una tarea."
+      "description": "Preguntas trampa sobre el otro. El menos informado demuestra su amor con una tarea.",
+      "explanation": "Haceos preguntas sobre vosotros, como el plato favorito o un recuerdo de infancia. Quien falle más hace la tarea que elija."
     },
     {
       "id": "home-064",
       "pile": "home",
       "emoji": "crystal-ball",
       "title": "Astrología de pacotilla",
-      "description": "Lectura solemne del horóscopo del día. Destrozamos cada predicción sin piedad."
+      "description": "Lectura solemne del horóscopo del día. Destrozamos cada predicción sin piedad.",
+      "explanation": "Leed vuestros horóscopos del día con aire muy serio y demostrad después por qué cada predicción es falsa."
     },
     {
       "id": "home-065",
       "pile": "home",
       "emoji": "envelope",
       "title": "Cartas al futuro",
-      "description": "Carta a nosotros mismos dentro de 10 años. Se lee en voz alta, vergüenza ajena asegurada."
+      "description": "Carta a nosotros mismos dentro de 10 años. Se lee en voz alta, vergüenza ajena asegurada.",
+      "explanation": "Escribid cada uno una carta a la pareja que imagináis ser dentro de diez años. Leedlas en voz alta y guardadlas para entonces."
     },
     {
       "id": "home-066",
       "pile": "home",
       "emoji": "hammer",
       "title": "Montaje IKEA",
-      "description": "Montaje de un mueble en pareja. La pareja que sobrevive al manual sobrevive a todo."
+      "description": "Montaje de un mueble en pareja. La pareja que sobrevive al manual sobrevive a todo.",
+      "explanation": "Montad juntos un mueble, o arreglad algo que lleva tiempo esperando, e intentad no discutir."
     },
     {
       "id": "home-067",
       "pile": "home",
       "emoji": "books",
       "title": "Ruleta Wikipedia",
-      "description": "Página de Wikipedia al azar. Preséntala con seriedad de catedrático."
+      "description": "Página de Wikipedia al azar. Preséntala con seriedad de catedrático.",
+      "explanation": "Abrid una página de Wikipedia al azar, leedla y explicádsela al otro como en una clase de universidad. Por turnos."
     },
     {
       "id": "home-068",
       "pile": "home",
       "emoji": "rolling-on-the-floor-laughing",
       "title": "Batalla de memes",
-      "description": "Cada uno hace 3 memes del otro en 10 minutos. El menos gracioso paga el café."
+      "description": "Cada uno hace 3 memes del otro en 10 minutos. El menos gracioso paga el café.",
+      "explanation": "En diez minutos, cada uno crea tres imágenes graciosas con texto sobre el otro, con una app o web gratuita. El menos gracioso invita mañana al café."
     },
     {
       "id": "home-069",
       "pile": "home",
       "emoji": "writing-hand",
       "title": "Novela a relevos",
-      "description": "Una historia escrita por frases alternas. Bonus por cada giro absurdo."
+      "description": "Una historia escrita por frases alternas. Bonus por cada giro absurdo.",
+      "explanation": "Escribid una historia entre los dos. Cada uno añade una frase y pasa la hoja al otro. Al final, leedlo todo en voz alta."
     },
     {
       "id": "home-070",
       "pile": "home",
       "emoji": "clown-face",
       "title": "Chistes malos",
-      "description": "Cada uno cuenta sus tres peores chistes. Prohibido reírse, ni siquiera por pena."
+      "description": "Cada uno cuenta sus tres peores chistes. Prohibido reírse, ni siquiera por pena.",
+      "explanation": "Contaos vuestros tres peores chistes e intentad no reíros con los del otro."
     },
     {
       "id": "home-071",
       "pile": "home",
       "emoji": "clapper-board",
       "title": "Doblaje salvaje",
-      "description": "Peli en silencio, improvisamos todos los diálogos. El guion degenera enseguida."
+      "description": "Peli en silencio, improvisamos todos los diálogos. El guion degenera enseguida.",
+      "explanation": "Poned una película sin sonido e inventad juntos las voces y los diálogos de los personajes."
     },
     {
       "id": "home-072",
       "pile": "home",
       "emoji": "balance-scale",
       "title": "Alegato absurdo",
-      "description": "Defiende una causa ridícula con rigor de abogado. El jurado (yo) acepta sobornos."
+      "description": "Defiende una causa ridícula con rigor de abogado. El jurado (yo) acepta sobornos.",
+      "explanation": "Elegid un tema ridículo, como la superioridad de los calcetines desparejados. Uno lo defiende como un abogado y el otro hace de jurado y decide."
     },
     {
       "id": "home-073",
       "pile": "home",
       "emoji": "desert-island",
       "title": "Vacaciones virtuales",
-      "description": "Street View al azar y presupuesto imaginario. Planeamos el viaje que nunca haremos."
+      "description": "Street View al azar y presupuesto imaginario. Planeamos el viaje que nunca haremos.",
+      "explanation": "Abrid Google Street View en un lugar al azar e imaginad allí vuestras vacaciones, con hotel, visitas y presupuesto ilimitado."
     },
     {
       "id": "home-074",
@@ -506,7 +575,8 @@
       "foil": true,
       "emoji": "love-letter",
       "title": "Lotería de deseos",
-      "description": "Cada uno escribe tres deseos que sonrojan y se sortea uno. Ejecución inmediata."
+      "description": "Cada uno escribe tres deseos que sonrojan y se sortea uno. Ejecución inmediata.",
+      "explanation": "Escribid cada uno tres deseos algo íntimos en papelitos, mezcladlos y sacad uno. Lo cumplís esta noche, si os apetece a los dos."
     },
     {
       "id": "home-075",
@@ -514,7 +584,8 @@
       "foil": false,
       "emoji": "face-with-steam-from-nose",
       "title": "Pelea en susurros",
-      "description": "Pelea falsa sobre hacia dónde va el papel higiénico, en susurros para no despertar a los niños."
+      "description": "Pelea falsa sobre hacia dónde va el papel higiénico, en susurros para no despertar a los niños.",
+      "explanation": "Fingid que discutís sobre cómo se coloca el papel higiénico, pero solo en susurros. El primero que se ría o suba la voz pierde."
     },
     {
       "id": "home-076",
@@ -522,7 +593,8 @@
       "foil": false,
       "emoji": "clipboard",
       "title": "Junta extraordinaria",
-      "description": "Reunión de pareja muy oficial, votación a mano alzada. Primer punto, quién saca la basura."
+      "description": "Reunión de pareja muy oficial, votación a mano alzada. Primer punto, quién saca la basura.",
+      "explanation": "Organizad una reunión de pareja con orden del día, acta y votaciones, sobre pequeñas cuestiones reales del día a día."
     },
     {
       "id": "home-077",
@@ -530,7 +602,8 @@
       "foil": false,
       "emoji": "sparkling-heart",
       "title": "Primera cita, toma dos",
-      "description": "Repetimos nuestra primera cita en el salón, incomodidad incluida. Esta vez, con retoques."
+      "description": "Repetimos nuestra primera cita en el salón, incomodidad incluida. Esta vez, con retoques.",
+      "explanation": "Recread en casa vuestra primera cita, con las mismas frases y la misma vergüenza. Cambiad lo que os habría gustado hacer de otra manera."
     },
     {
       "id": "home-078",
@@ -538,7 +611,8 @@
       "foil": true,
       "emoji": "stopwatch",
       "title": "Contrarreloj",
-      "description": "Diez minutos solo para nosotros, antes de que cruja el monitor de bebé. Eficiencia obligatoria."
+      "description": "Diez minutos solo para nosotros, antes de que cruja el monitor de bebé. Eficiencia obligatoria.",
+      "explanation": "Poned un temporizador de diez minutos, dejadlo todo y disfrutad el uno del otro, con besos y mimos, antes de que os interrumpan."
     },
     {
       "id": "home-079",
@@ -546,35 +620,40 @@
       "foil": true,
       "emoji": "bubbles",
       "title": "Centrifugado",
-      "description": "Un beso contra la lavadora, todo el centrifugado. Por fin una tarea que nos disputamos."
+      "description": "Un beso contra la lavadora, todo el centrifugado. Por fin una tarea que nos disputamos.",
+      "explanation": "Poned una lavadora y besaos, apoyados contra ella, mientras dure el centrifugado."
     },
     {
       "id": "home-080",
       "pile": "home",
       "emoji": "clipboard",
       "title": "PowerPoint nocturno",
-      "description": "Tres diapositivas cada uno sobre un tema que no importa a nadie. Preguntas obligatorias."
+      "description": "Tres diapositivas cada uno sobre un tema que no importa a nadie. Preguntas obligatorias.",
+      "explanation": "Preparad cada uno una minipresentación de tres diapositivas o dibujos sobre un tema aburrido. Al final, el otro tiene que hacer preguntas."
     },
     {
       "id": "home-081",
       "pile": "home",
       "emoji": "eyes",
       "title": "Attenborough casero",
-      "description": "Narra cómo el otro vacía el lavavajillas, con voz baja de documental de animales."
+      "description": "Narra cómo el otro vacía el lavavajillas, con voz baja de documental de animales.",
+      "explanation": "Mientras uno vacía el lavavajillas, el otro describe sus gestos en voz baja, como si observara a un animal salvaje en un documental."
     },
     {
       "id": "home-082",
       "pile": "home",
       "emoji": "couch-and-lamp",
       "title": "Duelo de inercia",
-      "description": "Abrazo inmóvil en el sofá. El primero que se mueva se levanta a fregar los platos."
+      "description": "Abrazo inmóvil en el sofá. El primero que se mueva se levanta a fregar los platos.",
+      "explanation": "Abrazaos en el sofá y no os mováis nada. El primero que se mueva friega los platos."
     },
     {
       "id": "home-083",
       "pile": "home",
       "emoji": "musical-notes",
       "title": "Banda sonora",
-      "description": "Tres canciones resumen tu semana. El otro tiene que adivinar qué ha pasado."
+      "description": "Tres canciones resumen tu semana. El otro tiene que adivinar qué ha pasado.",
+      "explanation": "Elegid cada uno tres canciones que cuenten vuestra semana y ponedlas. El otro adivina qué significa cada una."
     },
     {
       "id": "home-084",
@@ -582,210 +661,240 @@
       "foil": true,
       "emoji": "love-letter",
       "title": "Talonario de vales",
-      "description": "Cinco vales para favores muy tiernos, canjeables cuando quieras. No acumulables."
+      "description": "Cinco vales para favores muy tiernos, canjeables cuando quieras. No acumulables.",
+      "explanation": "Escribíos cinco vales por un momento tierno, como un masaje o una mañana en la cama. El otro los usa de uno en uno, cuando quiera."
     },
     {
       "id": "out-001",
       "pile": "outdoor",
       "emoji": "spaghetti",
       "title": "La dama y el vagabundo",
-      "description": "Restaurante italiano y miradas cargadas. Intentamos la escena del espagueti, dignidad aparte."
+      "description": "Restaurante italiano y miradas cargadas. Intentamos la escena del espagueti, dignidad aparte.",
+      "explanation": "Id a comer espaguetis a un restaurante y compartid uno hasta besaros, como los dos perros de la película de dibujos."
     },
     {
       "id": "out-002",
       "pile": "outdoor",
       "emoji": "popcorn",
       "title": "Cine y desprecio",
-      "description": "Peli al azar. El verdadero placer es demolerla después como críticos amargados."
+      "description": "Peli al azar. El verdadero placer es demolerla después como críticos amargados.",
+      "explanation": "Id al cine y ved la primera película que empiece, sin informaros. Después criticadla juntos, aunque sea injustamente."
     },
     {
       "id": "out-003",
       "pile": "outdoor",
       "emoji": "classical-building",
       "title": "Doctores en arte moderno",
-      "description": "Explicaciones absurdas ante el arte abstracto del museo. Cuanto más pretencioso, mejor."
+      "description": "Explicaciones absurdas ante el arte abstracto del museo. Cuanto más pretencioso, mejor.",
+      "explanation": "Visitad un museo e inventad, ante las obras abstractas, explicaciones cultas y totalmente falsas."
     },
     {
       "id": "out-004",
       "pile": "outdoor",
       "emoji": "sunrise",
       "title": "Horizonte cliché",
-      "description": "Subimos al mejor mirador de la zona. Nos ponemos profundos pensando ya en la merienda."
+      "description": "Subimos al mejor mirador de la zona. Nos ponemos profundos pensando ya en la merienda.",
+      "explanation": "Subid a un mirador bonito cerca de casa y admiradlo mientras intercambiáis grandes frases. Llevad algo para merendar."
     },
     {
       "id": "out-005",
       "pile": "outdoor",
       "emoji": "shopping-bags",
       "title": "Safari de lo feo",
-      "description": "Encontrar el objeto más feo en un escaparate. Juzgarlo con desprecio regio y gratuito."
+      "description": "Encontrar el objeto más feo en un escaparate. Juzgarlo con desprecio regio y gratuito.",
+      "explanation": "Id a mirar escaparates con un solo objetivo, encontrar el objeto más feo. Comentadlo después como dos monarcas asqueados."
     },
     {
       "id": "out-006",
       "pile": "outdoor",
       "emoji": "old-key",
       "title": "Test de inteligencia",
-      "description": "Una hora de escape room para no parecer idiotas, o al menos para pelearnos como es debido."
+      "description": "Una hora de escape room para no parecer idiotas, o al menos para pelearnos como es debido.",
+      "explanation": "Reservad una escape room, una sala de la que se sale resolviendo enigmas en una hora, e intentad superarla juntos."
     },
     {
       "id": "out-007",
       "pile": "outdoor",
       "emoji": "baguette-bread",
       "title": "Banquete de hormigas",
-      "description": "Pan, vino y tierra. Comemos en el suelo con una clase insolente."
+      "description": "Pan, vino y tierra. Comemos en el suelo con una clase insolente.",
+      "explanation": "Llevad pan, vino y algo rico, y haced un picnic en el suelo, en un parque o en plena naturaleza."
     },
     {
       "id": "out-008",
       "pile": "outdoor",
       "emoji": "wrapped-gift",
       "title": "Regalo de la vergüenza",
-      "description": "Presupuesto mínimo. Cada uno busca el objeto más absurdo, intercambio en terraza."
+      "description": "Presupuesto mínimo. Cada uno busca el objeto más absurdo, intercambio en terraza.",
+      "explanation": "Fijad un presupuesto mínimo y buscad por separado el regalo más ridículo. Reuníos después en una terraza para intercambiarlos."
     },
     {
       "id": "out-009",
       "pile": "outdoor",
       "emoji": "guitar",
       "title": "Groupies por un día",
-      "description": "Nos volvemos fans histéricos de un músico callejero. Pedimos bis, incluso a la flauta de Pan."
+      "description": "Nos volvemos fans histéricos de un músico callejero. Pedimos bis, incluso a la flauta de Pan.",
+      "explanation": "Buscad a un músico callejero y animadlo como si fuerais sus mayores fans. Pedid otra canción y dejad una moneda."
     },
     {
       "id": "out-011",
       "pile": "outdoor",
       "emoji": "paintbrush",
       "title": "Esnobismo urbano",
-      "description": "Caza de grafitis. Analizamos los garabatos como si fuesen alta cultura."
+      "description": "Caza de grafitis. Analizamos los garabatos como si fuesen alta cultura.",
+      "explanation": "Pasead por la ciudad en busca de grafitis y comentadlos como expertos ante una obra maestra."
     },
     {
       "id": "out-012",
       "pile": "outdoor",
       "emoji": "kitchen-knife",
       "title": "Aprendices carniceros",
-      "description": "Curso de cocina, no te cortes un dedo. Nos comemos el resultado por orgullo."
+      "description": "Curso de cocina, no te cortes un dedo. Nos comemos el resultado por orgullo.",
+      "explanation": "Apuntaos juntos a un curso de cocina y comeos lo que hayáis preparado, aunque salga mal."
     },
     {
       "id": "out-013",
       "pile": "outdoor",
       "emoji": "bowling",
       "title": "Bolos del fracaso",
-      "description": "Duelo con zapatos feos. Quien falla paga la ronda y la dignidad."
+      "description": "Duelo con zapatos feos. Quien falla paga la ronda y la dignidad.",
+      "explanation": "Id a jugar a los bolos. Quien haga menos puntos invita a las bebidas."
     },
     {
       "id": "out-014",
       "pile": "outdoor",
       "emoji": "hot-springs",
       "title": "Vapores tropicales",
-      "description": "Spa y calor húmedo. Salimos blanditos con ganas urgentes de acabar en la cama."
+      "description": "Spa y calor húmedo. Salimos blanditos con ganas urgentes de acabar en la cama.",
+      "explanation": "Regalaos una tarde de spa, con sauna o baño turco, y volved a casa a descansar juntos."
     },
     {
       "id": "out-015",
       "pile": "outdoor",
       "emoji": "carrot",
       "title": "Paseo hipster",
-      "description": "Compramos en el mercado verduras rarísimas que nunca sabremos cocinar."
+      "description": "Compramos en el mercado verduras rarísimas que nunca sabremos cocinar.",
+      "explanation": "Id al mercado y comprad una verdura que nunca hayáis cocinado. Preguntad al vendedor cómo se prepara o improvisad."
     },
     {
       "id": "out-016",
       "pile": "outdoor",
       "emoji": "wine-glass",
       "title": "Lujo de acera",
-      "description": "Un banco, una vista, una botella. La mejor terraza del mundo por cuatro monedas."
+      "description": "Un banco, una vista, una botella. La mejor terraza del mundo por cuatro monedas.",
+      "explanation": "Comprad una botella, elegid un banco con buenas vistas y tomad allí el aperitivo en vez de en un bar."
     },
     {
       "id": "out-017",
       "pile": "outdoor",
       "emoji": "grapes",
       "title": "Notas de cuero",
-      "description": "Cata esnob. Haz girar la copa y suelta palabras rebuscadas antes de que se te suba el vino."
+      "description": "Cata esnob. Haz girar la copa y suelta palabras rebuscadas antes de que se te suba el vino.",
+      "explanation": "Id a una cata de vinos y haceos pasar por grandes entendidos, con un vocabulario muy complicado."
     },
     {
       "id": "out-018",
       "pile": "outdoor",
       "emoji": "chocolate-bar",
       "title": "Sobredosis de cacao",
-      "description": "Tour de chocolaterías. Atiborrémonos como niños maleducados."
+      "description": "Tour de chocolaterías. Atiborrémonos como niños maleducados.",
+      "explanation": "Recorred las chocolaterías de la ciudad y probad una o dos especialidades en cada una."
     },
     {
       "id": "out-019",
       "pile": "outdoor",
       "emoji": "bicycle",
       "title": "Tour de France",
-      "description": "Bici por la ciudad. Esquivamos los buses, vamos a por la terraza más soleada."
+      "description": "Bici por la ciudad. Esquivamos los buses, vamos a por la terraza más soleada.",
+      "explanation": "Dad un paseo en bici por la ciudad hasta encontrar la terraza más soleada y parad a tomar algo."
     },
     {
       "id": "out-020",
       "pile": "outdoor",
       "emoji": "croissant",
       "title": "Guerra del gluten",
-      "description": "Test definitivo del cruasán. Probamos tres y coronamos al rey de la mantequilla."
+      "description": "Test definitivo del cruasán. Probamos tres y coronamos al rey de la mantequilla.",
+      "explanation": "Comprad un cruasán en tres panaderías distintas, probadlos y elegid el mejor."
     },
     {
       "id": "out-021",
       "pile": "outdoor",
       "emoji": "cocktail-glass",
       "title": "Cóctel en altura",
-      "description": "Copa demasiado cara en una azotea soleada. Las vistas valen el precio de un riñón."
+      "description": "Copa demasiado cara en una azotea soleada. Las vistas valen el precio de un riñón.",
+      "explanation": "Tomad una copa en una azotea con buenas vistas, aunque sea cara. Con una basta."
     },
     {
       "id": "out-022",
       "pile": "outdoor",
       "emoji": "potted-plant",
       "title": "Asesino de plantas",
-      "description": "En el vivero adoptamos una planta y apostamos cuándo muere. Nombre ridículo obligatorio."
+      "description": "En el vivero adoptamos una planta y apostamos cuándo muere. Nombre ridículo obligatorio.",
+      "explanation": "Elegid juntos una planta en el vivero y ponedle un nombre tonto. Apostad cuánto tiempo sobrevivirá en vuestra casa."
     },
     {
       "id": "out-023",
       "pile": "outdoor",
       "emoji": "water-wave",
       "title": "Arreglar el mundo",
-      "description": "Paseo junto al agua y grandes discursos. Arreglamos el mundo sin poder ni mandato."
+      "description": "Paseo junto al agua y grandes discursos. Arreglamos el mundo sin poder ni mandato.",
+      "explanation": "Pasead junto a un río, un lago o el mar hablando de todo lo que cambiaríais en el mundo."
     },
     {
       "id": "out-024",
       "pile": "outdoor",
       "emoji": "amphora",
       "title": "Cerámica sensual",
-      "description": "Jugamos con la arcilla como en Ghost. Queda feo, pero el contacto es sexy."
+      "description": "Jugamos con la arcilla como en Ghost. Queda feo, pero el contacto es sexy.",
+      "explanation": "Haced juntos un taller de cerámica e intentad modelar la misma pieza a cuatro manos, como en la película Ghost."
     },
     {
       "id": "out-027",
       "pile": "outdoor",
       "emoji": "world-map",
       "title": "Búsqueda del tesoro",
-      "description": "Geocaching con seriedad de detective. Buscamos cajas como adultos raros."
+      "description": "Geocaching con seriedad de detective. Buscamos cajas como adultos raros.",
+      "explanation": "Instalad una app de geocaching y buscad las cajitas que otros jugadores han escondido cerca de vosotros."
     },
     {
       "id": "out-028",
       "pile": "outdoor",
       "emoji": "person-climbing",
       "title": "Pareja araña",
-      "description": "Escalada en dúo. Si caes, te sujeto (después de reírme de tu caída)."
+      "description": "Escalada en dúo. Si caes, te sujeto (después de reírme de tu caída).",
+      "explanation": "Probad la escalada en un rocódromo, con el material y los consejos del personal. Aseguraos el uno al otro por turnos."
     },
     {
       "id": "out-029",
       "pile": "outdoor",
       "emoji": "soccer-ball",
       "title": "Hooligans dominicales",
-      "description": "Partido local. Gritamos por un equipo desconocido, lo importante es chillar fuerte."
+      "description": "Partido local. Gritamos por un equipo desconocido, lo importante es chillar fuerte.",
+      "explanation": "Id a ver un partido de aficionados cerca de casa, elegid un equipo al azar y animadlo a tope."
     },
     {
       "id": "out-030",
       "pile": "outdoor",
       "emoji": "bikini",
       "title": "Pasarela de lencería",
-      "description": "Yo elijo, tú te lo pruebas. El verdadero pase se hace en casa."
+      "description": "Yo elijo, tú te lo pruebas. El verdadero pase se hace en casa.",
+      "explanation": "Id a una tienda de lencería. Uno elige una o dos prendas para el otro, que se las prueba y se queda la que le guste."
     },
     {
       "id": "out-031",
       "pile": "outdoor",
       "emoji": "chess-pawn",
       "title": "Reglas de la casa",
-      "description": "Café de juegos de mesa. No entendemos las reglas, así que inventamos las nuestras."
+      "description": "Café de juegos de mesa. No entendemos las reglas, así que inventamos las nuestras.",
+      "explanation": "Id a un café con juegos de mesa. Coged uno que no conozcáis e inventad vuestras propias reglas."
     },
     {
       "id": "out-032",
       "pile": "outdoor",
       "emoji": "hot-beverage",
       "title": "Desconocido en terraza",
-      "description": "Café al azar, llegamos por separado. Lígame como si fuese una presa rica y fácil."
+      "description": "Café al azar, llegamos por separado. Lígame como si fuese una presa rica y fácil.",
+      "explanation": "Llegad por separado a un café y fingid que no os conocéis. Uno se acerca al otro e intenta seducirlo."
     },
     {
       "id": "out-034",
@@ -793,7 +902,8 @@
       "foil": true,
       "emoji": "microscope",
       "title": "Curiosidad científica",
-      "description": "Visita a una boutique chic para adultos. Miramos los estantes con la seriedad de un ingeniero."
+      "description": "Visita a una boutique chic para adultos. Miramos los estantes con la seriedad de un ingeniero.",
+      "explanation": "Entrad juntos en una boutique elegante para adultos y echad un vistazo, solo por curiosidad. No hay obligación de comprar."
     },
     {
       "id": "out-035",
@@ -801,7 +911,8 @@
       "foil": true,
       "emoji": "performing-arts",
       "title": "Plumas y lentejuelas",
-      "description": "Noche de cabaret, mesa en primera fila. Tomamos apuntes para cuando volvamos a casa."
+      "description": "Noche de cabaret, mesa en primera fila. Tomamos apuntes para cuando volvamos a casa.",
+      "explanation": "Reservad mesa para un espectáculo de cabaret, de tarde si es posible, y elegid un número para imitar en casa entre risas."
     },
     {
       "id": "out-036",
@@ -809,7 +920,8 @@
       "foil": true,
       "emoji": "fork-and-knife-with-plate",
       "title": "Discreción absoluta",
-      "description": "Piececitos bajo la mesa del restaurante. Cara de póker cuando llegue el camarero."
+      "description": "Piececitos bajo la mesa del restaurante. Cara de póker cuando llegue el camarero.",
+      "explanation": "En el restaurante, rozaos los pies bajo la mesa sin que nadie se dé cuenta. Quien se sonroje o se ría pierde."
     },
     {
       "id": "out-037",
@@ -817,63 +929,72 @@
       "foil": true,
       "emoji": "zipper-mouth-face",
       "title": "Secreto bien guardado",
-      "description": "Salir con la ropa interior más bonita y no decir nada. El secreto hace que cada mirada queme."
+      "description": "Salir con la ropa interior más bonita y no decir nada. El secreto hace que cada mirada queme.",
+      "explanation": "Llevad vuestra ropa interior más bonita bajo ropa normal y salid a pasear. Solo lo sabéis vosotros dos."
     },
     {
       "id": "out-039",
       "pile": "outdoor",
       "emoji": "axe",
       "title": "Vikingo desatado",
-      "description": "Lanzamiento de hacha. Nos desfogamos antes de volver a casa a saciar pulsiones."
+      "description": "Lanzamiento de hacha. Nos desfogamos antes de volver a casa a saciar pulsiones.",
+      "explanation": "Reservad una sesión de lanzamiento de hachas en un centro con monitores y desahogaos. Luego, a casa a pasar un rato tierno."
     },
     {
       "id": "out-040",
       "pile": "outdoor",
       "emoji": "books",
       "title": "Título sugerente",
-      "description": "En la librería, elige un libro cuyo título resuma lo que quieres hacerme esta noche."
+      "description": "En la librería, elige un libro cuyo título resuma lo que quieres hacerme esta noche.",
+      "explanation": "Id a una librería y elegid cada uno un libro cuyo título le mande al otro un mensaje pícaro o divertido."
     },
     {
       "id": "out-041",
       "pile": "outdoor",
       "emoji": "joystick",
       "title": "Recreativos retro",
-      "description": "Pac-Man y juegos de lucha. Volvemos a tener 10 años, con nuestra mala fe legendaria."
+      "description": "Pac-Man y juegos de lucha. Volvemos a tener 10 años, con nuestra mala fe legendaria.",
+      "explanation": "Pasad un rato en un salón recreativo y retaos en juegos antiguos. Buscad una excusa para cada derrota."
     },
     {
       "id": "out-042",
       "pile": "outdoor",
       "emoji": "hot-dog",
       "title": "Gastronomía callejera",
-      "description": "Fritanga de pie. Mancha, está buenísima, cero glamour y nos encanta."
+      "description": "Fritanga de pie. Mancha, está buenísima, cero glamour y nos encanta.",
+      "explanation": "Comprad algo en un puesto o una food truck, cuanto más grasiento mejor, y comed de pie con los dedos."
     },
     {
       "id": "out-043",
       "pile": "outdoor",
       "emoji": "bottle-with-popping-cork",
       "title": "Ruleta de vinoteca",
-      "description": "Vinoteca al azar, elegimos la botella con el nombre más tonto. Que sea lo que Dios quiera."
+      "description": "Vinoteca al azar, elegimos la botella con el nombre más tonto. Que sea lo que Dios quiera.",
+      "explanation": "Entrad en una vinoteca al azar y comprad la botella con el nombre más divertido, sin pedir consejo. Probadla al volver a casa."
     },
     {
       "id": "out-044",
       "pile": "outdoor",
       "emoji": "dress",
       "title": "Policía del estilo",
-      "description": "En terraza, juzgamos el look de la gente con crueldad. Somos malos, pero juntos."
+      "description": "En terraza, juzgamos el look de la gente con crueldad. Somos malos, pero juntos.",
+      "explanation": "Sentaos en una terraza y comentad en voz baja la ropa de la gente que pasa, como críticos de moda. Sed discretos."
     },
     {
       "id": "out-045",
       "pile": "outdoor",
       "emoji": "playground-slide",
       "title": "Recreo para padres",
-      "description": "Mientras los niños están en la escuela, tomamos los columpios del parque. Cero vergüenza."
+      "description": "Mientras los niños están en la escuela, tomamos los columpios del parque. Cero vergüenza.",
+      "explanation": "Aprovechad el horario escolar para ir a columpiaros al parque, los dos solos, como niños."
     },
     {
       "id": "out-046",
       "pile": "outdoor",
       "emoji": "soft-ice-cream",
       "title": "Cucurucho indecente",
-      "description": "Helado en cucurucho, paseo por la ciudad. Lame con dedicación indecorosa."
+      "description": "Helado en cucurucho, paseo por la ciudad. Lame con dedicación indecorosa.",
+      "explanation": "Comprad un helado de cucurucho y comedlo paseando, con miradas demasiado intensas."
     },
     {
       "id": "out-047",
@@ -881,7 +1002,8 @@
       "foil": true,
       "emoji": "love-letter",
       "title": "Ligoteo a distancia",
-      "description": "En plena multitud, mándame un mensaje atrevido. Y sobre todo no te sonrojes."
+      "description": "En plena multitud, mándame un mensaje atrevido. Y sobre todo no te sonrojes.",
+      "explanation": "En un lugar público, uno le manda al otro un mensaje pícaro y observa su reacción. Quien se sonroje pierde."
     },
     {
       "id": "out-048",
@@ -889,14 +1011,16 @@
       "foil": true,
       "emoji": "camera-with-flash",
       "title": "Fotomatón prohibido",
-      "description": "Cuatro poses, la última un beso largo. Esperamos que la máquina no guarde copias."
+      "description": "Cuatro poses, la última un beso largo. Esperamos que la máquina no guarde copias.",
+      "explanation": "Buscad un fotomatón y haceos cuatro fotos juntos. Para la última, daos un beso largo."
     },
     {
       "id": "out-049",
       "pile": "outdoor",
       "emoji": "fork-and-knife",
       "title": "Destino impuesto",
-      "description": "Deja que el camarero elija todo el menú. Asumimos el riesgo del hígado de bacalao."
+      "description": "Deja que el camarero elija todo el menú. Asumimos el riesgo del hígado de bacalao.",
+      "explanation": "En el restaurante, no miréis la carta y pedid al camarero que elija por vosotros. Avisad solo de vuestras alergias."
     },
     {
       "id": "out-050",
@@ -904,182 +1028,208 @@
       "foil": true,
       "emoji": "automobile",
       "title": "Asiento trasero",
-      "description": "Aparcados junto al bosque, acurrucados detrás. De las vistas solo queda el vaho."
+      "description": "Aparcados junto al bosque, acurrucados detrás. De las vistas solo queda el vaho.",
+      "explanation": "Aparcad en un sitio tranquilo con buenas vistas, pasad al asiento de atrás y acurrucaos como dos adolescentes."
     },
     {
       "id": "out-053",
       "pile": "outdoor",
       "emoji": "p-button",
       "title": "Crítica de aparcamiento",
-      "description": "A buscar el coche peor aparcado para reírnos. Placer de gente amargada."
+      "description": "A buscar el coche peor aparcado para reírnos. Placer de gente amargada.",
+      "explanation": "Pasead en busca del coche peor aparcado y ponedle nota. Las risas quedan entre vosotros y el coche no se toca."
     },
     {
       "id": "out-054",
       "pile": "outdoor",
       "emoji": "popcorn",
       "title": "Escapada al cine",
-      "description": "Cine a las 14 h un martes, sala vacía. Nos sentimos adolescentes que se saltan las clases."
+      "description": "Cine a las 14 h un martes, sala vacía. Nos sentimos adolescentes que se saltan las clases.",
+      "explanation": "Id al cine en pleno día, entre semana, cuando la sala está casi vacía."
     },
     {
       "id": "out-055",
       "pile": "outdoor",
       "emoji": "pancakes",
       "title": "Brunch de supervivientes",
-      "description": "Huevos, bacon y café sin fin tras una noche en vela con los niños. Premio para guerreros."
+      "description": "Huevos, bacon y café sin fin tras una noche en vela con los niños. Premio para guerreros.",
+      "explanation": "Después de una mala noche, regalaos un buen brunch fuera de casa y tomáoslo con calma."
     },
     {
       "id": "out-056",
       "pile": "outdoor",
       "emoji": "takeout-box",
       "title": "Rollitos sin parar",
-      "description": "Rentabilicemos el buffet chino. La dignidad se acaba en la tercera ronda."
+      "description": "Rentabilicemos el buffet chino. La dignidad se acaba en la tercera ronda.",
+      "explanation": "Id a comer a un bufé libre y repetid tantas veces como podáis."
     },
     {
       "id": "out-057",
       "pile": "outdoor",
       "emoji": "hiking-boot",
       "title": "Senderismo simbólico",
-      "description": "Andar 2 km para justificar el pedazo de aperitivo de después. Esfuerzo puramente mental."
+      "description": "Andar 2 km para justificar el pedazo de aperitivo de después. Esfuerzo puramente mental.",
+      "explanation": "Caminad un par de kilómetros y recompensaos con un aperitivo demasiado abundante para el esfuerzo."
     },
     {
       "id": "out-058",
       "pile": "outdoor",
       "emoji": "bullseye",
       "title": "Dardos y whisky",
-      "description": "Apuntamos al centro, le damos a la pared. La peor puntuación paga la ronda."
+      "description": "Apuntamos al centro, le damos a la pared. La peor puntuación paga la ronda.",
+      "explanation": "Buscad un bar con diana y echad una partida de dardos. Quien haga menos puntos paga las bebidas."
     },
     {
       "id": "out-059",
       "pile": "outdoor",
       "emoji": "money-bag",
       "title": "Sueños de millonario",
-      "description": "Juzgar los precios en una inmobiliaria. Riámonos con elegancia de nuestra pobreza."
+      "description": "Juzgar los precios en una inmobiliaria. Riámonos con elegancia de nuestra pobreza.",
+      "explanation": "Mirad los anuncios del escaparate de una inmobiliaria y elegid la casa que compraríais si fuerais ricos."
     },
     {
       "id": "out-060",
       "pile": "outdoor",
       "emoji": "thinking-face",
       "title": "Vidas inventadas",
-      "description": "Desde un banco, inventamos la vida secreta de los transeúntes. Gana la más sórdida."
+      "description": "Desde un banco, inventamos la vida secreta de los transeúntes. Gana la más sórdida.",
+      "explanation": "Sentaos en un banco e inventad la vida de la gente que pasa, con su trabajo y sus secretos. Gana la historia más turbia."
     },
     {
       "id": "out-061",
       "pile": "outdoor",
       "emoji": "shallow-pan-of-food",
       "title": "Ruta de tapas",
-      "description": "Platos para compartir, en teoría. El último bocado se disputa a tenedorazos."
+      "description": "Platos para compartir, en teoría. El último bocado se disputa a tenedorazos.",
+      "explanation": "Pedid varios platitos para compartir en uno o dos bares de tapas. El último bocado, a negociarlo."
     },
     {
       "id": "out-062",
       "pile": "outdoor",
       "emoji": "fork-and-knife-with-plate",
       "title": "Alta cocina",
-      "description": "Sacamos toda la artillería y el vocabulario esnob. Saboreamos antes de fundirnos los ahorros."
+      "description": "Sacamos toda la artillería y el vocabulario esnob. Saboreamos antes de fundirnos los ahorros.",
+      "explanation": "Reservad en un buen restaurante, a mediodía si la cena es muy cara, poneos guapos y disfrutad."
     },
     {
       "id": "out-063",
       "pile": "outdoor",
       "emoji": "oyster",
       "title": "Ostras y vino blanco",
-      "description": "Comprobamos la leyenda afrodisíaca con seriedad sospechosa. Sabor a mar y sexy."
+      "description": "Comprobamos la leyenda afrodisíaca con seriedad sospechosa. Sabor a mar y sexy.",
+      "explanation": "Compartid un plato de ostras y una copa de vino blanco. Dicen que las ostras dan ganas de acercarse, comprobadlo."
     },
     {
       "id": "out-065",
       "pile": "outdoor",
       "emoji": "shortcake",
       "title": "Carnicería pastelera",
-      "description": "Destrozar una tarta compleja con cucharilla. El pastelero se sentiría ofendido."
+      "description": "Destrozar una tarta compleja con cucharilla. El pastelero se sentiría ofendido.",
+      "explanation": "Daos el gusto de una tarta preciosa en una pastelería y coméosla entre los dos con cucharilla, sin ninguna delicadeza."
     },
     {
       "id": "out-066",
       "pile": "outdoor",
       "emoji": "tropical-fish",
       "title": "Padrinos del acuario",
-      "description": "Tour de peces. Cada uno inventa el mote más imbécil para cada especie."
+      "description": "Tour de peces. Cada uno inventa el mote más imbécil para cada especie.",
+      "explanation": "Visitad un acuario y poned un mote tonto a cada pez que veáis."
     },
     {
       "id": "out-067",
       "pile": "outdoor",
       "emoji": "t-shirt",
       "title": "Cambio de look cruel",
-      "description": "Elegimos para el otro el outfit más ridículo. Foto en el probador obligatoria."
+      "description": "Elegimos para el otro el outfit más ridículo. Foto en el probador obligatoria.",
+      "explanation": "En una tienda de ropa, cada uno elige para el otro el conjunto más ridículo. Ponéoslo y haceos una foto en el probador."
     },
     {
       "id": "out-068",
       "pile": "outdoor",
       "emoji": "water-pistol",
       "title": "Láser tag",
-      "description": "Combate a muerte contra desconocidos. Tocarnos por accidente es castigo inmediato."
+      "description": "Combate a muerte contra desconocidos. Tocarnos por accidente es castigo inmediato.",
+      "explanation": "Jugad una partida de láser en el mismo equipo. Quien le dé al otro por error recibe un pequeño castigo."
     },
     {
       "id": "out-069",
       "pile": "outdoor",
       "emoji": "person-rowing-boat",
       "title": "Hidropedal sincronizado",
-      "description": "Pedalear a dúo sin coordinación. El único riesgo real es la humillación pública."
+      "description": "Pedalear a dúo sin coordinación. El único riesgo real es la humillación pública.",
+      "explanation": "Alquilad un patín a pedales e intentad ir en línea recta pedaleando juntos."
     },
     {
       "id": "out-070",
       "pile": "outdoor",
       "emoji": "flag-in-hole",
       "title": "Mini-golf cojo",
-      "description": "Putt aleatorio. Mala fe obligatoria, trampa permitida si nos reímos juntos."
+      "description": "Putt aleatorio. Mala fe obligatoria, trampa permitida si nos reímos juntos.",
+      "explanation": "Jugad una partida de minigolf. Podéis hacer trampas, siempre que el otro se ría."
     },
     {
       "id": "out-071",
       "pile": "outdoor",
       "emoji": "shopping-bags",
       "title": "Mercadillo estratégico",
-      "description": "Cada hallazgo se defiende ante el otro. El menos convincente vuelve con las manos vacías."
+      "description": "Cada hallazgo se defiende ante el otro. El menos convincente vuelve con las manos vacías.",
+      "explanation": "Id a un mercadillo. Para comprar algo hay que convencer al otro de que es imprescindible. Sin su visto bueno, se queda allí."
     },
     {
       "id": "out-072",
       "pile": "outdoor",
       "emoji": "world-map",
       "title": "Turistas perdidos",
-      "description": "Visitamos nuestra ciudad como turistas, con mal acento. Bonus por preguntar el camino."
+      "description": "Visitamos nuestra ciudad como turistas, con mal acento. Bonus por preguntar el camino.",
+      "explanation": "Visitad vuestra propia ciudad como si vinierais del extranjero, con un acento inventado. Preguntad el camino a alguien."
     },
     {
       "id": "out-073",
       "pile": "outdoor",
       "emoji": "racing-car",
       "title": "Velocidad y rencor",
-      "description": "Carrera de karts sin piedad. El perdedor vuelve a pie y paga el aperitivo."
+      "description": "Carrera de karts sin piedad. El perdedor vuelve a pie y paga el aperitivo.",
+      "explanation": "Echad una carrera de karts el uno contra el otro. Quien pierda invita a beber y vuelve a pie, si no está muy lejos."
     },
     {
       "id": "out-074",
       "pile": "outdoor",
       "emoji": "speedboat",
       "title": "Crucero fluvial",
-      "description": "Paseo en barco entre turistas. Saludamos a cada orilla como estrellas de gira."
+      "description": "Paseo en barco entre turistas. Saludamos a cada orilla como estrellas de gira.",
+      "explanation": "Dad un paseo en barco turístico y saludad a la gente de las orillas como si fuerais famosos."
     },
     {
       "id": "out-075",
       "pile": "outdoor",
       "emoji": "selfie",
       "title": "Influencer por un día",
-      "description": "Poses ridículas por la ciudad para 10 fotos tipo story. Cara de palo y desenfoque artístico."
+      "description": "Poses ridículas por la ciudad para 10 fotos tipo story. Cara de palo y desenfoque artístico.",
+      "explanation": "Haceos por la ciudad diez fotos en poses exageradas, como en las redes sociales, con cara muy seria."
     },
     {
       "id": "out-076",
       "pile": "outdoor",
       "emoji": "coin",
       "title": "Rumbo a cara o cruz",
-      "description": "En cada cruce decide la moneda. Los callejones sin salida cuentan como paisaje."
+      "description": "En cada cruce decide la moneda. Los callejones sin salida cuentan como paisaje.",
+      "explanation": "Salid a pasear sin rumbo. En cada cruce, lanzad una moneda para elegir entre izquierda y derecha."
     },
     {
       "id": "out-077",
       "pile": "outdoor",
       "emoji": "shushing-face",
       "title": "Risas prohibidas",
-      "description": "En la biblioteca, hacer reír al otro en silencio. La expulsión cuenta como victoria."
+      "description": "En la biblioteca, hacer reír al otro en silencio. La expulsión cuenta como victoria.",
+      "explanation": "Id a la biblioteca e intentad haceros reír con muecas o notitas, sin hacer ningún ruido."
     },
     {
       "id": "out-078",
       "pile": "outdoor",
       "emoji": "ice-skate",
       "title": "Bambi sobre hielo",
-      "description": "Pista de hielo en pareja, tobillos opcionales. El primero en caer paga el chocolate."
+      "description": "Pista de hielo en pareja, tobillos opcionales. El primero en caer paga el chocolate.",
+      "explanation": "Id a patinar sobre hielo, de la mano si hace falta. El primero que se caiga invita al chocolate caliente."
     },
     {
       "id": "out-079",
@@ -1087,7 +1237,8 @@
       "foil": true,
       "emoji": "love-hotel",
       "title": "Amantes de paso",
-      "description": "Hotel a plena luz del día y nombres falsos. Dos horas con el «No molestar» en la puerta."
+      "description": "Hotel a plena luz del día y nombres falsos. Dos horas con el «No molestar» en la puerta.",
+      "explanation": "Reservad una habitación de hotel por dos horas durante el día y jugad a ser dos desconocidos que se ven en secreto. Los nombres falsos, solo entre vosotros."
     },
     {
       "id": "out-080",
@@ -1095,7 +1246,8 @@
       "foil": false,
       "emoji": "couch-and-lamp",
       "title": "Pareja de catálogo",
-      "description": "En IKEA vivimos una vida perfecta de cinco minutos en cada habitación de exposición."
+      "description": "En IKEA vivimos una vida perfecta de cinco minutos en cada habitación de exposición.",
+      "explanation": "Id a IKEA y acomodaos unos minutos en cada ambiente de exposición, haciendo de pareja perfecta que vive allí."
     },
     {
       "id": "out-081",
@@ -1103,7 +1255,8 @@
       "foil": false,
       "emoji": "woman-dancing",
       "title": "Quién lleva a quién",
-      "description": "Clase de prueba de tango. Por fin descubrimos quién manda de verdad en esta pareja."
+      "description": "Clase de prueba de tango. Por fin descubrimos quién manda de verdad en esta pareja.",
+      "explanation": "Apuntaos a una clase de prueba de tango y descubrid quién de los dos prefiere guiar."
     },
     {
       "id": "out-082",
@@ -1111,7 +1264,8 @@
       "foil": false,
       "emoji": "lion",
       "title": "Retrato animal",
-      "description": "En el zoo, cada uno busca el animal que más se parece al otro. Hay que argumentarlo."
+      "description": "En el zoo, cada uno busca el animal que más se parece al otro. Hay que argumentarlo.",
+      "explanation": "Id al zoo y encontrad cada uno el animal que más se parece al otro. Explicad vuestra elección con argumentos."
     },
     {
       "id": "out-083",
@@ -1119,28 +1273,32 @@
       "foil": false,
       "emoji": "hot-pepper",
       "title": "Lágrimas de chile",
-      "description": "Restaurante picante, cada plato un grado más fuerte. El primero que llore paga la cuenta."
+      "description": "Restaurante picante, cada plato un grado más fuerte. El primero que llore paga la cuenta.",
+      "explanation": "Id a un restaurante conocido por su comida picante y pedid platos cada vez más fuertes. Al primero que se le salten las lágrimas, le toca pagar."
     },
     {
       "id": "out-084",
       "pile": "outdoor",
       "emoji": "ferris-wheel",
       "title": "Feria a escondidas",
-      "description": "Atracciones y algodón de azúcar mientras los niños están en el cole. Ni una palabra."
+      "description": "Atracciones y algodón de azúcar mientras los niños están en el cole. Ni una palabra.",
+      "explanation": "Id a la feria o al parque de atracciones en horario escolar, sin los niños, y guardad el secreto."
     },
     {
       "id": "out-085",
       "pile": "outdoor",
       "emoji": "telescope",
       "title": "Constelaciones propias",
-      "description": "En el planetario, cada uno bautiza una constelación con un defecto del otro."
+      "description": "En el planetario, cada uno bautiza una constelación con un defecto del otro.",
+      "explanation": "Id a una sesión del planetario. Cada uno elige un grupo de estrellas y lo rebautiza con un pequeño defecto del otro."
     },
     {
       "id": "out-086",
       "pile": "outdoor",
       "emoji": "bird",
       "title": "Pajareros de domingo",
-      "description": "Paseo por el parque. Cada uno bautiza los pájaros con el compañero de trabajo que le recuerdan."
+      "description": "Paseo por el parque. Cada uno bautiza los pájaros con el compañero de trabajo que le recuerdan.",
+      "explanation": "Pasead por un parque y poned a cada pájaro el nombre de un compañero de trabajo que se le parezca. Explicad por qué."
     }
   ]
 }

@@ -45,6 +45,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
@@ -78,6 +79,7 @@ import com.qiaeru.couplecards.ui.card.CardBack
 import com.qiaeru.couplecards.ui.card.CardFront
 import com.qiaeru.couplecards.ui.common.AppIcon
 import com.qiaeru.couplecards.ui.common.HeightClass
+import com.qiaeru.couplecards.ui.common.Sheet
 import com.qiaeru.couplecards.ui.common.heightClass
 import com.qiaeru.couplecards.ui.common.isShortLandscape
 import com.qiaeru.couplecards.ui.feedback.EaseInOut
@@ -193,6 +195,7 @@ internal fun CardStage(
   var ry by remember { mutableFloatStateOf(0f) }
   var skipLabel by remember { mutableFloatStateOf(0f) }
   var playLabel by remember { mutableFloatStateOf(0f) }
+  var explaining by rememberSaveable(card.id) { mutableStateOf(false) }
   var exitAlpha by remember { mutableFloatStateOf(1f) }
   var dragging by remember { mutableStateOf(false) }
   var returnJob by remember { mutableStateOf<Job?>(null) }
@@ -481,7 +484,8 @@ internal fun CardStage(
             // A preview shows a card, it does not draw one.
             announce = revealed && swipeEnabled,
             tilt = { Offset(ry / TILT_MAX, -rx / TILT_MAX) },
-            corner = corner
+            corner = corner,
+            onExplain = if (text.explanation.isEmpty()) null else ({ if (revealed) explaining = true })
           )
         }
       }
@@ -497,8 +501,8 @@ internal fun CardStage(
         SwipeLabel(
           text = stringResource(R.string.draw_action_play),
           icon = R.drawable.ic_check,
-          container = pile.accent,
-          content = pile.onAccent,
+          container = pile.onContainer,
+          content = pile.container,
           progress = { playLabel },
           modifier = Modifier.align(Alignment.Center)
         )
@@ -560,9 +564,27 @@ internal fun CardStage(
       currentOnGone(exit)
     }
 
+    if (explaining) ExplanationSheet(text, onDismiss = { explaining = false })
+
     val smokeColors = listOf(scheme.surfaceContainerLowest, lerp(pile.container, scheme.surfaceContainerLowest, 0.5f))
     Canvas(Modifier.fillMaxSize().then(frameRate)) {
       with(confetti) { draw(if (smoke) smokeColors else confettiColors) }
+    }
+  }
+}
+
+/** What the card asks for, without the jokes. */
+@Composable
+private fun ExplanationSheet(text: ResolvedText, onDismiss: () -> Unit) {
+  val type = MaterialTheme.typography
+  val scheme = MaterialTheme.colorScheme
+  Sheet(text.title, onDismiss) {
+    Column(Modifier.padding(horizontal = 8.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+      Text(text.description, style = type.bodyLarge, color = scheme.onSurfaceVariant)
+      Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text(stringResource(R.string.draw_explanation), style = type.titleMediumEmphasized, color = scheme.primary)
+        Text(text.explanation, style = type.bodyLarge)
+      }
     }
   }
 }
@@ -577,6 +599,7 @@ private fun SwipeLabel(
   progress: () -> Float,
   modifier: Modifier
 ) {
+  val shape = MaterialShapes.Cookie9Sided.toShape()
   Column(
     modifier = modifier
       .graphicsLayer {
@@ -585,8 +608,12 @@ private fun SwipeLabel(
         scaleX = 0.5f + 0.5f * p
         scaleY = 0.5f + 0.5f * p
       }
-      .size(168.dp)
-      .clip(MaterialShapes.Cookie9Sided.toShape())
+      .size(180.dp)
+      .clip(shape)
+      // Sets the badge apart from the card, whose shape can have the same color.
+      .background(MaterialTheme.colorScheme.surfaceContainerLowest)
+      .padding(6.dp)
+      .clip(shape)
       .background(container)
       .padding(28.dp)
       // The buttons below say the same.
@@ -600,7 +627,8 @@ private fun SwipeLabel(
 }
 
 /**
- * Tilts the card with the phone: the first reading is the rest position, and
+ * Tilts the card against the phone, as if it stayed in place while the phone
+ * turns around it: the first reading is the rest position, and
  * the angle away from it (clamped to 22 degrees) maps to at most 14 degrees
  * of tilt.
  */
@@ -622,7 +650,7 @@ private fun GyroTilt(enabled: Boolean, onTilt: (rx: Float, ry: Float) -> Unit) {
     var smoothX = 0f
     var smoothY = 0f
     fun tilt(radians: Float) =
-      Math.toDegrees(radians.toDouble()).toFloat().coerceIn(-ORIENTATION_CLAMP, ORIENTATION_CLAMP) / ORIENTATION_CLAMP * TILT_MAX
+      -Math.toDegrees(radians.toDouble()).toFloat().coerceIn(-ORIENTATION_CLAMP, ORIENTATION_CLAMP) / ORIENTATION_CLAMP * TILT_MAX
     val listener = object : SensorEventListener {
       override fun onSensorChanged(event: SensorEvent) {
         SensorManager.getRotationMatrixFromVector(matrix, event.values)

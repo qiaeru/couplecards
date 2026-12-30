@@ -75,10 +75,10 @@ F-Droid builds the app itself from a recipe in [fdroiddata](https://gitlab.com/f
 
 ### Google Play
 
-Google Play takes an app bundle, built without the Ko-fi link because its payments policy forbids links to other ways to pay:
+Google Play takes an app bundle, built from the same code as the APK:
 
 ```sh
-./gradlew bundleRelease -Pcouplecards.play
+./gradlew bundleRelease
 ```
 
 The file is `app/build/outputs/bundle/release/app-release.aab`. Upload it in Play Console and never attach it to a GitHub Release, which must hold one APK. Before the first open test or production release, give Play App Signing a copy of the key above instead of letting Google create one, so that an install from Play and one from GitHub update each other.

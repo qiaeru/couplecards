@@ -12,8 +12,9 @@ enum class Pile {
   OUTDOOR
 }
 
+/** [explanation] says plainly what the [description] jokes about. */
 @Serializable
-data class CardText(val title: String, val description: String)
+data class CardText(val title: String, val description: String, val explanation: String = "")
 
 data class Card(
   val id: String,
@@ -26,19 +27,13 @@ data class Card(
 val SUPPORTED_LOCALES = listOf("fr", "en", "de", "it", "es")
 const val FALLBACK_LOCALE = "en"
 
-data class ResolvedText(val title: String, val description: String, val locale: String)
+data class ResolvedText(val title: String, val description: String, val locale: String, val explanation: String = "")
 
 fun Card.textFor(locale: String): ResolvedText {
-  translations[locale]?.let { return ResolvedText(it.title, it.description, locale) }
-  translations[FALLBACK_LOCALE]?.let {
-    return ResolvedText(it.title, it.description, FALLBACK_LOCALE)
-  }
-  val firstLocale = SUPPORTED_LOCALES.firstOrNull { translations.containsKey(it) }
-  if (firstLocale != null) {
-    val text = translations.getValue(firstLocale)
-    return ResolvedText(text.title, text.description, firstLocale)
-  }
-  return ResolvedText("", "", locale)
+  val found = (listOf(locale, FALLBACK_LOCALE) + SUPPORTED_LOCALES).firstOrNull { translations.containsKey(it) }
+    ?: return ResolvedText("", "", locale)
+  val text = translations.getValue(found)
+  return ResolvedText(text.title, text.description, found, text.explanation)
 }
 
 fun Card.emojiOrDefault(): String = emoji ?: when (pile) {

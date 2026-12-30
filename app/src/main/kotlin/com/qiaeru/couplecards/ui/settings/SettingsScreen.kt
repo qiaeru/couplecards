@@ -37,9 +37,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.SegmentedListItem
-import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
@@ -47,7 +45,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.ToggleButton
 import androidx.compose.material3.ToggleButtonDefaults
-import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -60,7 +57,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.booleanResource
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -82,6 +78,7 @@ import com.qiaeru.couplecards.sync.PartnerSync
 import com.qiaeru.couplecards.sync.SyncStatus
 import com.qiaeru.couplecards.ui.GameViewModel
 import com.qiaeru.couplecards.ui.common.AppIcon
+import com.qiaeru.couplecards.ui.common.Sheet
 import com.qiaeru.couplecards.ui.common.TabScreen
 import com.qiaeru.couplecards.ui.common.TabTitle
 import com.qiaeru.couplecards.ui.common.cardLanguage
@@ -101,7 +98,6 @@ private val LICENSES = listOf(
 
 private const val SOURCE_CODE_URL = "https://github.com/qiaeru/couplecards"
 private const val PRIVACY_URL = "$SOURCE_CODE_URL/blob/main/PRIVACY.md"
-private const val SUPPORT_URL = "https://ko-fi.com/qiaeru"
 
 @Composable
 fun SettingsScreen(
@@ -167,19 +163,9 @@ fun SettingsScreen(
         ActionRow(first + 1, first + 2, R.drawable.ic_delete, stringResource(R.string.settings_resetData), null, { showResetDialog = true }, danger = true)
       }
       Section(stringResource(R.string.settings_about)) {
-        // Google Play forbids links to other ways to pay: its build has no such row.
-        val support = booleanResource(R.bool.support_link)
-        val first = if (support) 1 else 0
-        val count = first + 3
-        if (support) {
-          ActionRow(
-            0, count, R.drawable.ic_support, stringResource(R.string.settings_support), stringResource(R.string.settings_support_hint),
-            { context.openPage(SUPPORT_URL) }
-          )
-        }
-        ActionRow(first, count, R.drawable.ic_privacy, stringResource(R.string.settings_privacy), null, { context.openPage(PRIVACY_URL) })
-        ActionRow(first + 1, count, R.drawable.ic_github, stringResource(R.string.settings_sourceCode), null, { context.openPage(SOURCE_CODE_URL) })
-        ActionRow(first + 2, count, R.drawable.ic_license, stringResource(R.string.settings_licenses), null, { showLicensesDialog = true })
+        ActionRow(0, 3, R.drawable.ic_privacy, stringResource(R.string.settings_privacy), null, { context.openPage(PRIVACY_URL) })
+        ActionRow(1, 3, R.drawable.ic_github, stringResource(R.string.settings_sourceCode), null, { context.openPage(SOURCE_CODE_URL) })
+        ActionRow(2, 3, R.drawable.ic_license, stringResource(R.string.settings_licenses), null, { showLicensesDialog = true })
       }
     }
   }
@@ -420,21 +406,6 @@ private fun paletteLabel(palette: PaletteChoice): String = stringResource(
     PaletteChoice.DYNAMIC -> R.string.settings_palette_dynamic
   }
 )
-
-@Composable
-internal fun Sheet(title: String, onDismiss: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
-  val state = rememberBottomSheetState(SheetValue.Hidden, enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded))
-  ModalBottomSheet(onDismissRequest = onDismiss, sheetState = state) {
-    Column(Modifier.verticalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, bottom = 24.dp)) {
-      Text(
-        text = title,
-        modifier = Modifier.padding(start = 8.dp, bottom = 16.dp).semantics { heading() },
-        style = MaterialTheme.typography.headlineMediumEmphasized
-      )
-      Column(verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap), content = content)
-    }
-  }
-}
 
 @Composable
 private fun LanguageSheet(onDismiss: () -> Unit) {

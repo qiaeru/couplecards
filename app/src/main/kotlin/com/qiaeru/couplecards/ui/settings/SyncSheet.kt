@@ -62,6 +62,7 @@ import com.qiaeru.couplecards.sync.SyncStatus
 import com.qiaeru.couplecards.ui.card.EmojiImage
 import com.qiaeru.couplecards.ui.common.AppIcon
 import com.qiaeru.couplecards.ui.common.BigButton
+import com.qiaeru.couplecards.ui.common.Sheet
 import com.qiaeru.couplecards.ui.feedback.LocalReducedMotion
 import com.qiaeru.couplecards.ui.theme.drawShape
 import com.qiaeru.couplecards.ui.theme.unitPath

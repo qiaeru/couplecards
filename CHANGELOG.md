@@ -6,6 +6,23 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 
 ## [Unreleased]
 
+### Added
+
+- Every card has a small "?" button that says in plain words what to do, for when the joke gets in the way.
+
+### Changed
+
+- The card leans against the movement of the phone, as if you were looking at it through a window, instead of following it.
+
+### Removed
+
+- The Ko-fi link in Settings, so that the app is the same on every store. The README still has it.
+
+### Fixed
+
+- In the History, a restored card leaves the Banned filter and its count. The draw itself stays listed, marked as restored.
+- The "Play" badge stands out from the card during a swipe, in every palette.
+
 ## [1.1.0] - 2026-12-30
 
 ### Added
