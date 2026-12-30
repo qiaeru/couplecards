@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- The cards and the visuals are now under Creative Commons BY-NC-ND 4.0, and the Couplecards name and logo are reserved. The code stays under the GPL, and versions up to 1.2.0 keep their license.
+
 ### Fixed
 
 - Home no longer flashes behind the celebration of a card you play.

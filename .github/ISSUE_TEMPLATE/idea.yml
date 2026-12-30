@@ -6,6 +6,6 @@ body:
     id: idea
     attributes:
       label: Your idea
-      description: For a card, give the activity, and say whether it is for home or outdoors.
+      description: For a card, give the activity, and say whether it is for home or outdoors. By suggesting one, you confirm that it is your own idea and let Couplecards publish, adapt and relicense it for free.
     validations:
       required: true

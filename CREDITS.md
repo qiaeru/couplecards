@@ -1,6 +1,6 @@
 # Credits
 
-Couplecards is released under the [GNU General Public License, version 3 or later](./LICENSE), its cards included. Every third-party asset and library it ships is open source. The full license texts of the app, its font and its emoji ship inside the app, in `app/src/main/assets/licenses/`.
+The code of Couplecards is under the [GNU General Public License, version 3 or later](./LICENSE), its cards and visuals under Creative Commons BY-NC-ND 4.0; see [LICENSING.md](./LICENSING.md). Every third-party asset and library it ships is open source. The full license texts of the app, its cards, its font and its emoji ship inside the app, in `app/src/main/assets/licenses/`.
 
 ## Font
 

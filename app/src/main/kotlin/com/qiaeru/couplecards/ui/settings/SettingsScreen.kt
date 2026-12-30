@@ -89,7 +89,7 @@ import com.qiaeru.couplecards.ui.theme.supportsDynamicColor
 
 // License names are proper nouns, not translated wording, so they live in code.
 private val LICENSES = listOf(
-  "Couplecards: GNU General Public License 3.0 or later",
+  "Couplecards: GNU General Public License 3.0 or later (code), Creative Commons BY-NC-ND 4.0 (cards and visuals)",
   "Fluent UI Emoji (Microsoft): MIT License",
   "Google Sans Flex (The Google Sans Flex Authors): SIL Open Font License 1.1",
   "AndroidX and Jetpack Compose (Google): Apache License 2.0",
