@@ -46,7 +46,7 @@ Unit tests mirror that layout in `app/src/test/`.
 
 ## The deck
 
-The cards live in `app/src/main/assets/cards/`, one JSON file per language. A card has the same `id`, `pile`, `foil`, `emoji` and position in all five files; only its `title` and `description` change. Never reuse or rename the `id` of a published card, since bans and history refer to it.
+The cards live in `app/src/main/assets/cards/`, one JSON file per language. A card has the same `id`, `pile`, `foil`, `emoji` and position in all five files; only its `title`, `description` and `explanation` change. The `explanation` is what the "?" button shows: what to do and how it ends, in one to three plain sentences and at most 180 characters. Never reuse or rename the `id` of a published card, since bans and history refer to it.
 
 A card's `emoji` names an image in `app/src/main/assets/emoji/`. To add one, give its name in [Fluent UI Emoji](https://github.com/microsoft/fluentui-emoji/tree/main/assets) to:
 
@@ -58,11 +58,13 @@ The script needs `curl` and ImageMagick built with librsvg. When a card stops us
 
 ## Translations
 
-Interface strings live in `app/src/main/res/values*/strings.xml`: English in `values/`, the others in `values-fr/`, `values-de/`, `values-it/` and `values-es/`. French is the reference wording, and every string must exist in all five files. The store listings in `fastlane/metadata/android/` follow the same five languages.
+Interface strings live in `app/src/main/res/values*/strings.xml`: English in `values/`, the others in `values-fr/`, `values-de/`, `values-it/` and `values-es/`. French is the reference wording, and every string must exist in all five files. The store listings in `fastlane/metadata/android/` follow the same five languages; [docs/store-listing.md](./docs/store-listing.md) describes them.
 
 ## License
 
-Couplecards is under the [GNU General Public License, version 3 or later](./LICENSE), and so is what you contribute to it.
+The code is under the [GNU General Public License, version 3 or later](./LICENSE), and so is the code you contribute.
+
+The cards and the visuals are under Creative Commons BY-NC-ND 4.0 (see [LICENSING.md](./LICENSING.md)). When you contribute or suggest a card, a translation of one or an image, you confirm that it is your own work, and you let Qiaeru publish, adapt and relicense it as part of Couplecards, for free and for good.
 
 ## Commits
 

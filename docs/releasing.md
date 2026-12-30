@@ -61,17 +61,11 @@ Because of this, F-Droid can publish the APK signed with this key instead of sig
 
 ## Store listings
 
-The store texts and images live in `fastlane/metadata/android/`, one folder per locale (`en-US`, `fr-FR`, `de-DE`, `it-IT`, `es-ES`). Both F-Droid and IzzyOnDroid read that layout from the repository.
-
-- `title.txt`, `short_description.txt` (80 characters at most) and `full_description.txt`.
-- `images/icon.png` (512 by 512), `images/featureGraphic.png` (1024 by 500) and `images/phoneScreenshots/`, in `en-US` only; the other languages fall back to it.
-- `changelogs/<versionCode>.txt`, one per release.
-
-The descriptions say that the rare cards are cheekier and that the app is meant for adults. Declare the same in each store's content rating.
+The store texts and images live in `fastlane/metadata/android/`, one folder per locale (`en-US`, `fr-FR`, `de-DE`, `it-IT`, `es-ES`). Both F-Droid and IzzyOnDroid read that layout from the repository. [store-listing.md](./store-listing.md) lists every file, what each image shows, and the texts to paste in Play Console.
 
 IzzyOnDroid takes apps that publish APKs on GitHub. Ask for inclusion by opening an issue on its [data repository](https://gitlab.com/IzzyOnDroid/repo), with the link to this repository and a mention of the rare cards. After that, new Releases are picked up on their own.
 
-F-Droid builds the app itself from a recipe in [fdroiddata](https://gitlab.com/fdroid/fdroiddata). The recipe points to this repository, builds each tag, and lists the certificate above under `AllowedAPKSigningKeys` so F-Droid ships the developer-signed APK once its own build matches it.
+F-Droid builds the app itself from a recipe in [fdroiddata](https://gitlab.com/fdroid/fdroiddata). The recipe points to this repository, builds each tag, and lists the certificate above under `AllowedAPKSigningKeys` so F-Droid ships the developer-signed APK once its own build matches it. It also declares the `NonFreeAssets` anti-feature, because of the license of the cards: see [LICENSING.md](../LICENSING.md).
 
 ### Google Play
 

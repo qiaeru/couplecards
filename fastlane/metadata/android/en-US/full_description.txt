@@ -1,13 +1,21 @@
-Couplecards is a deck of activity cards for couples who want to break the routine. Pick a pile, draw a card, and do what it says, or put it back.
+“What do you want to do tonight?” “I don't know, what do you want to do?” That's why Couplecards exists. Draw a card, do what it says, and please don't write to us with the details.
 
-The deck has two piles: "Home" for things to do at home, "Outdoor" for things to do outside. Each card springs out, shakes and flips over to reveal its activity. Some cards are rare: they're spicier, come up less often, and shimmer when they're revealed.
+There are two piles. “Home” is for when the kids are finally asleep, “Outdoor” is for proving you still own shoes. The card springs out, shakes, flips over, and you're out of excuses.
 
-Once a card is revealed, play it, or skip it to draw another one. A swipe does the same: right to play, left to skip. If a card isn't for you, ban it with the button in its corner. Banned cards can be restored at any time.
+158 cards, all written in bad faith: adopt a plant and bet on its date of death, dance between the coffee table and the couch and count the bruises, fight over a spin cycle.
 
-The Collection keeps every card you've found, and the History lists each draw with what you decided.
+Some cards are rare. They're cheekier than the others, they like to keep you waiting, and they shimmer when they finally show up. They hint and never show a thing. Your imagination can do the rest.
 
-Share one phone, or sync two over Bluetooth: the cards you find, your history and your bans then stay the same on both. There's no account to create and nothing to sign in to. The app has no internet permission: no analytics, no ads, no tracking. Your history stays on your phones. If you use Android backup, it is included only when that backup is encrypted.
+Tempted? Swipe right to play. Sudden headache? Swipe left, and another card takes over without holding a grudge. Really not your thing? Ban it. You can always call it back on a weak evening.
 
-Available in French, English, German, Italian and Spanish.
+Missed the joke? The “?” button spells it out.
 
-Note: the rare cards are a little cheekier than the others. The app is meant for adults.
+The Collection keeps what you've found. The History keeps the evidence: what you played, and what you dodged.
+
+One phone is enough. If you have two, sync them over Bluetooth: the cards you find, your history and your bans stay the same on both. No banning a card behind anyone's back.
+
+What happens between you stays between you. No account, no ads, no tracking: the app doesn't even have permission to use the internet. Your history stays on your phones, and joins an Android backup only if that backup is encrypted.
+
+Available in English, French, German, Italian and Spanish.
+
+Note: the app is meant for adults, or at least for people old enough to be.

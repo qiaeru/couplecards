@@ -1,13 +1,21 @@
-Couplecards est un jeu de cartes d'activités pour les couples qui veulent sortir de la routine. Choisissez une pioche, tirez une carte et faites ce qu'elle propose, ou remettez-la.
+« On fait quoi ce soir ? » « Je sais pas, et toi ? » Voilà, c'est pour ça que Couplecards existe. Tirez une carte, faites ce qu'elle dit, et ne nous écrivez pas pour les détails.
 
-Le jeu compte deux pioches : « Domicile » pour les activités à faire chez soi, « Extérieur » pour celles à faire dehors. Chaque carte surgit, tremble et se retourne pour révéler son activité. Certaines cartes sont rares : plus coquines et tirées moins souvent, elles brillent à la révélation.
+Deux pioches. « Domicile » pour quand les enfants dorment enfin, « Extérieur » pour prouver que vous possédez encore des chaussures. La carte surgit, tremble, se retourne, et vous n'avez plus d'excuse.
 
-Une fois la carte révélée, jouez-la, ou passez-la pour en tirer une autre. Un glissement fait la même chose : à droite pour jouer, à gauche pour passer. Si une carte ne vous plaît pas, bannissez-la avec le bouton dans son coin. Une carte bannie se restaure à tout moment.
+158 cartes, écrites avec beaucoup de mauvaise foi : adopter une plante et parier sur sa date de décès, danser entre la table basse et le canapé en comptant les bleus, se disputer un cycle d'essorage.
 
-La Collection garde toutes les cartes découvertes, et l'Historique liste chaque tirage avec votre choix.
+Certaines cartes sont rares. Plus coquines que les autres, elles se font désirer et brillent quand elles daignent se montrer. Elles suggèrent, elles ne montrent rien : votre imagination fera le reste.
 
-Partagez un seul téléphone, ou synchronisez-en deux par Bluetooth : les cartes découvertes, l'historique et les cartes bannies restent alors les mêmes sur les deux. Pas de compte à créer, rien à quoi se connecter. L'application n'a pas l'autorisation d'accéder à Internet : ni statistiques, ni publicité, ni pistage. Votre historique reste sur vos téléphones. Si vous utilisez la sauvegarde Android, il n'y figure que si elle est chiffrée.
+Ça vous tente ? Glissez à droite pour jouer. Migraine soudaine ? Glissez à gauche, une autre carte prend sa place sans se vexer. Vraiment pas votre truc ? Bannissez-la. Vous pourrez toujours la rappeler un soir de faiblesse.
+
+Pas compris la blague ? Le bouton « ? » vous fait un dessin.
+
+La Collection garde vos trouvailles, l'Historique garde les preuves : ce que vous avez joué, et ce que vous avez esquivé.
+
+Un seul téléphone suffit. Avec deux, synchronisez-les en Bluetooth : cartes découvertes, historique et cartes bannies restent les mêmes des deux côtés. Impossible de bannir une carte en douce.
+
+Ce qui se passe entre vous reste entre vous. Pas de compte, pas de publicité, pas de pistage : l'application n'a même pas l'autorisation d'accéder à Internet. Votre historique reste sur vos téléphones, et n'entre dans la sauvegarde Android que si elle est chiffrée.
 
 Disponible en français, anglais, allemand, italien et espagnol.
 
-À savoir : les cartes rares sont un peu plus taquines que les autres. L'application s'adresse aux adultes.
+À savoir : l'application s'adresse aux adultes, ou à des gens qui en ont au moins l'âge.

@@ -1,13 +1,21 @@
-Couplecards es una baraja de cartas de actividades para parejas que quieren salir de la rutina. Elegid un montón, sacad una carta y haced lo que propone, o devolvedla.
+«¿Qué hacemos esta noche?» «No sé, ¿y tú?» Por eso existe Couplecards. Sacad una carta, haced lo que dice y, por favor, guardaos los detalles.
 
-La baraja tiene dos montones: «Casa» para actividades en casa y «Fuera» para actividades al aire libre. Cada carta salta, tiembla y se da la vuelta para revelar su actividad. Algunas cartas son raras: más picantes y menos frecuentes, brillan al revelarse.
+Hay dos montones. «Casa» para cuando los niños por fin duermen, «Fuera» para demostrar que aún tenéis zapatos. La carta salta, tiembla, se da la vuelta y se acabaron las excusas.
 
-Una vez revelada la carta, jugadla, o pasadla para robar otra. También podéis deslizarla: a la derecha para jugarla, a la izquierda para pasarla. Si una carta no va con vosotros, vetadla con el botón de su esquina. Las cartas vetadas se pueden recuperar en cualquier momento.
+158 cartas escritas con muy mala fe: adoptar una planta y apostar la fecha de su muerte, bailar entre la mesita y el sofá contando los moratones, pelearse por un centrifugado.
 
-La Colección guarda todas las cartas descubiertas y el Historial muestra cada carta sacada con lo que decidisteis.
+Algunas cartas son raras. Más pícaras que las demás, se hacen de rogar y brillan cuando se dignan a aparecer. Insinúan y no enseñan nada: del resto se encarga vuestra imaginación.
 
-Compartid un solo móvil o sincronizad dos por Bluetooth: las cartas descubiertas, el historial y las cartas vetadas serán iguales en ambos. Sin cuenta que crear ni inicio de sesión. La app no tiene permiso para acceder a Internet: sin estadísticas, sin publicidad, sin rastreo. Vuestro historial se queda en vuestros móviles. Si usáis la copia de seguridad de Android, solo se incluye cuando la copia está cifrada.
+¿Os tienta? Deslizad a la derecha para jugarla. ¿Jaqueca repentina? Deslizad a la izquierda y otra carta ocupa su lugar sin ofenderse. ¿De verdad no es lo vuestro? Vetadla. Siempre podréis recuperarla en una noche de debilidad.
 
-Disponible en francés, inglés, alemán, italiano y español.
+¿No pilláis el chiste? El botón «?» os hace un croquis.
 
-Aviso: las cartas raras son un poco más pícaras que las demás. La app está pensada para adultos.
+La Colección guarda vuestros hallazgos y el Historial guarda las pruebas: lo que habéis jugado y lo que habéis esquivado.
+
+Con un móvil basta. Si tenéis dos, sincronizadlos por Bluetooth: las cartas descubiertas, el historial y las cartas vetadas serán iguales en ambos. Imposible vetar una carta a escondidas.
+
+Lo que pasa entre vosotros se queda entre vosotros. Sin cuenta, sin anuncios, sin rastreo: la app ni siquiera tiene permiso para acceder a Internet. Vuestro historial se queda en vuestros móviles y solo entra en la copia de seguridad de Android si está cifrada.
+
+Disponible en español, inglés, francés, alemán e italiano.
+
+Aviso: la app está pensada para adultos, o al menos para gente con edad de serlo.
