@@ -64,7 +64,7 @@
       "emoji": "bathtub",
       "title": "Sardinas en aceite",
       "description": "Baño compartido con rodilla en la espalda y jabón en el ojo. Incómodo pero rico.",
-      "explanation": "Daos un baño juntos, aunque la bañera sea pequeña para dos. Si no hay bañera, vale una ducha a medias."
+      "explanation": "Daos un baño juntos, aunque la bañera sea pequeña para dos. Si no hay bañera, una ducha para dos también vale."
     },
     {
       "id": "home-009",
@@ -114,7 +114,7 @@
       "emoji": "game-die",
       "title": "Probabilidad textil",
       "description": "Los dados deciden quién pierde un calcetín o el jersey. Las mates nunca engancharon tanto.",
-      "explanation": "Tirad los dados por turnos. La puntuación más baja se quita una prenda, y se para en cuanto uno de los dos quiera."
+      "explanation": "Tirad los dados por turnos. Quien saque menos se quita una prenda, y se para en cuanto uno de los dos quiera."
     },
     {
       "id": "home-015",
@@ -246,7 +246,7 @@
       "emoji": "lipstick",
       "title": "Tatuajes efímeros",
       "description": "Tu espalda es mi lienzo. Dibujo mis deseos con pintalabios y te toca adivinarlos.",
-      "explanation": "Uno dibuja o escribe un deseo con pintalabios en la espalda del otro, que debe adivinarlo por el tacto. Luego se cambia."
+      "explanation": "Uno dibuja o escribe un deseo con pintalabios en la espalda del otro, que debe adivinarlo por el tacto. Luego cambiáis los papeles."
     },
     {
       "id": "home-034",
@@ -298,7 +298,7 @@
       "foil": true,
       "emoji": "crown",
       "title": "Devoción exclusiva",
-      "description": "Esta noche mis deseos pueden esperar. Mi única misión es hacerte ver las estrellas.",
+      "description": "Esta noche mis deseos pueden esperar. Mi única misión es hacerte tocar el cielo.",
       "explanation": "Esta noche uno se ocupa por completo del otro y sigue sus deseos de ternura. La próxima vez será al revés."
     },
     {
@@ -390,7 +390,7 @@
       "pile": "home",
       "emoji": "hamburger",
       "title": "Crítica de grasa",
-      "description": "Reseñemos un fast-food a domicilio como un Michelin. Hay que hablar del colesterol con pompa.",
+      "description": "Reseñemos un fast food como si tuviera tres estrellas. Hay que hablar del colesterol con pompa.",
       "explanation": "Pedid comida rápida a domicilio y comentad cada bocado como críticos gastronómicos, con palabras muy pretenciosas."
     },
     {
@@ -478,7 +478,7 @@
       "pile": "home",
       "emoji": "microphone",
       "title": "Karaoke de salón",
-      "description": "Micro improvisado en YouTube. El más desafinado paga la ronda de agua.",
+      "description": "Un cepillo como micro y YouTube como orquesta. El más desafinado paga la ronda de agua.",
       "explanation": "Buscad versiones de karaoke en YouTube y cantad por turnos. Quien desafine más va a por las bebidas."
     },
     {
@@ -611,7 +611,7 @@
       "foil": true,
       "emoji": "stopwatch",
       "title": "Contrarreloj",
-      "description": "Diez minutos solo para nosotros, antes de que cruja el monitor de bebé. Eficiencia obligatoria.",
+      "description": "Diez minutos solo para nosotros, antes de que suene el vigilabebés. Eficiencia obligatoria.",
       "explanation": "Poned un temporizador de diez minutos, dejadlo todo y disfrutad el uno del otro, con besos y mimos, antes de que os interrumpan."
     },
     {
@@ -804,7 +804,7 @@
       "id": "out-019",
       "pile": "outdoor",
       "emoji": "bicycle",
-      "title": "Tour de France",
+      "title": "Tour de Francia",
       "description": "Bici por la ciudad. Esquivamos los buses, vamos a por la terraza más soleada.",
       "explanation": "Dad un paseo en bici por la ciudad hasta encontrar la terraza más soleada y parad a tomar algo."
     },
@@ -1163,7 +1163,7 @@
       "id": "out-070",
       "pile": "outdoor",
       "emoji": "flag-in-hole",
-      "title": "Mini-golf cojo",
+      "title": "Minigolf cojo",
       "description": "Putt aleatorio. Mala fe obligatoria, trampa permitida si nos reímos juntos.",
       "explanation": "Jugad una partida de minigolf. Podéis hacer trampas, siempre que el otro se ría."
     },
@@ -1297,7 +1297,7 @@
       "pile": "outdoor",
       "emoji": "bird",
       "title": "Pajareros de domingo",
-      "description": "Paseo por el parque. Cada uno bautiza los pájaros con el compañero de trabajo que le recuerdan.",
+      "description": "Paseo por el parque. Cada uno pone a los pájaros el nombre de un compañero que se les parezca.",
       "explanation": "Pasead por un parque y poned a cada pájaro el nombre de un compañero de trabajo que se le parezca. Explicad por qué."
     }
   ]

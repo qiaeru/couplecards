@@ -179,7 +179,7 @@
       "pile": "home",
       "emoji": "two-hearts",
       "title": "Honig und Klischees",
-      "description": "Kitschige Lovestory für überschwängliches Kuscheln. Tücher bereithalten (oder Eimer).",
+      "description": "Kitschige Lovestory für überschwängliches Kuscheln. Taschentücher bereithalten (oder Eimer).",
       "explanation": "Schaut euch den kitschigsten Liebesfilm an, den ihr findet, und kuschelt euch dabei aneinander."
     },
     {
@@ -246,7 +246,7 @@
       "emoji": "lipstick",
       "title": "Vergängliche Tattoos",
       "description": "Dein Rücken ist meine Leinwand. Ich male meine Wünsche mit Lippenstift, du errätst sie.",
-      "explanation": "Einer malt oder schreibt dem anderen mit Lippenstift einen Wunsch auf den Rücken, der ihn erspüren muss. Dann wird getauscht."
+      "explanation": "Einer malt oder schreibt mit Lippenstift einen Wunsch auf den Rücken des anderen, der ihn erspüren muss. Dann wird getauscht."
     },
     {
       "id": "home-034",
@@ -298,7 +298,7 @@
       "foil": true,
       "emoji": "crown",
       "title": "Ausschließliche Hingabe",
-      "description": "Heute Abend können meine Wünsche warten. Mein einziges Ziel ist, dich Sterne sehen zu lassen.",
+      "description": "Meine Wünsche können warten. Heute will ich dich nur in den siebten Himmel bringen.",
       "explanation": "Heute Abend kümmert sich einer ganz um den anderen und erfüllt dessen Wünsche nach Zärtlichkeit. Beim nächsten Mal ist es umgekehrt."
     },
     {
@@ -439,7 +439,7 @@
       "emoji": "thumbs-up",
       "title": "Daumenkampf",
       "description": "Brutal und effizient. Der Verlierer räumt ab oder leistet sofort einen Gefallen.",
-      "explanation": "Verhakt die Finger einer Hand und versucht, den Daumen des anderen drei Sekunden festzuhalten. Wer verliert, räumt den Tisch ab oder tut einen Gefallen."
+      "explanation": "Hakt die Finger ineinander und drückt den Daumen des anderen drei Sekunden lang herunter. Wer verliert, räumt den Tisch ab oder tut einen Gefallen."
     },
     {
       "id": "home-058",
@@ -493,7 +493,7 @@
       "id": "home-064",
       "pile": "home",
       "emoji": "crystal-ball",
-      "title": "Astrologie-Pleite",
+      "title": "Astrologie-Pfusch",
       "description": "Tageshoroskop andächtig vorlesen. Wir reißen jede Vorhersage gnadenlos auseinander.",
       "explanation": "Lest eure Tageshoroskope mit ernster Miene vor und beweist dann, warum jede Vorhersage falsch ist."
     },
@@ -518,7 +518,7 @@
       "pile": "home",
       "emoji": "books",
       "title": "Wikipedia-Roulette",
-      "description": "Zufällige Wikipedia-Seite. Vortrag mit der Würde einer Doktorandin.",
+      "description": "Zufällige Wikipedia-Seite. Vorgetragen mit dem heiligen Ernst einer Professorin.",
       "explanation": "Öffnet eine zufällige Wikipedia-Seite, lest sie und haltet dem anderen darüber einen Vortrag wie an der Uni. Danach ist der andere dran."
     },
     {
@@ -526,7 +526,7 @@
       "pile": "home",
       "emoji": "rolling-on-the-floor-laughing",
       "title": "Memeschlacht",
-      "description": "Drei Memes übereinander in zehn Minuten. Der Unlustigste zahlt den Morgenkaffee.",
+      "description": "Drei Memes über den anderen in zehn Minuten. Der Unlustigste zahlt den Morgenkaffee.",
       "explanation": "Beide erstellen in zehn Minuten drei lustige Bilder mit Text über den anderen, mit einer App oder Website. Wer weniger witzig ist, zahlt morgen den Kaffee."
     },
     {
@@ -542,7 +542,7 @@
       "pile": "home",
       "emoji": "clown-face",
       "title": "Schlechte Witze",
-      "description": "Jeder erzählt seine drei schlechtesten Witze. Lachen verboten, auch nicht aus Mitleid.",
+      "description": "Jeder erzählt seine drei schlechtesten Witze. Lachen verboten, auch aus Mitleid.",
       "explanation": "Erzählt euch gegenseitig eure drei schlechtesten Witze und versucht, über die des anderen nicht zu lachen."
     },
     {
@@ -749,7 +749,7 @@
       "pile": "outdoor",
       "emoji": "kitchen-knife",
       "title": "Metzger-Lehrlinge",
-      "description": "Kochkurs, lass den Finger dran. Das Ergebnis essen wir aus Stolz.",
+      "description": "Kochkurs, lass die Finger dran. Das Ergebnis essen wir aus Stolz.",
       "explanation": "Meldet euch zusammen zu einem Kochkurs an und esst, was ihr gekocht habt, auch wenn es misslingt."
     },
     {
@@ -805,7 +805,7 @@
       "pile": "outdoor",
       "emoji": "bicycle",
       "title": "Tour de France",
-      "description": "Fahrrad durch die Stadt. Bus meiden, sonnigste Terrasse jagen.",
+      "description": "Mit dem Rad durch die Stadt. Wir weichen Bussen aus und jagen die sonnigste Terrasse.",
       "explanation": "Radelt durch die Stadt, bis ihr die sonnigste Terrasse findet, und trinkt dort etwas."
     },
     {
@@ -836,7 +836,7 @@
       "id": "out-023",
       "pile": "outdoor",
       "emoji": "water-wave",
-      "title": "Welt-Reparatur",
+      "title": "Weltverbesserer",
       "description": "Spaziergang am Wasser mit großen Reden. Wir retten die Welt ohne Amt und Mandat.",
       "explanation": "Spaziert an einem Fluss, einem See oder am Meer entlang und redet darüber, was ihr an der Welt ändern würdet."
     },
@@ -878,7 +878,7 @@
       "emoji": "bikini",
       "title": "Dessous-Show",
       "description": "Ich wähle, du probierst. Die eigentliche Vorführung gibt es sowieso zu Hause.",
-      "explanation": "Geht in ein Dessousgeschäft. Einer sucht für den anderen ein oder zwei Teile aus, der sie anprobiert und behält, was ihm gefällt."
+      "explanation": "Geht in ein Dessousgeschäft. Einer sucht ein oder zwei Teile für den anderen aus. Der probiert sie an und behält, was ihm gefällt."
     },
     {
       "id": "out-031",
@@ -944,7 +944,7 @@
       "id": "out-040",
       "pile": "outdoor",
       "emoji": "books",
-      "title": "Beredter Titel",
+      "title": "Vielsagender Titel",
       "description": "Such in der Buchhandlung ein Buch, dessen Titel verrät, was du heute Abend mit mir vorhast.",
       "explanation": "Geht in eine Buchhandlung und sucht euch jeweils ein Buch aus, dessen Titel dem anderen eine freche oder lustige Botschaft schickt."
     },
@@ -1018,7 +1018,7 @@
       "id": "out-049",
       "pile": "outdoor",
       "emoji": "fork-and-knife",
-      "title": "Schicksal ergeben",
+      "title": "Dem Schicksal ergeben",
       "description": "Lass den Kellner das ganze Menü wählen. Wir nehmen das Dorschleber-Risiko in Kauf.",
       "explanation": "Schaut im Restaurant nicht in die Karte und lasst den Kellner für euch auswählen. Nennt ihm nur eure Allergien."
     },
@@ -1204,7 +1204,7 @@
       "pile": "outdoor",
       "emoji": "selfie",
       "title": "Influencer für einen Tag",
-      "description": "Lächerliche Posen in der Stadt für zehn Story-Fotos. Versteinerte Miene und Unschärfe Pflicht.",
+      "description": "Zehn lächerliche Story-Posen in der Stadt. Bedeutungsschwerer Blick und Unschärfe Pflicht.",
       "explanation": "Macht in der Stadt zehn Fotos von euch in übertriebenen Posen wie in den sozialen Medien und schaut dabei todernst."
     },
     {
@@ -1221,7 +1221,7 @@
       "emoji": "shushing-face",
       "title": "Verbotenes Kichern",
       "description": "In der Bibliothek den anderen lautlos zum Lachen bringen. Rauswurf gilt als Sieg.",
-      "explanation": "Geht in die Bibliothek und versucht, euch mit Grimassen oder Zettelchen zum Lachen zu bringen, ohne einen Laut."
+      "explanation": "Geht in die Bibliothek und versucht, einander mit Grimassen oder Zettelchen zum Lachen zu bringen, ohne einen Laut."
     },
     {
       "id": "out-078",

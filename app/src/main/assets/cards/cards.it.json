@@ -170,7 +170,7 @@
       "id": "home-021",
       "pile": "home",
       "emoji": "candle",
-      "title": "Strategia da atmosfera",
+      "title": "Strategia d'atmosfera",
       "description": "Dieci minuti per fare della camera una suite nuziale con quel che c'è in giro, Lego compresi.",
       "explanation": "Impostate un timer di dieci minuti e decorate la camera in modo romantico, solo con oggetti che avete già in casa."
     },
@@ -235,7 +235,7 @@
       "pile": "home",
       "foil": true,
       "emoji": "man-cook",
-      "title": "Divisa leggera",
+      "title": "Tenuta leggera",
       "description": "Cucinare con un grembiule e un sorriso. Meglio evitare la frittura.",
       "explanation": "Cucinate insieme vestiti leggeri sotto il grembiule, ognuno come si sente a suo agio. Evitate i piatti che schizzano."
     },
@@ -245,7 +245,7 @@
       "foil": true,
       "emoji": "lipstick",
       "title": "Tatuaggi effimeri",
-      "description": "La tua schiena è la mia tela. Disegno i miei desideri col rossetto, a te indovinarli.",
+      "description": "La tua schiena è la mia tela. Disegno i miei desideri col rossetto, sta a te indovinarli.",
       "explanation": "Uno disegna o scrive un desiderio con il rossetto sulla schiena dell'altro, che deve indovinarlo al tatto. Poi si cambia."
     },
     {
@@ -298,7 +298,7 @@
       "foil": true,
       "emoji": "crown",
       "title": "Devozione esclusiva",
-      "description": "Stasera i miei desideri possono aspettare. La mia unica missione è farti vedere le stelle.",
+      "description": "Stasera i miei desideri aspettano. La mia unica missione è farti toccare il cielo con un dito.",
       "explanation": "Stasera uno si occupa interamente dell'altro e segue i suoi desideri di tenerezza. La prossima volta si fa il contrario."
     },
     {
@@ -390,7 +390,7 @@
       "pile": "home",
       "emoji": "hamburger",
       "title": "Michelin dell'unto",
-      "description": "Recensiamo il fast-food a domicilio come un tre stelle. Paroloni obbligatori sul colesterolo.",
+      "description": "Recensiamo il fast food a domicilio come un tre stelle. Paroloni obbligatori sul colesterolo.",
       "explanation": "Fatevi consegnare un pasto da fast food e commentate ogni boccone come critici gastronomici, con parole molto pretenziose."
     },
     {
@@ -447,7 +447,7 @@
       "emoji": "performing-arts",
       "title": "Shakespeare dei poveri",
       "description": "Recita una scena improbabile senza batter ciglio. Chi cede per primo perde l'onore.",
-      "explanation": "Inventate una situazione assurda e recitatela come attori, senza mai ridere. Il primo che esce dalla parte ha perso."
+      "explanation": "Inventate una situazione assurda e recitatela come attori, senza mai ridere. Il primo che esce dal personaggio ha perso."
     },
     {
       "id": "home-059",
@@ -478,7 +478,7 @@
       "pile": "home",
       "emoji": "microphone",
       "title": "Karaoke da salotto",
-      "description": "Microfono improvvisato su YouTube. Il più stonato paga il giro d'acqua.",
+      "description": "Una spazzola per microfono, YouTube per orchestra. Il più stonato paga il giro d'acqua.",
       "explanation": "Cercate versioni karaoke su YouTube e cantate a turno. Chi stona di più va a prendere da bere."
     },
     {
@@ -885,7 +885,7 @@
       "pile": "outdoor",
       "emoji": "chess-pawn",
       "title": "Regole della casa",
-      "description": "Caffè ludico. Non capiamo le regole, quindi ce le inventiamo.",
+      "description": "Bar con giochi da tavolo. Non capiamo le regole, quindi ce le inventiamo.",
       "explanation": "Andate in un locale dove si gioca ai giochi da tavolo. Prendetene uno sconosciuto e inventate le vostre regole."
     },
     {
@@ -1018,8 +1018,8 @@
       "id": "out-049",
       "pile": "outdoor",
       "emoji": "fork-and-knife",
-      "title": "Menu alla cieca",
-      "description": "Lascia che il cameriere scelga tutto il menu. Si accetta il rischio del fegato di merluzzo.",
+      "title": "Menù alla cieca",
+      "description": "Lascia che il cameriere scelga tutto il menù. Si accetta il rischio del fegato di merluzzo.",
       "explanation": "Al ristorante non guardate il menù e chiedete al cameriere di scegliere per voi. Segnalate solo le allergie."
     },
     {
@@ -1163,8 +1163,8 @@
       "id": "out-070",
       "pile": "outdoor",
       "emoji": "flag-in-hole",
-      "title": "Mini-golf storto",
-      "description": "Putt incerto. Malafede richiesta, imbroglio ammesso se ridiamo insieme.",
+      "title": "Minigolf storto",
+      "description": "Putt incerto. Malafede richiesta, barare è ammesso se ridiamo insieme.",
       "explanation": "Fate una partita a minigolf. Potete barare, purché faccia ridere l'altro."
     },
     {
@@ -1297,7 +1297,7 @@
       "pile": "outdoor",
       "emoji": "bird",
       "title": "Ornitologi della domenica",
-      "description": "Passeggiata al parco. Ognuno chiama gli uccelli come il collega che gli ricordano.",
+      "description": "Passeggiata al parco. Ognuno dà agli uccelli il nome del collega a cui somigliano.",
       "explanation": "Passeggiate in un parco e date a ogni uccello il nome di un collega che gli somiglia. Spiegate perché."
     }
   ]

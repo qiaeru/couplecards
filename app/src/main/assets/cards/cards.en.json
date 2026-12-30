@@ -55,7 +55,7 @@
       "pile": "home",
       "emoji": "musical-notes",
       "title": "Lip-sync battle",
-      "description": "Mime your anthem with rock-star fervor. The least convincing folds the laundry.",
+      "description": "Mime your favorite song with rock-star fervor. The least convincing folds the laundry.",
       "explanation": "Take turns lip-syncing your favorite song with all the moves. Whoever is less convincing folds the laundry."
     },
     {
@@ -430,7 +430,7 @@
       "pile": "home",
       "emoji": "bottle-with-popping-cork",
       "title": "Deadly blends",
-      "description": "Empty out the forgotten bottle bottoms. Either we find a classic or we pass out.",
+      "description": "Use up what's left in the forgotten bottles. Either we invent a classic or we pass out.",
       "explanation": "Take out the nearly empty bottles from the back of the cabinet and invent cocktails with them. Taste in small sips and go easy on the alcohol."
     },
     {
@@ -478,7 +478,7 @@
       "pile": "home",
       "emoji": "microphone",
       "title": "Living-room karaoke",
-      "description": "Improvised mic, YouTube on. The most off-key buys a round of water.",
+      "description": "A hairbrush for a mic, YouTube for a band. The most off-key buys a round of water.",
       "explanation": "Look up karaoke versions on YouTube and sing in turn. Whoever is more off-key fetches the drinks."
     },
     {
@@ -511,7 +511,7 @@
       "emoji": "hammer",
       "title": "IKEA assembly",
       "description": "Assemble furniture as a duo. The couple that survives the manuals can survive anything.",
-      "explanation": "Put together a flat-pack piece of furniture, or fix something that has been waiting for ages, and try not to argue."
+      "explanation": "Put together some furniture that came in a box, or fix something that has been waiting for ages, and try not to argue."
     },
     {
       "id": "home-067",
@@ -717,7 +717,7 @@
       "pile": "outdoor",
       "emoji": "baguette-bread",
       "title": "Ants' banquet",
-      "description": "Bread, wine and dirt. Eating on the ground with insolent class.",
+      "description": "Bread, wine and dirt. Eating on the ground with outrageous class.",
       "explanation": "Take bread, wine and a few treats, and have a picnic on the ground in a park or out in nature."
     },
     {
@@ -773,7 +773,7 @@
       "pile": "outdoor",
       "emoji": "carrot",
       "title": "Hipster stroll",
-      "description": "Buy forgotten vegetables at the market, the kind we'll never figure out how to cook.",
+      "description": "Buy heirloom vegetables at the market, the kind we'll never figure out how to cook.",
       "explanation": "Go to the market and buy a vegetable you've never cooked. Ask the vendor how to prepare it, or improvise."
     },
     {
@@ -781,7 +781,7 @@
       "pile": "outdoor",
       "emoji": "wine-glass",
       "title": "Sidewalk luxury",
-      "description": "A bench, a view, a bottle. World's best terrace for a few coins.",
+      "description": "A bench, a view, a bottle. World's best patio for a few coins.",
       "explanation": "Buy a bottle, pick a bench with a nice view and have your drinks there instead of at a bar."
     },
     {
@@ -805,8 +805,8 @@
       "pile": "outdoor",
       "emoji": "bicycle",
       "title": "Tour de France",
-      "description": "Bike around town. Dodge the buses, chase the sunniest terrace.",
-      "explanation": "Take a bike ride around town until you find the sunniest terrace, then stop there for a drink."
+      "description": "Bike around town. Dodge the buses, chase the sunniest patio.",
+      "explanation": "Take a bike ride around town until you find the sunniest patio, then stop there for a drink."
     },
     {
       "id": "out-020",
@@ -853,7 +853,7 @@
       "pile": "outdoor",
       "emoji": "world-map",
       "title": "Treasure hunt",
-      "description": "Geocaching with detective seriousness. Hunt for boxes like very strange adults.",
+      "description": "Geocaching, detective-style. Hunting for hidden boxes like very strange adults.",
       "explanation": "Install a geocaching app and go find the little boxes that other players have hidden near you."
     },
     {
@@ -869,8 +869,8 @@
       "pile": "outdoor",
       "emoji": "soccer-ball",
       "title": "Sunday hooligans",
-      "description": "Local match. Scream for an unknown team. Yelling loudly is the whole point.",
-      "explanation": "Go see an amateur game near you, pick a team at random and cheer like mad."
+      "description": "Local game. Scream for a team you've never heard of. Yelling is the whole point.",
+      "explanation": "Go see an amateur soccer game near you, pick a team at random and cheer like mad."
     },
     {
       "id": "out-030",
@@ -892,7 +892,7 @@
       "id": "out-032",
       "pile": "outdoor",
       "emoji": "hot-beverage",
-      "title": "Stranger on the terrace",
+      "title": "Stranger at the café",
       "description": "Random café, arrive separately. Hit on me like I'm a rich, easy target.",
       "explanation": "Arrive at a café separately and act as if you've never met. One walks up to the other and tries to charm them."
     },
@@ -953,7 +953,7 @@
       "pile": "outdoor",
       "emoji": "joystick",
       "title": "Retro arcade",
-      "description": "Pac-Man and fighting games. Channel our ten-year-old selves and our legendary bad faith.",
+      "description": "Pac-Man and fighting games. Back to being ten years old and terrible losers.",
       "explanation": "Spend some time at an arcade and compete on old games. Have an excuse ready for every loss."
     },
     {
@@ -977,7 +977,7 @@
       "pile": "outdoor",
       "emoji": "dress",
       "title": "Style police",
-      "description": "From a terrace, judge passers-by with cruelty. We're mean, but together.",
+      "description": "From a café patio, judge passers-by with cruelty. We're mean, but together.",
       "explanation": "Sit at an outdoor café and quietly comment on what passers-by are wearing, like fashion critics. Be discreet."
     },
     {
@@ -1019,7 +1019,7 @@
       "pile": "outdoor",
       "emoji": "fork-and-knife",
       "title": "Chef's mercy",
-      "description": "Let the waiter choose the whole meal. We accept the risk of cod liver.",
+      "description": "Let the waiter choose the whole meal. We accept the risk of liver and onions.",
       "explanation": "At a restaurant, skip the menu and ask the waiter to choose for you. Just mention any allergies."
     },
     {
@@ -1044,7 +1044,7 @@
       "pile": "outdoor",
       "emoji": "popcorn",
       "title": "Hooky matinee",
-      "description": "A 2 p.m. movie on a Tuesday, empty theater. We feel like teens cutting class.",
+      "description": "A 2 p.m. movie on a Tuesday, empty theater. We feel like teens cutting class.",
       "explanation": "Go to the movies in the middle of a weekday, when the theater is almost empty."
     },
     {
@@ -1060,16 +1060,16 @@
       "pile": "outdoor",
       "emoji": "takeout-box",
       "title": "Spring rolls forever",
-      "description": "Get value for money at the Chinese buffet. Dignity ends at the third helping.",
-      "explanation": "Go to an all-you-can-eat buffet and go back for as many helpings as you can manage."
+      "description": "Get our money's worth at the Chinese buffet. Dignity ends at the third helping.",
+      "explanation": "Go to an all-you-can-eat Chinese buffet and go back for as many helpings as you can manage."
     },
     {
       "id": "out-057",
       "pile": "outdoor",
       "emoji": "hiking-boot",
       "title": "Symbolic hike",
-      "description": "Walk 2 km to justify the massive drinks afterward. The effort is purely psychological.",
-      "explanation": "Take a short two-kilometer walk, then reward yourselves with drinks and snacks far too generous for the effort."
+      "description": "Walk one mile to earn the drinks and snacks afterward. The effort is purely psychological.",
+      "explanation": "Take a short one-mile walk, then reward yourselves with drinks and snacks far too generous for the effort."
     },
     {
       "id": "out-058",
@@ -1148,7 +1148,7 @@
       "pile": "outdoor",
       "emoji": "water-pistol",
       "title": "Laser tag",
-      "description": "Death match against strangers. Touching each other by accident is an instant forfeit.",
+      "description": "Death match against strangers. Hitting each other by accident is an instant forfeit.",
       "explanation": "Play laser tag on the same team. If you hit your partner by mistake, you get a small forfeit."
     },
     {
@@ -1164,7 +1164,7 @@
       "pile": "outdoor",
       "emoji": "flag-in-hole",
       "title": "Wonky mini-golf",
-      "description": "Sloppy putts. Bad faith required, cheating allowed if we laugh together.",
+      "description": "Sloppy putts, creative scoring. Cheating is allowed as long as we both laugh.",
       "explanation": "Play a round of mini-golf. You may cheat, as long as it makes the other laugh."
     },
     {
@@ -1220,7 +1220,7 @@
       "pile": "outdoor",
       "emoji": "shushing-face",
       "title": "Forbidden giggles",
-      "description": "At the library, crack each other up in total silence. Eviction counts as a win.",
+      "description": "At the library, crack each other up in total silence. Getting kicked out counts as a win.",
       "explanation": "Go to the library and try to make each other laugh with faces or little notes, without a sound."
     },
     {

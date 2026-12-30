@@ -137,7 +137,7 @@
       "id": "home-017",
       "pile": "home",
       "emoji": "no-mobile-phones",
-      "title": "Sevrage digital",
+      "title": "Sevrage numérique",
       "description": "Téléphones au fond d'un tiroir toute la soirée. On vérifie si on a encore des choses à se dire.",
       "explanation": "Rangez vos deux téléphones dans un tiroir jusqu'au coucher et passez la soirée à discuter, sans écran."
     },
@@ -478,7 +478,7 @@
       "pile": "home",
       "emoji": "microphone",
       "title": "Karaoké de salon",
-      "description": "Micro improvisé sur YouTube. Le moins juste paie sa tournée d'eau.",
+      "description": "Brosse à cheveux en guise de micro, YouTube en guise d'orchestre. Le plus faux paie l'eau.",
       "explanation": "Cherchez des versions karaoké sur YouTube et chantez chacun votre tour. Celui qui chante le plus faux va chercher à boire."
     },
     {
@@ -486,7 +486,7 @@
       "pile": "home",
       "emoji": "couple-with-heart",
       "title": "Quiz de couple",
-      "description": "Questions pièges sur l'autre. Le moins bien renseigné prouve son amour en corvée.",
+      "description": "Questions pièges sur l'autre. Le moins bien renseigné prouve son amour par une corvée.",
       "explanation": "Posez-vous des questions sur l'autre, comme son plat préféré ou un souvenir d'enfance. Celui qui se trompe le plus fait une corvée de son choix."
     },
     {
@@ -502,7 +502,7 @@
       "pile": "home",
       "emoji": "envelope",
       "title": "Lettres anticipées",
-      "description": "Lettre au couple dans 10 ans. Lecture à voix haute obligatoire, prévoir le malaise.",
+      "description": "Une lettre à nous deux dans dix ans. Lecture à voix haute obligatoire, prévoir le malaise.",
       "explanation": "Écrivez chacun une lettre à votre couple tel que vous l'imaginez dans dix ans. Lisez-les à voix haute, puis gardez-les pour plus tard."
     },
     {
@@ -773,7 +773,7 @@
       "pile": "outdoor",
       "emoji": "carrot",
       "title": "Flânerie bobo",
-      "description": "Achetons des légumes oubliés au marché qu'on ne saura jamais cuisiner.",
+      "description": "Au marché, on achète des légumes oubliés qu'on ne saura jamais cuisiner.",
       "explanation": "Allez au marché et achetez un légume que vous n'avez jamais cuisiné. Demandez au marchand comment le préparer, ou improvisez."
     },
     {
@@ -1044,7 +1044,7 @@
       "pile": "outdoor",
       "emoji": "popcorn",
       "title": "Séance buissonnière",
-      "description": "Ciné à 14h un mardi, salle vide. On se sent comme des ados qui sèchent les cours.",
+      "description": "Ciné à 14 h un mardi, salle vide. On se sent comme des ados qui sèchent les cours.",
       "explanation": "Allez au cinéma en pleine journée, un jour de semaine, quand la salle est presque vide."
     },
     {
@@ -1068,7 +1068,7 @@
       "pile": "outdoor",
       "emoji": "hiking-boot",
       "title": "Rando symbolique",
-      "description": "Marcher 2 km pour justifier l'énorme apéro qui suit. Effort purement psychologique.",
+      "description": "Marcher 2 km pour justifier l'énorme apéro qui suit. Effort purement psychologique.",
       "explanation": "Faites une petite marche de deux kilomètres, puis récompensez-vous avec un apéro bien trop copieux pour l'effort fourni."
     },
     {
