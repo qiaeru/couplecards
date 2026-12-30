@@ -25,20 +25,24 @@
   <string name="draw_explanation">Dicho claramente</string>
   <string name="draw_foil_rare">Rara</string>
   <string-array name="draw_played">
-    <item>¡A disfrutar!</item>
-    <item>¡Pasadlo bien!</item>
-    <item>¡Os toca!</item>
-    <item>¡Allá vamos!</item>
+    <item>Los platos pueden esperar.</item>
+    <item>Ya no hay vuelta atrás.</item>
+    <item>Suerte a los dos.</item>
+    <item>No hemos visto nada.</item>
+    <item>Sacadnos los colores.</item>
+    <item>Dignidad opcional.</item>
+    <item>Otra para las memorias.</item>
+    <item>Sin devoluciones.</item>
   </string-array>
-  <string name="draw_toast_banned">Carta vetada</string>
-  <string name="draw_toast_empty">No quedan cartas en este montón</string>
-  <string name="draw_inactivity">Volviendo al inicio por inactividad</string>
+  <string name="draw_toast_banned">Carta vetada. Caso cerrado.</string>
+  <string name="draw_toast_empty">No quedan cartas en este montón. Las habéis vetado todas.</string>
+  <string name="draw_inactivity">Treinta minutos sin tocar nada. No preguntamos.</string>
   <string name="draw_announce">Carta robada: %1$s. %2$s</string>
   <string name="history_title">Historial</string>
-  <string name="history_empty_title">Historial vacío</string>
-  <string name="history_empty_hint">Roba tu primera carta y aparecerá aquí.</string>
-  <string name="history_empty_filter_title">Sin resultados</string>
-  <string name="history_empty_filter_hint">Ninguna entrada del historial coincide con este filtro.</string>
+  <string name="history_empty_title">Nada que declarar</string>
+  <string name="history_empty_hint">De momento, conducta intachable. Roba una carta y lo arreglamos.</string>
+  <string name="history_empty_filter_title">Nada por aquí</string>
+  <string name="history_empty_filter_hint">Este filtro no ha encontrado nada contra vosotros.</string>
   <string name="history_filter_played">Jugadas</string>
   <string name="history_filter_skipped">Pasadas</string>
   <string name="history_filter_banned">Vetadas</string>
@@ -59,12 +63,14 @@
   <string name="collection_filter_rare">Raras</string>
   <string name="collection_filter_banned">Vetadas</string>
   <string name="collection_filter_undiscovered">Sin descubrir</string>
-  <string name="collection_empty_filter_title">Sin resultados</string>
-  <string name="collection_empty_filter_hint">Ninguna carta coincide con este filtro.</string>
+  <string name="collection_empty_banned_title">Ninguna carta vetada</string>
+  <string name="collection_empty_banned_hint">Qué mente tan abierta. O es que aún no las habéis visto todas.</string>
+  <string name="collection_empty_undiscovered_title">Lo habéis visto todo</string>
+  <string name="collection_empty_undiscovered_hint">Ya nada os puede escandalizar. Toca repetirlo todo, pero mejor.</string>
   <string name="collection_search">Buscar una carta…</string>
   <string name="collection_search_clear">Borrar la búsqueda</string>
-  <string name="collection_search_empty_title">Sin resultados</string>
-  <string name="collection_search_empty_hint">Ninguna carta coincide con tu búsqueda.</string>
+  <string name="collection_search_empty_title">Ni rastro</string>
+  <string name="collection_search_empty_hint">No hay ninguna carta así. O todavía no la habéis robado.</string>
   <string name="collection_tile_locked_label">Carta sin descubrir</string>
   <string name="collection_tile_locked_placeholder">\?</string>
   <string name="collection_tile_banned_label">Carta vetada: %1$s</string>
@@ -73,8 +79,8 @@
   <string name="collection_tile_drawnRare_label">Carta rara descubierta: %1$s</string>
   <string name="collection_action_ban">Vetar</string>
   <string name="collection_action_unban">Restaurar</string>
-  <string name="collection_toast_banned">Carta vetada</string>
-  <string name="collection_toast_restored">Carta restaurada</string>
+  <string name="collection_toast_banned">Carta vetada. Caso cerrado.</string>
+  <string name="collection_toast_restored">Carta restaurada. Sin rencores.</string>
   <string name="settings_title">Ajustes</string>
   <string name="settings_language">Idioma</string>
   <string name="settings_language_fr">Français</string>
@@ -101,7 +107,7 @@
   <string name="settings_resetData_action">Restablecer</string>
   <string name="settings_resetData_confirm">Se borrarán tu historial y tus cartas vetadas. No se puede deshacer.</string>
   <string name="settings_resetData_confirm_synced">Se borrarán tu historial y tus cartas vetadas, aquí y en el móvil de tu pareja la próxima vez que se sincronicen. No se puede deshacer.</string>
-  <string name="settings_resetData_toast">Tus datos se han restablecido</string>
+  <string name="settings_resetData_toast">Todo borrado. Nadie tiene por qué saberlo.</string>
   <string name="nav_home">Inicio</string>
   <string name="settings_tutorial">Tutorial</string>
   <string name="tutorial_welcome_text">Un recorrido rápido y a jugar. Puedes repetirlo cuando quieras desde Ajustes.</string>

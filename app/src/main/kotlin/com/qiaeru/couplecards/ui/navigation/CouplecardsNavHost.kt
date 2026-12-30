@@ -94,16 +94,17 @@ fun CouplecardsNavHost(viewModel: GameViewModel, sync: PartnerSync, onSystemBars
 
   val inactivityMessage = stringResource(R.string.draw_inactivity)
 
-  // A plain toast leaves after 1.8 s, or longer when the user asked Android for
-  // more time to read. One with an action stays until it is tapped or closed. A new toast replaces the one on
-  // screen instead of queuing behind it, so a quick run of draws never
-  // leaves a backlog of stale undo offers.
+  // A plain toast stays long enough to be read, longer still when the user asked
+  // Android for more time. One with an action stays until it is tapped or closed.
+  // A new toast replaces the one on screen instead of queuing behind it, so a
+  // quick run of draws never leaves a backlog of stale undo offers.
   fun showToast(message: String, actionLabel: String? = null, onClosed: () -> Unit = {}, onAction: () -> Unit = {}) {
     snackbarHostState.currentSnackbarData?.dismiss()
     scope.launch {
       val timer = if (actionLabel == null) {
         launch {
-          delay(accessibility?.calculateRecommendedTimeoutMillis(TOAST_MS, containsText = true) ?: TOAST_MS)
+          val time = 1_000L + 50 * message.length
+          delay(accessibility?.calculateRecommendedTimeoutMillis(time, containsText = true) ?: time)
           snackbarHostState.currentSnackbarData?.takeIf { it.visuals.message == message }?.dismiss()
         }
       } else {
@@ -379,8 +380,6 @@ fun CouplecardsNavHost(viewModel: GameViewModel, sync: PartnerSync, onSystemBars
     played?.let { card -> Celebration(card, onDone = { played = null }) }
   }
 }
-
-private const val TOAST_MS = 1_800L
 
 /** The floating navigation with its margins: what a tab must leave free below. */
 private val NavClearance = 88.dp

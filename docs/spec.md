@@ -37,7 +37,7 @@ Stored locally, survives restarts. It leaves the device in three cases only: a s
 
 Pure Kotlin in `draw/Draw.kt`, covered by unit tests.
 
-1. Pool = cards of the chosen pile that are not banned. Empty pool: no draw, show "No more cards in this pile", stay on Home.
+1. Pool = cards of the chosen pile that are not banned. Empty pool: no draw, say so in a toast, stay on Home.
 2. Recent exclusion: drop the ids of the last N history entries of that pile (N = 3 for home, 5 for outdoor). If that empties the pool, use the unfiltered pool.
 3. Weighted pick: a standard card weighs 1, a foil card 0.3.
 4. After the reveal the player chooses:
@@ -45,6 +45,7 @@ Pure Kotlin in `draw/Draw.kt`, covered by unit tests.
    - **Skip** (button or swipe left): history entry `returned`, then a new draw from the same pile.
    - **Ban** (small button in the corner of the card, never a swipe: people swipe left to see another card, not to lose this one): ban the card, history entry `banned`, back to Home, toast with Undo (unbans and removes the entry).
 5. Inactivity: after 30 minutes without interaction on a revealed card, go back to Home with a toast. The screen stays awake while a card is shown.
+6. Interruption: if Android closes the app in the background, a revealed card is still there on return.
 
 ## Sync between two phones
 
@@ -68,7 +69,7 @@ Home is the root screen. A floating bar leads to Home, Collection, History and S
 - **Home.** Two piles, "Home" and "Outdoor", each showing `remaining / total` (remaining excludes banned). A pile with 1 or 2 cards left shows "Almost empty". A pile at 0 is disabled, with a notice explaining every card is banned and a "Restore cards" button that opens Collection on the Banned filter. Tapping a pile makes its tile grow into the Draw screen.
 - **Draw.** The reveal choreography (see below), the card, then two actions, Skip on the left and Play on the right, and Ban in the corner of the card. Swipe gestures with labels fading in as the card moves. The card tilts toward the finger, and against the phone's movement away from how it was held. A "?" button in the corner of the picture opens a sheet with the explanation of the card. Preview mode (opened from History or Collection) shows a discovered card without the reveal and with Ban or Restore instead of the draw actions.
 - **History.** Entries grouped by Today, Yesterday, This week, This month, Older. Stats line: "N draws · M banned" (plural forms). Filters: All, Home, Outdoor, Played, Skipped, Banned. Banned, like the M of the stats, only counts the cards still banned: the entry of a ban lifted since stays under the other filters, marked as restored. Tapping an entry opens the card preview.
-- **Collection.** Grid of the whole deck. A card is discovered once it has been drawn, and stays so until the data is reset. Undiscovered tiles show "?". Counter "X / Y cards discovered" with a wavy progress bar, scoped to the active filter. Filters: All, Home, Outdoor, Rare, Banned, Undiscovered. Search over title and description of discovered cards only. Tapping a discovered tile makes it grow into the preview.
+- **Collection.** Grid of the whole deck. A card is discovered once it has been drawn, and stays so until the data is reset. Undiscovered tiles show "?". Counter "X / Y cards discovered" with a wavy progress bar, scoped to the active filter, or to the whole deck when the filter is empty or Undiscovered. Filters: All, Home, Outdoor, Rare, Banned, Undiscovered. Search over title and description of discovered cards only. Tapping a discovered tile makes it grow into the preview.
 - **Settings.** Appearance: theme (Auto, Light, Dark), color palette, app icon, language (5 options, with flags). Sound and vibration: one switch each. Game: Sync with your partner (a sheet that goes through the permission, Bluetooth, the choice of the phone, then the state of the sync; hidden without Bluetooth), Tutorial (replays the guided tour), Reset my data (confirmation, erases the history, the bans and the discovered cards). About: links to the privacy policy and the source code, which open in the browser, then the licenses, whose first line carries the version of the app. The app has no donation link: Google Play forbids links to other ways to pay, and every store gets the same app. The README has it.
 - **Tutorial.** A guided tour over Home, not a screen: the screen dims, a ring lights each part in turn (each pile, both piles, the navigation) and a bubble explains it. It opens once on the first launch and again from Settings.
 

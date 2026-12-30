@@ -112,7 +112,9 @@ fun CollectionScreen(
   val scoped = remember(uiState.cards, filter, uiState.playerState.bans, discovered) {
     scopeCards(uiState.cards, filter, discovered, banned)
   }
-  val progress = remember(scoped, discovered) { collectionProgress(scoped, discovered) }
+  // "0 / 0" would say nothing, and the undiscovered cards always "0": count the whole deck instead.
+  val counted = if (scoped.isEmpty() || filter == CollectionFilter.UNDISCOVERED) uiState.cards else scoped
+  val progress = remember(counted, discovered) { collectionProgress(counted, discovered) }
   val results = remember(scoped, query, discovered, language) { searchCards(scoped, query, discovered, language) }
 
   // The card drawn last hops in once the user arrives, so it is easy to find.
@@ -171,9 +173,15 @@ fun CollectionScreen(
               onAction = { query = "" }
             )
           } else {
+            // The other filters always have cards, undiscovered ones included.
+            val seenAll = filter == CollectionFilter.UNDISCOVERED
             EmptyState(
-              title = stringResource(R.string.collection_empty_filter_title),
-              hint = stringResource(R.string.collection_empty_filter_hint),
+              title = stringResource(
+                if (seenAll) R.string.collection_empty_undiscovered_title else R.string.collection_empty_banned_title
+              ),
+              hint = stringResource(
+                if (seenAll) R.string.collection_empty_undiscovered_hint else R.string.collection_empty_banned_hint
+              ),
               emoji = "crystal-ball",
               actionLabel = stringResource(R.string.common_showAll),
               onAction = { viewModel.setCollectionFilter(CollectionFilter.ALL) }

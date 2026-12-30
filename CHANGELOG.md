@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 
 ### Changed
 
+- The messages after a card you play, the empty screens and the notices now joke like the cards do.
+- Settings says where the sync stands: looking for your partner's phone, no longer paired, or Bluetooth off.
+- In the Collection, the Banned and Undiscovered filters each have their own message when there is nothing to show, and the counter no longer reads "0 / 0".
+- Notices stay on screen long enough to be read.
 - The cards and the visuals are now under Creative Commons BY-NC-ND 4.0, and the Couplecards name and logo are reserved. The code stays under the GPL, and versions up to 1.2.0 keep their license.
 
 ### Fixed

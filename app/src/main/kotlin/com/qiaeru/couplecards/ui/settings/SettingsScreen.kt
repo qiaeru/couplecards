@@ -155,6 +155,9 @@ fun SettingsScreen(
           val value = when {
             partner == null -> stringResource(R.string.settings_sync_hint)
             syncStatus == SyncStatus.CONNECTED -> stringResource(R.string.sync_connected, partner.name)
+            syncStatus == SyncStatus.WAITING -> stringResource(R.string.sync_waiting, partner.name)
+            syncStatus == SyncStatus.UNPAIRED -> stringResource(R.string.sync_unpaired, partner.name)
+            syncStatus == SyncStatus.BLUETOOTH_OFF -> stringResource(R.string.sync_turnOn_hint)
             else -> partner.name
           }
           ActionRow(0, first + 2, R.drawable.ic_sync, stringResource(R.string.settings_sync), value, { showSyncSheet = true })

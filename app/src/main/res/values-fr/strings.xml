@@ -25,20 +25,24 @@
   <string name="draw_explanation">En clair</string>
   <string name="draw_foil_rare">Rare</string>
   <string-array name="draw_played">
-    <item>Amusez-vous bien !</item>
-    <item>Profitez-en bien !</item>
-    <item>À vous de jouer !</item>
-    <item>C’est parti !</item>
+    <item>La vaisselle attendra.</item>
+    <item>Trop tard pour reculer.</item>
+    <item>Bonne chance à vous deux.</item>
+    <item>On n’a rien vu.</item>
+    <item>Faites-nous honte.</item>
+    <item>Dignité facultative.</item>
+    <item>Ça fera des souvenirs.</item>
+    <item>Aucun remboursement.</item>
   </string-array>
-  <string name="draw_toast_banned">Carte bannie</string>
-  <string name="draw_toast_empty">Plus de cartes dans cette pioche</string>
-  <string name="draw_inactivity">Retour à l’accueil après inactivité</string>
+  <string name="draw_toast_banned">Carte bannie. Affaire classée.</string>
+  <string name="draw_toast_empty">Plus de cartes dans cette pioche. Vous avez tout banni.</string>
+  <string name="draw_inactivity">Trente minutes sans un geste. On ne pose pas de questions.</string>
   <string name="draw_announce">Carte tirée : %1$s. %2$s</string>
   <string name="history_title">Historique</string>
-  <string name="history_empty_title">Rien dans l’historique</string>
-  <string name="history_empty_hint">Piochez votre première carte et elle apparaîtra ici.</string>
-  <string name="history_empty_filter_title">Aucun résultat</string>
-  <string name="history_empty_filter_hint">Aucune entrée de l’historique ne correspond à ce filtre.</string>
+  <string name="history_empty_title">Rien à signaler</string>
+  <string name="history_empty_hint">Pour l’instant, votre casier est vierge. Piochez une carte, ça va s’arranger.</string>
+  <string name="history_empty_filter_title">Rien ici</string>
+  <string name="history_empty_filter_hint">Ce filtre n’a rien trouvé contre vous.</string>
   <string name="history_filter_played">Jouées</string>
   <string name="history_filter_skipped">Passées</string>
   <string name="history_filter_banned">Bannies</string>
@@ -59,12 +63,14 @@
   <string name="collection_filter_rare">Rares</string>
   <string name="collection_filter_banned">Bannies</string>
   <string name="collection_filter_undiscovered">À découvrir</string>
-  <string name="collection_empty_filter_title">Aucun résultat</string>
-  <string name="collection_empty_filter_hint">Aucune carte ne correspond à ce filtre.</string>
+  <string name="collection_empty_banned_title">Aucune carte bannie</string>
+  <string name="collection_empty_banned_hint">Quelle ouverture d’esprit. Ou alors vous n’avez pas encore tout vu.</string>
+  <string name="collection_empty_undiscovered_title">Vous avez tout vu</string>
+  <string name="collection_empty_undiscovered_hint">Plus rien ne peut vous choquer. Reste à tout refaire, en mieux.</string>
   <string name="collection_search">Rechercher une carte…</string>
   <string name="collection_search_clear">Effacer la recherche</string>
-  <string name="collection_search_empty_title">Aucun résultat</string>
-  <string name="collection_search_empty_hint">Aucune carte ne correspond à votre recherche.</string>
+  <string name="collection_search_empty_title">Aucune trace</string>
+  <string name="collection_search_empty_hint">Cette carte n’existe pas. Ou alors vous ne l’avez pas encore piochée.</string>
   <string name="collection_tile_locked_label">Carte non découverte</string>
   <string name="collection_tile_locked_placeholder">\?</string>
   <string name="collection_tile_banned_label">Carte bannie : %1$s</string>
@@ -73,8 +79,8 @@
   <string name="collection_tile_drawnRare_label">Carte rare découverte : %1$s</string>
   <string name="collection_action_ban">Bannir</string>
   <string name="collection_action_unban">Restaurer</string>
-  <string name="collection_toast_banned">Carte bannie</string>
-  <string name="collection_toast_restored">Carte restaurée</string>
+  <string name="collection_toast_banned">Carte bannie. Affaire classée.</string>
+  <string name="collection_toast_restored">Carte restaurée. Sans rancune.</string>
   <string name="settings_title">Paramètres</string>
   <string name="settings_language">Langue</string>
   <string name="settings_language_fr">Français</string>
@@ -101,12 +107,12 @@
   <string name="settings_resetData_action">Réinitialiser</string>
   <string name="settings_resetData_confirm">Cette action effacera votre historique et vos cartes bannies. Elle est irréversible.</string>
   <string name="settings_resetData_confirm_synced">Cette action effacera votre historique et vos cartes bannies, ici et sur le téléphone de votre moitié à la prochaine synchronisation. Elle est irréversible.</string>
-  <string name="settings_resetData_toast">Vos données ont été réinitialisées</string>
+  <string name="settings_resetData_toast">Tout est effacé. Personne n’en saura rien.</string>
   <string name="nav_home">Accueil</string>
   <string name="settings_tutorial">Tutoriel</string>
   <string name="tutorial_welcome_text">Un petit tour, et ensuite place au jeu. Vous pourrez le revoir quand vous voudrez depuis les Paramètres.</string>
   <string name="tutorial_home">La pioche « %1$s » propose des activités à faire chez vous, du canapé jusqu’à la chambre.</string>
-  <string name="tutorial_outdoor">La pioche « %1$s » vous fait sortir : balades, sorties et quelques audaces au grand air.</string>
+  <string name="tutorial_outdoor">La pioche « %1$s » vous fait sortir : balades, escapades et quelques audaces au grand air.</string>
   <string name="tutorial_draw">Touchez une pioche pour tirer une carte. Certaines sont rares : plus coquines, plus timides aussi, elles brillent quand elles se montrent enfin.</string>
   <string name="tutorial_choices">La carte vous tente ? Glissez-la vers la droite pour la jouer. Sinon, glissez-la vers la gauche : elle retourne dans la pioche et une autre arrive. Les boutons font la même chose. Pour ne plus jamais la voir, bannissez-la avec le bouton dans son coin. Elle reste récupérable dans la Collection.</string>
   <string name="tutorial_nav">Tout le reste se trouve en bas : les cartes découvertes, votre historique et les paramètres.</string>

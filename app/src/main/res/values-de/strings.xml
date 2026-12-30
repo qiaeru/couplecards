@@ -24,20 +24,24 @@
   <string name="draw_explanation">Im Klartext</string>
   <string name="draw_foil_rare">Selten</string>
   <string-array name="draw_played">
-    <item>Viel Spaß!</item>
-    <item>Genießt es!</item>
-    <item>Auf geht\'s!</item>
-    <item>Ihr seid dran!</item>
+    <item>Der Abwasch kann warten.</item>
+    <item>Jetzt gibt\'s kein Zurück.</item>
+    <item>Viel Glück, ihr zwei.</item>
+    <item>Wir haben nichts gesehen.</item>
+    <item>Blamiert uns ruhig.</item>
+    <item>Würde ist optional.</item>
+    <item>Das gibt Gesprächsstoff.</item>
+    <item>Kein Umtausch.</item>
   </string-array>
-  <string name="draw_toast_banned">Karte verbannt</string>
-  <string name="draw_toast_empty">Keine Karten mehr in diesem Stapel</string>
-  <string name="draw_inactivity">Wegen Inaktivität geht es zurück zur Startseite</string>
+  <string name="draw_toast_banned">Karte verbannt. Fall erledigt.</string>
+  <string name="draw_toast_empty">Keine Karten mehr in diesem Stapel. Ihr habt alle verbannt.</string>
+  <string name="draw_inactivity">Dreißig Minuten ohne Berührung. Wir fragen lieber nicht.</string>
   <string name="draw_announce">Gezogene Karte: %1$s. %2$s</string>
   <string name="history_title">Verlauf</string>
-  <string name="history_empty_title">Verlauf ist leer</string>
-  <string name="history_empty_hint">Zieh deine erste Karte und sie taucht hier auf.</string>
-  <string name="history_empty_filter_title">Keine Treffer</string>
-  <string name="history_empty_filter_hint">Keine Einträge im Verlauf passen zu diesem Filter.</string>
+  <string name="history_empty_title">Nichts zu melden</string>
+  <string name="history_empty_hint">Bisher habt ihr eine weiße Weste. Zieh eine Karte, das lässt sich ändern.</string>
+  <string name="history_empty_filter_title">Nichts gefunden</string>
+  <string name="history_empty_filter_hint">Dieser Filter hat nichts gegen euch in der Hand.</string>
   <string name="history_filter_played">Gespielt</string>
   <string name="history_filter_skipped">Übersprungen</string>
   <string name="history_filter_banned">Verbannt</string>
@@ -58,12 +62,14 @@
   <string name="collection_filter_rare">Selten</string>
   <string name="collection_filter_banned">Verbannt</string>
   <string name="collection_filter_undiscovered">Unentdeckt</string>
-  <string name="collection_empty_filter_title">Keine Treffer</string>
-  <string name="collection_empty_filter_hint">Keine Karte passt zu diesem Filter.</string>
+  <string name="collection_empty_banned_title">Keine Karte verbannt</string>
+  <string name="collection_empty_banned_hint">Wie aufgeschlossen von euch. Oder ihr habt noch nicht alle gesehen.</string>
+  <string name="collection_empty_undiscovered_title">Ihr habt alles gesehen</string>
+  <string name="collection_empty_undiscovered_hint">Euch schockt nichts mehr. Jetzt alles noch mal, nur besser.</string>
   <string name="collection_search">Karte suchen…</string>
   <string name="collection_search_clear">Suche löschen</string>
-  <string name="collection_search_empty_title">Keine Treffer</string>
-  <string name="collection_search_empty_hint">Keine Karte passt zu deiner Suche.</string>
+  <string name="collection_search_empty_title">Keine Spur</string>
+  <string name="collection_search_empty_hint">So eine Karte gibt es nicht. Oder ihr habt sie noch nicht gezogen.</string>
   <string name="collection_tile_locked_label">Unentdeckte Karte</string>
   <string name="collection_tile_locked_placeholder">\?</string>
   <string name="collection_tile_banned_label">Verbannte Karte: %1$s</string>
@@ -72,8 +78,8 @@
   <string name="collection_tile_drawnRare_label">Entdeckte seltene Karte: %1$s</string>
   <string name="collection_action_ban">Verbannen</string>
   <string name="collection_action_unban">Wiederherstellen</string>
-  <string name="collection_toast_banned">Karte verbannt</string>
-  <string name="collection_toast_restored">Karte wiederhergestellt</string>
+  <string name="collection_toast_banned">Karte verbannt. Fall erledigt.</string>
+  <string name="collection_toast_restored">Karte zurückgeholt. Nichts für ungut.</string>
   <string name="settings_title">Einstel­lungen</string>
   <string name="settings_language">Sprache</string>
   <string name="settings_language_fr">Français</string>
@@ -100,7 +106,7 @@
   <string name="settings_resetData_action">Zurücksetzen</string>
   <string name="settings_resetData_confirm">Damit werden Verlauf und verbannte Karten gelöscht. Der Vorgang ist nicht umkehrbar.</string>
   <string name="settings_resetData_confirm_synced">Damit werden Verlauf und verbannte Karten gelöscht, hier und beim nächsten Abgleich auch auf dem anderen Handy. Der Vorgang ist nicht umkehrbar.</string>
-  <string name="settings_resetData_toast">Deine Daten wurden zurückgesetzt</string>
+  <string name="settings_resetData_toast">Alles gelöscht. Das bleibt unter uns.</string>
   <string name="nav_home">Start</string>
   <string name="settings_tutorial">Tutorial</string>
   <string name="tutorial_welcome_text">Eine kurze Tour, dann geht der Spaß los. Du kannst sie jederzeit in den Einstellungen wiederholen.</string>

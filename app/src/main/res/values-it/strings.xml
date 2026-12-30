@@ -25,20 +25,24 @@
   <string name="draw_explanation">In parole povere</string>
   <string name="draw_foil_rare">Rara</string>
   <string-array name="draw_played">
-    <item>Buon divertimento!</item>
-    <item>Godetevela!</item>
-    <item>Tocca a voi!</item>
-    <item>Si comincia!</item>
+    <item>I piatti possono aspettare.</item>
+    <item>Troppo tardi per scappare.</item>
+    <item>Buona fortuna, voi due.</item>
+    <item>Noi non abbiamo visto niente.</item>
+    <item>Fateci arrossire.</item>
+    <item>Dignità facoltativa.</item>
+    <item>Questa va nelle memorie.</item>
+    <item>Niente rimborsi.</item>
   </string-array>
-  <string name="draw_toast_banned">Carta esclusa</string>
-  <string name="draw_toast_empty">Nessuna carta in questo mazzo</string>
-  <string name="draw_inactivity">Ritorno alla home per inattività</string>
+  <string name="draw_toast_banned">Carta esclusa. Caso chiuso.</string>
+  <string name="draw_toast_empty">Nessuna carta in questo mazzo. Le avete escluse tutte.</string>
+  <string name="draw_inactivity">Trenta minuti senza un tocco. Non facciamo domande.</string>
   <string name="draw_announce">Carta pescata: %1$s. %2$s</string>
   <string name="history_title">Cronologia</string>
-  <string name="history_empty_title">Cronologia vuota</string>
-  <string name="history_empty_hint">Pesca la tua prima carta e comparirà qui.</string>
-  <string name="history_empty_filter_title">Nessun risultato</string>
-  <string name="history_empty_filter_hint">Nessuna voce della cronologia corrisponde a questo filtro.</string>
+  <string name="history_empty_title">Niente da segnalare</string>
+  <string name="history_empty_hint">Per ora la fedina è pulita. Pesca una carta e si rimedia.</string>
+  <string name="history_empty_filter_title">Qui non c\'è niente</string>
+  <string name="history_empty_filter_hint">Questo filtro non ha trovato nulla contro di voi.</string>
   <string name="history_filter_played">Giocate</string>
   <string name="history_filter_skipped">Saltate</string>
   <string name="history_filter_banned">Escluse</string>
@@ -59,12 +63,14 @@
   <string name="collection_filter_rare">Rare</string>
   <string name="collection_filter_banned">Escluse</string>
   <string name="collection_filter_undiscovered">Da scoprire</string>
-  <string name="collection_empty_filter_title">Nessun risultato</string>
-  <string name="collection_empty_filter_hint">Nessuna carta corrisponde a questo filtro.</string>
+  <string name="collection_empty_banned_title">Nessuna carta esclusa</string>
+  <string name="collection_empty_banned_hint">Che apertura mentale. Oppure non le avete ancora viste tutte.</string>
+  <string name="collection_empty_undiscovered_title">Avete visto tutto</string>
+  <string name="collection_empty_undiscovered_hint">Niente può più scandalizzarvi. Ora rifate tutto, ma meglio.</string>
   <string name="collection_search">Cerca una carta…</string>
   <string name="collection_search_clear">Cancella la ricerca</string>
-  <string name="collection_search_empty_title">Nessun risultato</string>
-  <string name="collection_search_empty_hint">Nessuna carta corrisponde alla tua ricerca.</string>
+  <string name="collection_search_empty_title">Nessuna traccia</string>
+  <string name="collection_search_empty_hint">Una carta così non c\'è. Oppure non l\'avete ancora pescata.</string>
   <string name="collection_tile_locked_label">Carta non ancora scoperta</string>
   <string name="collection_tile_locked_placeholder">\?</string>
   <string name="collection_tile_banned_label">Carta esclusa: %1$s</string>
@@ -73,8 +79,8 @@
   <string name="collection_tile_drawnRare_label">Carta rara scoperta: %1$s</string>
   <string name="collection_action_ban">Escludi</string>
   <string name="collection_action_unban">Ripristina</string>
-  <string name="collection_toast_banned">Carta esclusa</string>
-  <string name="collection_toast_restored">Carta ripristinata</string>
+  <string name="collection_toast_banned">Carta esclusa. Caso chiuso.</string>
+  <string name="collection_toast_restored">Carta ripristinata. Senza rancore.</string>
   <string name="settings_title">Imposta­zioni</string>
   <string name="settings_language">Lingua</string>
   <string name="settings_language_fr">Français</string>
@@ -101,7 +107,7 @@
   <string name="settings_resetData_action">Reimposta</string>
   <string name="settings_resetData_confirm">La cronologia e le carte escluse verranno cancellate. L\'operazione è irreversibile.</string>
   <string name="settings_resetData_confirm_synced">La cronologia e le carte escluse verranno cancellate, qui e sul telefono della tua metà alla prossima sincronizzazione. L\'operazione è irreversibile.</string>
-  <string name="settings_resetData_toast">Dati reimpostati</string>
+  <string name="settings_resetData_toast">Tutto cancellato. Non lo saprà nessuno.</string>
   <string name="nav_home">Home</string>
   <string name="settings_tutorial">Tutorial</string>
   <string name="tutorial_welcome_text">Un giro veloce, poi si gioca. Puoi rivederlo quando vuoi dalle Impostazioni.</string>

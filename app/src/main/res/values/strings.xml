@@ -25,20 +25,24 @@
   <string name="draw_explanation">In plain words</string>
   <string name="draw_foil_rare">Rare</string>
   <string-array name="draw_played">
-    <item>Have fun!</item>
-    <item>Enjoy yourselves!</item>
-    <item>Off you go!</item>
-    <item>Over to you two!</item>
+    <item>The dishes can wait.</item>
+    <item>Too late to back out.</item>
+    <item>Good luck, you two.</item>
+    <item>We saw nothing.</item>
+    <item>Make us blush.</item>
+    <item>Dignity is optional.</item>
+    <item>One for the memoirs.</item>
+    <item>No refunds.</item>
   </string-array>
-  <string name="draw_toast_banned">Card banned</string>
-  <string name="draw_toast_empty">No more cards in this pile</string>
-  <string name="draw_inactivity">Back to home after inactivity</string>
+  <string name="draw_toast_banned">Card banned. Case closed.</string>
+  <string name="draw_toast_empty">No more cards in this pile. You banned them all.</string>
+  <string name="draw_inactivity">Thirty minutes without a tap. We\'re not asking.</string>
   <string name="draw_announce">Card drawn: %1$s. %2$s</string>
   <string name="history_title">History</string>
-  <string name="history_empty_title">Nothing in your history</string>
-  <string name="history_empty_hint">Draw your first card and it will show up here.</string>
-  <string name="history_empty_filter_title">No matches</string>
-  <string name="history_empty_filter_hint">No history entries match this filter.</string>
+  <string name="history_empty_title">Nothing to report</string>
+  <string name="history_empty_hint">A clean record so far. Draw a card, that should fix it.</string>
+  <string name="history_empty_filter_title">Nothing here</string>
+  <string name="history_empty_filter_hint">This filter found nothing on you.</string>
   <string name="history_filter_played">Played</string>
   <string name="history_filter_skipped">Skipped</string>
   <string name="history_filter_banned">Banned</string>
@@ -59,12 +63,14 @@
   <string name="collection_filter_rare">Rare</string>
   <string name="collection_filter_banned">Banned</string>
   <string name="collection_filter_undiscovered">Undiscovered</string>
-  <string name="collection_empty_filter_title">No matches</string>
-  <string name="collection_empty_filter_hint">No cards in the deck match this filter.</string>
+  <string name="collection_empty_banned_title">No banned cards</string>
+  <string name="collection_empty_banned_hint">How open-minded. Or you haven\'t seen them all yet.</string>
+  <string name="collection_empty_undiscovered_title">You\'ve seen it all</string>
+  <string name="collection_empty_undiscovered_hint">Nothing can shock you now. Do it all again, only better.</string>
   <string name="collection_search">Search cards…</string>
   <string name="collection_search_clear">Clear the search</string>
-  <string name="collection_search_empty_title">No matches</string>
-  <string name="collection_search_empty_hint">No card matches your search.</string>
+  <string name="collection_search_empty_title">No trace of it</string>
+  <string name="collection_search_empty_hint">There\'s no such card. Or you haven\'t drawn it yet.</string>
   <string name="collection_tile_locked_label">Undiscovered card</string>
   <string name="collection_tile_locked_placeholder">\?</string>
   <string name="collection_tile_banned_label">Banned card: %1$s</string>
@@ -73,8 +79,8 @@
   <string name="collection_tile_drawnRare_label">Discovered rare card: %1$s</string>
   <string name="collection_action_ban">Ban</string>
   <string name="collection_action_unban">Restore</string>
-  <string name="collection_toast_banned">Card banned</string>
-  <string name="collection_toast_restored">Card restored</string>
+  <string name="collection_toast_banned">Card banned. Case closed.</string>
+  <string name="collection_toast_restored">Card restored. No hard feelings.</string>
   <string name="settings_title">Settings</string>
   <string name="settings_language">Language</string>
   <string name="settings_language_fr">Français</string>
@@ -102,7 +108,7 @@
   <string name="settings_resetData_action">Reset</string>
   <string name="settings_resetData_confirm">This will erase your history and your banned cards. This action cannot be undone.</string>
   <string name="settings_resetData_confirm_synced">This will erase your history and your banned cards, here and on your partner\'s phone the next time the two sync. This action cannot be undone.</string>
-  <string name="settings_resetData_toast">Your data has been reset</string>
+  <string name="settings_resetData_toast">All erased. Nobody needs to know.</string>
   <string name="nav_home">Home</string>
   <string name="settings_tutorial">Tutorial</string>
   <string name="tutorial_welcome_text">A quick tour, then on to the fun part. You can replay it anytime from Settings.</string>

@@ -141,9 +141,14 @@ fun HistoryScreen(
         }
         if (entries.isEmpty()) {
           item {
+            val banned = filter == HistoryFilter.BANNED
             EmptyState(
-              title = stringResource(R.string.history_empty_filter_title),
-              hint = stringResource(R.string.history_empty_filter_hint),
+              title = stringResource(
+                if (banned) R.string.collection_empty_banned_title else R.string.history_empty_filter_title
+              ),
+              hint = stringResource(
+                if (banned) R.string.collection_empty_banned_hint else R.string.history_empty_filter_hint
+              ),
               actionLabel = stringResource(R.string.common_showAll),
               onAction = { viewModel.setHistoryFilter(HistoryFilter.ALL) }
             )
