@@ -60,8 +60,8 @@ import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.qiaeru.couplecards.R
 import com.qiaeru.couplecards.deck.Card
+import com.qiaeru.couplecards.deck.CardText
 import com.qiaeru.couplecards.deck.Pile
-import com.qiaeru.couplecards.deck.ResolvedText
 import com.qiaeru.couplecards.deck.emojiOrDefault
 import com.qiaeru.couplecards.ui.common.AppIcon
 import com.qiaeru.couplecards.ui.common.HeightClass
@@ -110,7 +110,7 @@ private fun hyphensFor(title: String) = if (title.split(' ', '-').any { it.lengt
 internal fun CardFront(
   card: Card,
   label: String,
-  text: ResolvedText,
+  text: CardText,
   modifier: Modifier = Modifier,
   textShown: Boolean = true,
   cascade: Boolean = false,

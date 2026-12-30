@@ -27,14 +27,10 @@ data class Card(
 val SUPPORTED_LOCALES = listOf("fr", "en", "de", "it", "es")
 const val FALLBACK_LOCALE = "en"
 
-data class ResolvedText(val title: String, val description: String, val locale: String, val explanation: String = "")
+private val NoText = CardText("", "")
 
-fun Card.textFor(locale: String): ResolvedText {
-  val found = (listOf(locale, FALLBACK_LOCALE) + SUPPORTED_LOCALES).firstOrNull { translations.containsKey(it) }
-    ?: return ResolvedText("", "", locale)
-  val text = translations.getValue(found)
-  return ResolvedText(text.title, text.description, found, text.explanation)
-}
+fun Card.textFor(locale: String): CardText =
+  (listOf(locale, FALLBACK_LOCALE) + SUPPORTED_LOCALES).firstNotNullOfOrNull { translations[it] } ?: NoText
 
 fun Card.emojiOrDefault(): String = emoji ?: when (pile) {
   Pile.HOME -> "house"

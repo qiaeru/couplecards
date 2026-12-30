@@ -73,7 +73,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.currentStateAsState
 import com.qiaeru.couplecards.R
 import com.qiaeru.couplecards.deck.Card
-import com.qiaeru.couplecards.deck.ResolvedText
+import com.qiaeru.couplecards.deck.CardText
 import com.qiaeru.couplecards.ui.card.CARD_ASPECT
 import com.qiaeru.couplecards.ui.card.CardBack
 import com.qiaeru.couplecards.ui.card.CardFront
@@ -141,7 +141,7 @@ internal enum class CardExit { SKIP, PLAY, BAN }
 internal fun CardStage(
   card: Card,
   label: String,
-  text: ResolvedText,
+  text: CardText,
   animateReveal: Boolean,
   swipeEnabled: Boolean,
   modifier: Modifier = Modifier,
@@ -575,7 +575,7 @@ internal fun CardStage(
 
 /** What the card asks for, without the jokes. */
 @Composable
-private fun ExplanationSheet(text: ResolvedText, onDismiss: () -> Unit) {
+private fun ExplanationSheet(text: CardText, onDismiss: () -> Unit) {
   val type = MaterialTheme.typography
   val scheme = MaterialTheme.colorScheme
   Sheet(text.title, onDismiss) {

@@ -1492,7 +1492,6 @@ HSPLcom/qiaeru/couplecards/deck/DeckParser;->**(**)**
 HSPLcom/qiaeru/couplecards/deck/Pile$$ExternalSyntheticLambda0;->**(**)**
 HSPLcom/qiaeru/couplecards/deck/Pile$Companion;->**(**)**
 HSPLcom/qiaeru/couplecards/deck/Pile;->**(**)**
-HSPLcom/qiaeru/couplecards/deck/ResolvedText;->**(**)**
 HSPLcom/qiaeru/couplecards/draw/DrawKt$WhenMappings;->**(**)**
 HSPLcom/qiaeru/couplecards/draw/DrawKt;->**(**)**
 HSPLcom/qiaeru/couplecards/draw/PileCount;->**(**)**

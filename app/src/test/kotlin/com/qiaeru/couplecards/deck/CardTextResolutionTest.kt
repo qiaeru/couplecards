@@ -19,7 +19,7 @@ class CardTextResolutionTest {
 
     val resolved = card.textFor("fr")
 
-    assertEquals(ResolvedText("Titre", "Desc", "fr"), resolved)
+    assertEquals(CardText("Titre", "Desc"), resolved)
   }
 
   @Test
@@ -28,7 +28,7 @@ class CardTextResolutionTest {
 
     val resolved = card.textFor("de")
 
-    assertEquals(ResolvedText("Title", "Desc", "en"), resolved)
+    assertEquals(CardText("Title", "Desc"), resolved)
   }
 
   @Test
@@ -37,13 +37,13 @@ class CardTextResolutionTest {
 
     val resolved = card.textFor("it")
 
-    assertEquals(ResolvedText("Deutsch", "Desc", "de"), resolved)
+    assertEquals(CardText("Deutsch", "Desc"), resolved)
   }
 
   @Test
-  fun emptyCaseUsesAskedLocale() {
+  fun aCardWithoutTextStaysEmpty() {
     val resolved = cardWith().textFor("es")
 
-    assertEquals(ResolvedText("", "", "es"), resolved)
+    assertEquals(CardText("", ""), resolved)
   }
 }

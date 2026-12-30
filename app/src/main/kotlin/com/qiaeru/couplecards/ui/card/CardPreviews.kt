@@ -11,14 +11,12 @@ import androidx.compose.ui.unit.dp
 import com.qiaeru.couplecards.deck.Card
 import com.qiaeru.couplecards.deck.CardText
 import com.qiaeru.couplecards.deck.Pile
-import com.qiaeru.couplecards.deck.ResolvedText
 import com.qiaeru.couplecards.ui.theme.CouplecardsTheme
 import com.qiaeru.couplecards.ui.theme.pileColors
 
-private val SampleText = ResolvedText(
+private val SampleText = CardText(
   title = "Scientific curiosity",
-  description = "Visit to a chic sex shop. Inspect the accessories with an engineer's seriousness.",
-  locale = "en"
+  description = "Visit to a chic boutique for grown-ups. Inspect the shelves with an engineer's seriousness."
 )
 
 private fun sample(pile: Pile, foil: Boolean) = Card(
