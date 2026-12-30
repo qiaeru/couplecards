@@ -88,6 +88,17 @@ android {
   // every locale the app ships.
   androidResources {
     generateLocaleConfig = true
+    // Without it, the libraries bring their texts in some 80 languages, and
+    // Android takes the app for translated into all of them.
+    localeFilters += listOf("en", "fr", "de", "it", "es")
+  }
+
+  // Google Play would install the phone's languages only, and the language
+  // picker in Settings would find no text for the others.
+  bundle {
+    language {
+      enableSplit = false
+    }
   }
 }
 
