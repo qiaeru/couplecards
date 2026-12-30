@@ -1,0 +1,4 @@
+Zwei Handys über Bluetooth synchronisieren, in den Einstellungen: Entdeckte Karten, Verlauf und verbannte Karten bleiben auf beiden gleich.
+Karte nach rechts wischen zum Spielen, nach links für die nächste. Verbannt wird jetzt mit der Taste in der Ecke der Karte.
+Neue Animationen und Töne für jede Wahl.
+Karten verschwinden nach 500 Ziehungen nicht mehr aus der Sammlung.

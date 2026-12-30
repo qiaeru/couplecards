@@ -1,0 +1,4 @@
+Sync two phones over Bluetooth, from Settings: the cards you find, your history and your bans stay the same on both.
+Swipe right to play a card, left to skip it. Banning is now a button in the card's corner.
+New animations and sounds for each choice.
+Cards no longer disappear from the Collection after 500 draws.

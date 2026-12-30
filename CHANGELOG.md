@@ -6,6 +6,27 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-30
+
+### Added
+
+- Sync with your partner's phone over Bluetooth, from Settings: the cards you find, the history and the bans stay the same on both. The phones talk directly to each other while the app is open on both, with no account and no internet.
+- Playing, skipping and banning a card each have their own animation, sound and vibration, with a small celebration for a card you play.
+
+### Changed
+
+- A drawn card now has two choices: play it (swipe right) or skip it for another one (swipe left). A swipe no longer bans a card: that is a button in its corner.
+- The History shows which cards you played and which you skipped. Cards returned to the pile before this version count as skipped.
+
+### Fixed
+
+- Cards stay in the Collection after 500 draws. The oldest ones went back to "?", and a banned card among them could no longer be restored.
+- The card tilts the right way when the phone is held sideways, and no longer jumps when it is held upright.
+- History dates are in English, like the rest of the app, on a phone set to a language the app doesn't speak.
+- On Google Play, the app comes with all five languages, whatever the language of the phone.
+- On Android 12 and later, the app opens in the theme chosen in Settings, without a flash of the other one.
+- Two German cards and a Spanish title say what the card asks for.
+
 ## [1.0.0] - 2026-12-27
 
 First release of Couplecards for Android. It replaces the self-hosted web app of the same name.
@@ -21,5 +42,6 @@ First release of Couplecards for Android. It replaces the self-hosted web app of
 - A guided tour on the first launch.
 - No account, no ads, no tracking, and no internet permission. Android backup includes your data only when it is encrypted.
 
-[Unreleased]: https://github.com/qiaeru/couplecards/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/qiaeru/couplecards/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/qiaeru/couplecards/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/qiaeru/couplecards/releases/tag/v1.0.0

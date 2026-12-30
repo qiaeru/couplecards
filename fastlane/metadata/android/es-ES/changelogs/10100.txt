@@ -1,0 +1,4 @@
+Sincronizad dos móviles por Bluetooth, desde los ajustes: cartas descubiertas, historial y cartas vetadas serán iguales en ambos.
+Desliza la carta a la derecha para jugarla, a la izquierda para pasar. Para vetarla hay un botón en su esquina.
+Nuevas animaciones y sonidos para cada elección.
+Las cartas ya no desaparecen de la Colección tras 500 tiradas.

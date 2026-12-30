@@ -1,0 +1,4 @@
+Sincronizzate due telefoni via Bluetooth, dalle impostazioni: carte scoperte, cronologia e carte escluse restano uguali su entrambi.
+Scorri la carta a destra per giocarla, a sinistra per saltarla. Per escluderla c'è un pulsante nel suo angolo.
+Nuove animazioni e nuovi suoni per ogni scelta.
+Le carte non spariscono più dalla Collezione dopo 500 estrazioni.

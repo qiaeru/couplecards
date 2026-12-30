@@ -1,0 +1,4 @@
+Synchronisez deux téléphones par Bluetooth, depuis les paramètres : cartes découvertes, historique et cartes bannies restent les mêmes sur les deux.
+Glissez une carte vers la droite pour la jouer, vers la gauche pour la passer. Pour la bannir, touchez le bouton dans son coin.
+De nouvelles animations et de nouveaux sons pour chaque choix.
+Les cartes ne disparaissent plus de la Collection après 500 tirages.
