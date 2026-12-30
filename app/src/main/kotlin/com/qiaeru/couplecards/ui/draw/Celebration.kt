@@ -79,7 +79,6 @@ internal fun Celebration(card: Card, onDone: () -> Unit) {
   val confettiColors = listOf(pile.accent, scheme.surfaceContainerLowest, scheme.secondary, scheme.tertiary, scheme.primary)
 
   val still = if (reduced) 1f else 0f
-  val cover = remember { Animatable(still) }
   val bloom = remember { Animatable(still) }
   val picture = remember { Animatable(still) }
   val words = remember { Animatable(still) }
@@ -88,7 +87,6 @@ internal fun Celebration(card: Card, onDone: () -> Unit) {
 
   LaunchedEffect(card) {
     if (!reduced) {
-      launch { cover.animateTo(1f, tween(120)) }
       launch { bloom.animateTo(1f, spring(dampingRatio = 0.45f, stiffness = 260f)) }
       launch { confetti.burst(card.foil) }
       launch { dance.animateTo(1f, tween(PARTY_MS.toInt())) }
@@ -112,16 +110,19 @@ internal fun Celebration(card: Card, onDone: () -> Unit) {
   BoxWithConstraints(
     modifier = Modifier
       .fillMaxSize()
-      .graphicsLayer { alpha = cover.value * (1f - leave.value) }
+      // Opaque from the first frame: Home is already coming back underneath, and
+      // would show through a fade in.
+      .graphicsLayer { alpha = 1f - leave.value }
       .background(pile.container)
       .pointerInput(Unit) { detectTapGestures { currentOnDone() } },
     contentAlignment = Alignment.Center
   ) {
     val side = min(maxWidth * 0.58f, maxHeight * 0.36f)
     Canvas(Modifier.fillMaxSize()) {
-      // The burst settles into a cookie as it grows.
+      // The burst settles into a cookie as it grows. It starts about the size
+      // of the shape behind the card, which it takes over from.
       Morphs.stage.toPath((1f - bloom.value).coerceIn(0f, 1f), backdrop)
-      drawShape(backdrop, backdropColor, center, side.toPx() * 2.3f * bloom.value.coerceAtLeast(0f), degrees = 60f * dance.value)
+      drawShape(backdrop, backdropColor, center, side.toPx() * 2.3f * (0.8f + 0.2f * bloom.value), degrees = 60f * dance.value)
     }
     Column(
       modifier = Modifier.windowInsetsPadding(WindowInsets.safeDrawing).padding(horizontal = 24.dp),

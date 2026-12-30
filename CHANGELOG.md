@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 
 ## [Unreleased]
 
+### Fixed
+
+- Home no longer flashes behind the celebration of a card you play.
+
 ## [1.2.0] - 2026-12-30
 
 ### Added
