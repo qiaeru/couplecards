@@ -205,6 +205,20 @@ class GameViewModelTest {
   }
 
   @Test
+  fun aRestoredScreenGetsItsCardBack() = runTest {
+    val viewModel = viewModel()
+
+    assertFalse(viewModel.resumeDraw("gone"))
+    assertTrue(viewModel.resumeDraw("home-a"))
+    assertEquals("home-a", viewModel.currentCard.value?.id)
+
+    assertTrue(viewModel.playCurrent())
+    assertFalse(viewModel.resumeDraw("home-a"))
+    assertNull(viewModel.currentCard.value)
+    assertEquals(1, repository.state.first().history.size)
+  }
+
+  @Test
   fun banCardBansWithoutWritingHistory() = runTest {
     val viewModel = viewModel()
 

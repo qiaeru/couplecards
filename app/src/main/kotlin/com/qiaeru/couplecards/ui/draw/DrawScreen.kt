@@ -117,10 +117,11 @@ fun DrawScreen(
     currentOnInactive()
   }
 
-  // No card to show: it was played or banned, the partner has just banned the
-  // last one of the pile, or Android restored this screen after closing the app.
+  // No card to show: it was played or banned, or the partner has just banned
+  // the last one of the pile. When Android closed the app in the background and
+  // restored this screen, the revealed card comes back instead.
   LaunchedEffect(currentCard == null) {
-    if (currentCard == null) onExit()
+    if (currentCard == null && revealedId?.let(viewModel::resumeDraw) != true) onExit()
   }
 
   // The card is let go before the screen leaves: keep showing it meanwhile.

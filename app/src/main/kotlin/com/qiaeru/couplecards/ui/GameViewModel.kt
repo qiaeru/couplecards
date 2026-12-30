@@ -96,6 +96,14 @@ class GameViewModel(
     return drawFrom(state, pile)
   }
 
+  /** Puts back the card on screen when Android closed the app. False once this run of the app has drawn a card. */
+  fun resumeDraw(cardId: String): Boolean {
+    if (mutableDraws.value > 0) return false
+    mutableCurrentCard.value = cardsById[cardId] ?: return false
+    mutableDraws.value++
+    return true
+  }
+
   private fun drawFrom(state: PlayerState, pile: Pile): Boolean {
     val recentIds = recentCardIds(pile, state.history, cardsById)
     val card = drawCard(pile, deck, state.bans.keys, recentIds, random) ?: return false
