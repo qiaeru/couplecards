@@ -1,0 +1,4 @@
+Eine Karte ist unklar? Die neue Taste „?“ auf jeder Karte erklärt in klaren Worten, was zu tun ist.
+Die Karte neigt sich jetzt entgegen der Bewegung des Handys, wie beim Blick durch ein Fenster.
+Im Verlauf verschwinden wiederhergestellte Karten aus dem Filter „Verbannt“.
+Das Zeichen „Spielen“ ist beim Wischen besser zu sehen.

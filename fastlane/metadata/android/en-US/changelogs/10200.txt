@@ -1,0 +1,4 @@
+Not sure what a card wants? The new "?" button on each card explains it in plain words.
+The card now leans against the movement of your phone, like a view through a window.
+In the History, restored cards leave the Banned filter.
+The "Play" badge is easier to see while you swipe.

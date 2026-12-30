@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-30
+
 ### Added
 
 - Every card has a small "?" button that says in plain words what to do, for when the joke gets in the way.
@@ -59,6 +61,7 @@ First release of Couplecards for Android. It replaces the self-hosted web app of
 - A guided tour on the first launch.
 - No account, no ads, no tracking, and no internet permission. Android backup includes your data only when it is encrypted.
 
-[Unreleased]: https://github.com/qiaeru/couplecards/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/qiaeru/couplecards/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/qiaeru/couplecards/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/qiaeru/couplecards/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/qiaeru/couplecards/releases/tag/v1.0.0

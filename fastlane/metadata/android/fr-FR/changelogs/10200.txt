@@ -1,0 +1,4 @@
+Une carte pas claire ? Le nouveau bouton « ? » sur chaque carte explique simplement quoi faire.
+La carte s'incline maintenant à l'inverse du téléphone, comme vue à travers une fenêtre.
+Dans l'historique, les cartes restaurées quittent le filtre Bannies.
+La pastille « Jouer » se voit mieux pendant le glissement.

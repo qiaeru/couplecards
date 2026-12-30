@@ -1,0 +1,4 @@
+¿No entiendes una carta? El nuevo botón «?» de cada carta explica con palabras sencillas qué hay que hacer.
+La carta se inclina ahora al contrario que el móvil, como vista a través de una ventana.
+En el historial, las cartas restauradas salen del filtro Vetadas.
+La insignia «Jugar» se ve mejor al deslizar.
