@@ -506,7 +506,7 @@
       "foil": true,
       "emoji": "love-letter",
       "title": "Lotterie der Wünsche",
-      "description": "Jeder notiert drei Wünsche, die rot werden lassen, einer wird gezogen. Sofort fällig."
+      "description": "Jeder notiert drei Wünsche, die einen rot werden lassen, einer wird gezogen. Sofort fällig."
     },
     {
       "id": "home-075",
@@ -1009,7 +1009,7 @@
       "pile": "outdoor",
       "emoji": "water-pistol",
       "title": "Lasertag",
-      "description": "Kampf auf Leben und Tod gegen Fremde. Wer den anderen trifft, zahlt sofort eine Strafe."
+      "description": "Kampf auf Leben und Tod gegen Fremde. Berühren wir uns aus Versehen, sofort Strafe."
     },
     {
       "id": "out-069",
