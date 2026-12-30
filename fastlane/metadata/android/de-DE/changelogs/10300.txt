@@ -1,0 +1,5 @@
+Die App scherzt jetzt so viel wie ihre Karten, sogar auf leeren Seiten. Darum hatte niemand gebeten.
+Eine gezogene Karte wartet auf euch, auch wenn Android die App schließt.
+Siebzig Kartentexte klingen besser, in allen Sprachen.
+Die Einstellungen zeigen, wie es um die Synchronisierung steht.
+Die Suche in der Sammlung findet mehr Karten.

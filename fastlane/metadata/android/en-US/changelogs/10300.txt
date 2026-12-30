@@ -1,0 +1,5 @@
+The app now jokes as much as the cards do, down to its empty screens. Nobody asked for it.
+A card you have drawn waits for you, even if Android closes the app.
+Seventy card texts read better, in every language.
+Settings tells you where the sync with your partner stands.
+The Collection search finds more cards.
