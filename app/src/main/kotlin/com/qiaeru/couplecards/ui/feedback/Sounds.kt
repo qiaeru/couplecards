@@ -22,15 +22,16 @@ object Sounds {
   private val revealPcm by lazy { SoundSynth.reveal(false) }
   private val revealFoilPcm by lazy { SoundSynth.reveal(true) }
   private val banPcm by lazy { SoundSynth.ban() }
-  private val returnedPcm by lazy { SoundSynth.returned() }
-  private val redrawPcm by lazy { SoundSynth.redraw() }
+  private val acceptedPcm by lazy { SoundSynth.accepted() }
+  private val restoredPcm by lazy { SoundSynth.restored() }
+  private val skippedPcm by lazy { List(SoundSynth.skipSteps, SoundSynth::skipped) }
 
   // Used on the executor only.
   private var chargeTrack: AudioTrack? = null
 
   /** Renders every sound ahead, so none of them starts late the first time. */
   fun prepare() = schedule {
-    val sounds = listOf(drawPcm, chargePcm, revealPcm, revealFoilPcm, banPcm, returnedPcm, redrawPcm)
+    val sounds = listOf(drawPcm, chargePcm, revealPcm, revealFoilPcm, banPcm, acceptedPcm, restoredPcm) + skippedPcm
     check(sounds.all { it.isNotEmpty() })
   }
 
@@ -48,9 +49,12 @@ object Sounds {
 
   fun ban() = schedule { play(banPcm) }
 
-  fun returned() = schedule { play(returnedPcm) }
+  fun accepted() = schedule { play(acceptedPcm) }
 
-  fun redraw() = schedule { play(redrawPcm) }
+  fun restored() = schedule { play(restoredPcm) }
+
+  /** [streak] counts the skips in a row before this one. */
+  fun skipped(streak: Int) = schedule { play(skippedPcm[streak.coerceAtMost(skippedPcm.lastIndex)]) }
 
   private fun schedule(action: () -> Unit) {
     // Rendering and track creation must not block the UI thread. A sound

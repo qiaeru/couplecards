@@ -17,14 +17,17 @@
   <string name="home_pile_lowHint">Presque vide</string>
   <string name="home_pile_empty_allBanned">La pioche « %1$s » est vide : toutes ses cartes sont bannies. Restaurez-en dans la Collection pour rejouer.</string>
   <string name="home_pile_empty_restore">Restaurer des cartes</string>
-  <string name="draw_action_ban">Bannir</string>
-  <string name="draw_action_return">Remettre dans la pioche</string>
-  <string name="draw_action_redraw">Tirer une autre carte de la même pioche</string>
+  <string name="draw_action_ban">Bannir cette carte</string>
+  <string name="draw_action_skip">Passer</string>
+  <string name="draw_action_play">Jouer</string>
   <string name="draw_action_close">Fermer l’aperçu</string>
-  <string name="draw_swipe_ban">Bannir</string>
-  <string name="draw_swipe_return">Remettre\ndans la pioche</string>
   <string name="draw_foil_rare">Rare</string>
-  <string name="draw_toast_returned">Carte remise dans la pioche</string>
+  <string-array name="draw_played">
+    <item>Amusez-vous bien !</item>
+    <item>Profitez-en bien !</item>
+    <item>À vous de jouer !</item>
+    <item>C’est parti !</item>
+  </string-array>
   <string name="draw_toast_banned">Carte bannie</string>
   <string name="draw_toast_empty">Plus de cartes dans cette pioche</string>
   <string name="draw_inactivity">Retour à l’accueil après inactivité</string>
@@ -34,14 +37,16 @@
   <string name="history_empty_hint">Piochez votre première carte et elle apparaîtra ici.</string>
   <string name="history_empty_filter_title">Aucun résultat</string>
   <string name="history_empty_filter_hint">Aucune entrée de l’historique ne correspond à ce filtre.</string>
-  <string name="history_filter_returned">Remises</string>
+  <string name="history_filter_played">Jouées</string>
+  <string name="history_filter_skipped">Passées</string>
   <string name="history_filter_banned">Bannies</string>
   <string name="history_groups_today">Aujourd’hui</string>
   <string name="history_groups_yesterday">Hier</string>
   <string name="history_groups_week">Cette semaine</string>
   <string name="history_groups_month">Ce mois-ci</string>
   <string name="history_groups_older">Plus ancien</string>
-  <string name="history_action_returned">Remise\ndans la pioche</string>
+  <string name="history_action_played">Jouée</string>
+  <string name="history_action_skipped">Passée</string>
   <string name="history_action_banned">Bannie</string>
   <string name="history_card_deleted">(carte supprimée)</string>
   <string name="history_entry_drawnAt">Piochée le %1$s.</string>
@@ -87,11 +92,12 @@
   <string name="settings_palette_sunset">Coucher de soleil</string>
   <string name="settings_palette_lagoon">Lagon</string>
   <string name="settings_palette_meadow">Prairie</string>
-  <string name="settings_icon">Icône de l\'application</string>
-  <string name="settings_icon_hint">Elle change quand vous quittez l\'application.</string>
+  <string name="settings_icon">Icône de l’application</string>
+  <string name="settings_icon_hint">Elle change quand vous quittez l’application.</string>
   <string name="settings_resetData">Réinitialiser mes données</string>
   <string name="settings_resetData_action">Réinitialiser</string>
   <string name="settings_resetData_confirm">Cette action effacera votre historique et vos cartes bannies. Elle est irréversible.</string>
+  <string name="settings_resetData_confirm_synced">Cette action effacera votre historique et vos cartes bannies, ici et sur le téléphone de votre moitié à la prochaine synchronisation. Elle est irréversible.</string>
   <string name="settings_resetData_toast">Vos données ont été réinitialisées</string>
   <string name="nav_home">Accueil</string>
   <string name="settings_tutorial">Tutoriel</string>
@@ -99,7 +105,7 @@
   <string name="tutorial_home">La pioche « %1$s » propose des activités à faire chez vous, du canapé jusqu’à la chambre.</string>
   <string name="tutorial_outdoor">La pioche « %1$s » vous fait sortir : balades, sorties et quelques audaces au grand air.</string>
   <string name="tutorial_draw">Touchez une pioche pour tirer une carte. Certaines sont rares : plus coquines, plus timides aussi, elles brillent quand elles se montrent enfin.</string>
-  <string name="tutorial_choices">La carte ne vous dit rien ? Glissez-la vers la gauche pour la bannir (elle reste récupérable dans la Collection), ou vers la droite pour la remettre dans la pioche, d’où elle reviendra un autre jour. Les boutons font la même chose.</string>
+  <string name="tutorial_choices">La carte vous tente ? Glissez-la vers la droite pour la jouer. Sinon, glissez-la vers la gauche : elle retourne dans la pioche et une autre arrive. Les boutons font la même chose. Pour ne plus jamais la voir, bannissez-la avec le bouton dans son coin. Elle reste récupérable dans la Collection.</string>
   <string name="tutorial_nav">Tout le reste se trouve en bas : les cartes découvertes, votre historique et les paramètres.</string>
   <string name="tutorial_welcome_title">Bienvenue dans Couplecards</string>
   <string name="tutorial_next">Suivant</string>
@@ -108,10 +114,33 @@
   <string name="tutorial_step">Étape %1$d sur %2$d</string>
   <string name="settings_about">À propos</string>
   <string name="settings_support">Soutenir Couplecards</string>
-  <string name="settings_support_hint">L\'application est gratuite et sans publicité. Les dons passent par Ko-fi.</string>
+  <string name="settings_support_hint">L’application est gratuite et sans publicité. Les dons passent par Ko-fi.</string>
   <string name="settings_privacy">Politique de confidentialité</string>
   <string name="settings_sourceCode">Code source</string>
   <string name="settings_licenses">Licences</string>
+  <string name="settings_sync">Synchroniser avec votre moitié</string>
+  <string name="settings_sync_hint">Pour les couples qui ont chacun leur téléphone</string>
+  <string name="sync_intro">Un téléphone chacun ? Tirez sur l’un ou sur l’autre : les cartes découvertes, l’historique et les cartes bannies restent les mêmes sur les deux. Tout passe par Bluetooth, directement d’un téléphone à l’autre.</string>
+  <string name="sync_allow">Autoriser le Bluetooth</string>
+  <string name="sync_allow_hint">Android parle d’« appareils à proximité ». Couplecards s’en sert uniquement pour joindre le téléphone de votre moitié.</string>
+  <string name="sync_turnOn">Activer le Bluetooth</string>
+  <string name="sync_turnOn_hint">Le Bluetooth est désactivé sur ce téléphone.</string>
+  <string name="sync_choose">Quel est le téléphone de votre moitié ?</string>
+  <string name="sync_choose_hint">Ouvrez cette page sur les deux téléphones, puis choisissez l’autre. Ce que vous avez déjà chacun de votre côté sera réuni.</string>
+  <string name="sync_none">Aucun autre téléphone n’est encore associé à celui-ci. Associez-les dans les paramètres Bluetooth, puis revenez ici.</string>
+  <string name="sync_pair">Associer un téléphone</string>
+  <string name="sync_unpaired">%1$s n’est plus associé</string>
+  <string name="sync_unpaired_hint">Associez de nouveau les deux téléphones dans les paramètres Bluetooth.</string>
+  <string name="sync_waiting">Recherche de %1$s…</string>
+  <string name="sync_waiting_hint">Ouvrez aussi Couplecards sur l’autre téléphone et gardez-le à côté. La première fois, ouvrez-y cette page et acceptez la synchronisation.</string>
+  <string name="sync_connected">Synchronisé avec %1$s</string>
+  <string name="sync_connected_hint">Une carte tirée sur un téléphone apparaît aussi sur l’autre.</string>
+  <string name="sync_retry">Réessayer</string>
+  <string name="sync_stop">Arrêter la synchronisation</string>
+  <string name="sync_request_title">Synchroniser avec %1$s ?</string>
+  <string name="sync_request_text">Est-ce bien le téléphone de votre moitié ? Vos cartes, votre historique et vos cartes bannies seront réunis et resteront les mêmes sur les deux.</string>
+  <string name="sync_request_accept">Synchroniser</string>
+  <string name="sync_request_decline">Non merci</string>
   <plurals name="history_stats_draws">
     <item quantity="one">%1$s tirage</item>
     <item quantity="other">%1$s tirages</item>

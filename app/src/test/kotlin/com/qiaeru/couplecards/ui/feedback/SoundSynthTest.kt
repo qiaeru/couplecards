@@ -17,9 +17,9 @@ class SoundSynthTest {
     "reveal" to SoundSynth.reveal(false),
     "reveal-rare" to SoundSynth.reveal(true),
     "ban" to SoundSynth.ban(),
-    "returned" to SoundSynth.returned(),
-    "redraw" to SoundSynth.redraw()
-  )
+    "accepted" to SoundSynth.accepted(),
+    "restored" to SoundSynth.restored()
+  ) + (0 until SoundSynth.skipSteps).associate { "skipped-$it" to SoundSynth.skipped(it) }
 
   @Test
   fun everySoundIsAudibleAndNeverSaturates() {
@@ -40,7 +40,7 @@ class SoundSynthTest {
   @Test
   fun theSameSoundIsRenderedEachTime() {
     assertArrayEquals(SoundSynth.reveal(true), sounds.getValue("reveal-rare"))
-    assertArrayEquals(SoundSynth.redraw(), sounds.getValue("redraw"))
+    assertArrayEquals(SoundSynth.skipped(0), sounds.getValue("skipped-0"))
   }
 
   @Test
@@ -57,7 +57,7 @@ class SoundSynthTest {
   }
 
   @Test
-  fun aBanStepsDownAndAReturnStepsUp() {
+  fun aBanStepsDownAndAPlayedCardStepsUp() {
     fun stepsUp(pcm: ShortArray, first: Double, second: Double): Boolean {
       val start = SoundSynth.SAMPLE_RATE / 50
       val later = SoundSynth.SAMPLE_RATE / 5
@@ -65,7 +65,8 @@ class SoundSynthTest {
         strength(pcm, second, later) > strength(pcm, first, later)
     }
     assertTrue(stepsUp(sounds.getValue("ban"), first = 440.0, second = 293.66))
-    assertTrue(stepsUp(sounds.getValue("returned"), first = 440.0, second = 587.33))
+    assertTrue(stepsUp(sounds.getValue("accepted"), first = 440.0, second = 587.33))
+    assertTrue(stepsUp(sounds.getValue("restored"), first = 440.0, second = 587.33))
   }
 
   private fun energy(pcm: ShortArray, from: Int, to: Int): Double = (from until to).sumOf { pcm[it].toDouble() * pcm[it] }

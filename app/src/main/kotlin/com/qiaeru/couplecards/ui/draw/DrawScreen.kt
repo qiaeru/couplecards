@@ -1,25 +1,28 @@
 package com.qiaeru.couplecards.ui.draw
 
 import android.os.SystemClock
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.spring
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.FilledIconButton
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -27,6 +30,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -35,7 +39,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
@@ -48,9 +51,11 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.qiaeru.couplecards.R
+import com.qiaeru.couplecards.deck.Card
 import com.qiaeru.couplecards.deck.Pile
 import com.qiaeru.couplecards.deck.textFor
 import com.qiaeru.couplecards.ui.GameViewModel
+import com.qiaeru.couplecards.ui.common.AppIcon
 import com.qiaeru.couplecards.ui.common.BigButton
 import com.qiaeru.couplecards.ui.common.HeightClass
 import com.qiaeru.couplecards.ui.common.Logo
@@ -74,6 +79,7 @@ private const val INACTIVITY_MS = 30 * 60 * 1000L
 fun DrawScreen(
   pile: Pile,
   viewModel: GameViewModel,
+  onPlayed: (Card) -> Unit,
   onExit: () -> Unit,
   onInactive: () -> Unit
 ) {
@@ -111,11 +117,10 @@ fun DrawScreen(
     currentOnInactive()
   }
 
-  // A process death can restore this screen without a card to show.
-  LaunchedEffect(Unit) {
-    if (viewModel.currentCard.value == null) {
-      onExit()
-    }
+  // No card to show: it was played or banned, the partner has just banned the
+  // last one of the pile, or Android restored this screen after closing the app.
+  LaunchedEffect(currentCard == null) {
+    if (currentCard == null) onExit()
   }
 
   // The card is let go before the screen leaves: keep showing it meanwhile.
@@ -132,19 +137,47 @@ fun DrawScreen(
     if (settings.vibrations) Haptics.play(context, haptic)
   }
 
-  // Both ignore a second tap while the screen is leaving.
-  fun ban() {
-    if (!viewModel.banCurrent()) return
-    vibrate(Haptic.BAN)
-    if (settings.sounds) Sounds.ban()
-    onExit()
+  // The choice made for the card of this draw. The card first leaves the stage
+  // its own way, and only then is the choice written.
+  var exit by remember(draws) { mutableStateOf<CardExit?>(null) }
+  // Skips in a row: each one sounds a note higher.
+  var skips by remember { mutableIntStateOf(0) }
+
+  fun choose(choice: CardExit) {
+    if (exit != null || currentCard == null) return
+    exit = choice
+    actionsShown = false
+    vibrate(
+      when (choice) {
+        CardExit.SKIP -> Haptic.SKIP
+        CardExit.PLAY -> Haptic.ACCEPT
+        CardExit.BAN -> Haptic.BAN
+      }
+    )
+    if (settings.sounds) {
+      when (choice) {
+        CardExit.SKIP -> Sounds.skipped(skips)
+        CardExit.PLAY -> Sounds.accepted()
+        CardExit.BAN -> Sounds.ban()
+      }
+    }
   }
 
-  fun returnCard() {
-    if (!viewModel.returnCurrent()) return
-    vibrate(Haptic.RETURN)
-    if (settings.sounds) Sounds.returned()
-    onExit()
+  fun settle(choice: CardExit) {
+    when (choice) {
+      CardExit.SKIP -> {
+        skips++
+        revealedId = null
+        viewModel.skip()
+      }
+      // Leaves right away: leaving later would close the message that offers to
+      // undo the ban.
+      CardExit.PLAY -> if (viewModel.playCurrent()) {
+        onPlayed(card)
+        onExit()
+      }
+      CardExit.BAN -> if (viewModel.banCurrent()) onExit()
+    }
   }
 
   Box(
@@ -173,6 +206,20 @@ fun DrawScreen(
         animateReveal = revealedId != card.id,
         swipeEnabled = true,
         modifier = stageModifier,
+        // Off the swipes on purpose: people swipe left to see another card, not
+        // to lose this one.
+        corner = {
+          if (actionsShown) {
+            FilledIconButton(
+              onClick = { choose(CardExit.BAN) },
+              colors = IconButtonDefaults.filledIconButtonColors(
+                containerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
+                contentColor = MaterialTheme.colorScheme.error
+              )
+            ) { AppIcon(R.drawable.ic_ban, stringResource(R.string.draw_action_ban), 20.dp) }
+          }
+        },
+        exit = exit,
         onRevealStart = {
           actionsShown = false
           if (settings.sounds) Sounds.draw()
@@ -187,17 +234,10 @@ fun DrawScreen(
           actionsShown = true
         },
         onSwipeThreshold = { vibrate(Haptic.SWIPE_THRESHOLD) },
-        onSwipeCommit = { actionsShown = false },
-        onSwipe = { direction -> if (direction > 0) returnCard() else ban() }
+        onSwipe = ::choose,
+        onGone = ::settle
       )
     } }
-    val onRedraw = {
-      actionsShown = false
-      revealedId = null
-      vibrate(Haptic.REDRAW)
-      if (settings.sounds) Sounds.redraw()
-      viewModel.redraw()
-    }
     if (landscape) {
       // The card takes the height and the buttons stack beside it; the
       // wordmark is left out.
@@ -208,8 +248,8 @@ fun DrawScreen(
       ) {
         stage(Modifier.weight(1f))
         Box(Modifier.width(260.dp)) {
-          if (actionsShown) {
-            DrawActions(Modifier, pile, stacked = true, compact = true, onBan = ::ban, onReturn = ::returnCard, onRedraw = onRedraw)
+          LeavingActions(actionsShown) {
+            DrawActions(Modifier, pile, stacked = true, compact = true, onChoose = ::choose)
           }
         }
       }
@@ -227,72 +267,68 @@ fun DrawScreen(
       // lift the card back to the middle of the free space.
       // With a large font each button takes a row of its own.
       val largeFont = LocalDensity.current.fontScale >= 1.5f
-      stage(Modifier.padding(bottom = if (largeFont) 200.dp else if (compact) 72.dp else 104.dp))
-      if (actionsShown) {
+      stage(Modifier.padding(bottom = if (largeFont) 104.dp else if (compact) 40.dp else 56.dp))
+      LeavingActions(actionsShown, Modifier.align(Alignment.BottomCenter)) {
         DrawActions(
           modifier = Modifier
-            .align(Alignment.BottomCenter)
             .padding(start = 16.dp, end = 16.dp, bottom = if (compact) 12.dp else 20.dp),
           pile = pile,
           stacked = largeFont,
           compact = compact || largeFont,
-          onBan = ::ban,
-          onReturn = ::returnCard,
-          onRedraw = onRedraw
+          onChoose = ::choose
         )
       }
     }
   }
 }
 
-/** The three verdicts, springing up from the bottom one after the other. */
+/** Shows the buttons at once, since they spring in by themselves, and drops them out of the way after a choice. */
+@Composable
+private fun LeavingActions(visible: Boolean, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+  val motion = MaterialTheme.motionScheme
+  AnimatedVisibility(
+    visible = visible,
+    modifier = modifier,
+    enter = EnterTransition.None,
+    exit = slideOutVertically(motion.fastSpatialSpec()) { it } + fadeOut(motion.fastEffectsSpec())
+  ) { content() }
+}
+
+/** The two verdicts, springing up from the bottom one after the other, on the side their swipe goes. */
 @Composable
 private fun DrawActions(
   modifier: Modifier,
   pile: Pile,
   stacked: Boolean,
   compact: Boolean,
-  onBan: () -> Unit,
-  onReturn: () -> Unit,
-  onRedraw: () -> Unit
+  onChoose: (CardExit) -> Unit
 ) {
   val scheme = MaterialTheme.colorScheme
   val colors = pileColors(pile)
   val height = if (compact) ButtonDefaults.MinHeight else ButtonDefaults.MediumContainerHeight
-  val gap = 8.dp
-  val ban: @Composable (Modifier) -> Unit = {
+  val skip: @Composable (Modifier) -> Unit = {
     BigButton(
-      stringResource(R.string.draw_action_ban), R.drawable.ic_ban, onBan, it, height,
-      ButtonDefaults.buttonColors(containerColor = scheme.surfaceContainerLowest, contentColor = scheme.error)
+      stringResource(R.string.draw_action_skip), R.drawable.ic_redraw, { onChoose(CardExit.SKIP) }, it.springIn(0), height,
+      ButtonDefaults.buttonColors(containerColor = scheme.surfaceContainerLowest, contentColor = scheme.onSurface)
     )
   }
-  val giveBack: @Composable (Modifier) -> Unit = {
+  val play: @Composable (Modifier) -> Unit = {
     BigButton(
-      stringResource(R.string.draw_action_return), R.drawable.ic_return, onReturn, it, height,
+      stringResource(R.string.draw_action_play), R.drawable.ic_check, { onChoose(CardExit.PLAY) }, it.springIn(1), height,
       ButtonDefaults.buttonColors(containerColor = colors.accent, contentColor = colors.onAccent)
     )
   }
-  val redraw: @Composable (Modifier) -> Unit = {
-    BigButton(
-      stringResource(R.string.draw_action_redraw), R.drawable.ic_redraw, onRedraw, it, height,
-      ButtonDefaults.buttonColors(containerColor = lerp(colors.container, colors.accent, 0.16f), contentColor = colors.onContainer)
-    )
-  }
-  Column(
-    modifier = modifier.widthIn(max = 480.dp).fillMaxWidth(),
-    verticalArrangement = Arrangement.spacedBy(gap)
-  ) {
-    if (stacked) {
-      ban(Modifier.fillMaxWidth().springIn(0))
-      giveBack(Modifier.fillMaxWidth().springIn(1))
-    } else {
-      Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(gap)) {
-        // As wide as its label, which is a single word in some languages and must not break.
-        ban(Modifier.widthIn(min = 136.dp).width(IntrinsicSize.Max).fillMaxHeight().springIn(0))
-        giveBack(Modifier.weight(1f).fillMaxHeight().springIn(1))
-      }
+  val room = modifier.widthIn(max = 480.dp).fillMaxWidth()
+  if (stacked) {
+    Column(room, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+      play(Modifier.fillMaxWidth())
+      skip(Modifier.fillMaxWidth())
     }
-    redraw(Modifier.fillMaxWidth().springIn(2))
+  } else {
+    Row(room, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+      skip(Modifier.weight(1f))
+      play(Modifier.weight(1f))
+    }
   }
 }
 

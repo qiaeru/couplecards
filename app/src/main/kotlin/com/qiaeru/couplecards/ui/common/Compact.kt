@@ -7,6 +7,8 @@ import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.unit.DpSize
 import com.qiaeru.couplecards.deck.FALLBACK_LOCALE
+import com.qiaeru.couplecards.deck.SUPPORTED_LOCALES
+import java.util.Locale
 
 /** The window size in dp. */
 @Composable
@@ -35,12 +37,14 @@ internal fun isShortLandscape(): Boolean {
   return size.height.value <= 620 && size.width > size.height
 }
 
-/** The language the cards are shown in: the app's first locale. */
+/** The locale the texts are shown in: English when the app does not speak the phone's language. */
 @Composable
-internal fun cardLanguage(): String {
-  val locales = LocalConfiguration.current.locales
-  return if (locales.isEmpty) FALLBACK_LOCALE else locales[0].language
-}
+internal fun appLocale(): Locale =
+  LocalConfiguration.current.locales[0]?.takeIf { it.language in SUPPORTED_LOCALES } ?: Locale.forLanguageTag(FALLBACK_LOCALE)
+
+/** The language the cards are shown in. */
+@Composable
+internal fun cardLanguage(): String = appLocale().language
 
 /** Hyphenates titles with a large font only, when a long word may not fit its line. */
 @Composable

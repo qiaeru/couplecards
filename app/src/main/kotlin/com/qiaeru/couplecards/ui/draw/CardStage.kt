@@ -7,8 +7,8 @@ import android.hardware.Sensor
 import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
 import android.hardware.SensorManager
+import android.view.Surface
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.AnimationVector1D
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.Easing
 import androidx.compose.animation.core.LinearEasing
@@ -61,6 +61,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.util.VelocityTracker
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.preferredFrameRate
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -86,6 +87,7 @@ import com.qiaeru.couplecards.ui.feedback.isLowEndDevice
 import com.qiaeru.couplecards.ui.theme.Morphs
 import com.qiaeru.couplecards.ui.theme.drawShape
 import com.qiaeru.couplecards.ui.theme.pileColors
+import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
@@ -105,6 +107,9 @@ private const val REDUCED_DELAY_MS = 150L
 
 private val EaseIn = CubicBezierEasing(0.5f, 0f, 0.75f, 0f)
 
+/** For a thrown card, which already has some speed when the finger lets go. */
+private val EaseAway = CubicBezierEasing(0.4f, 0.1f, 1f, 1f)
+
 private const val TILT_MAX = 14f
 private const val ORIENTATION_CLAMP = 22f
 private const val DRAG_THRESHOLD = 8f
@@ -112,14 +117,19 @@ private const val SWIPE_MIN = 90f
 private const val SWIPE_FULL = 120f
 private const val SWIPE_RATIO = 1.5f
 private const val FLICK_VELOCITY = 450f
-private const val EXIT_MS = 350
+private const val EXIT_MS = 320
+private const val BAN_MS = 340
+
+/** How a card leaves the stage, once its fate is chosen. */
+internal enum class CardExit { SKIP, PLAY, BAN }
 
 /**
  * The draw stage: a big shape turns behind the card. On a draw the card
  * springs in, shakes as the shape on its back swells into a burst, flips
  * over with a bounce and throws confetti. It then floats, tilts under the
- * finger or with the phone, and is swiped left to ban or right to return
- * when [swipeEnabled].
+ * finger or with the phone, and is swiped left to skip or right to play
+ * when [swipeEnabled]. A choice sets [exit]: the card leaves in its own way,
+ * then [onGone] comes.
  *
  * [animateReveal] false shows the card already turned over (a preview, or
  * a draw restored after a rotation). [cardModifier] goes on the card itself.
@@ -134,13 +144,15 @@ internal fun CardStage(
   swipeEnabled: Boolean,
   modifier: Modifier = Modifier,
   cardModifier: Modifier = Modifier,
+  corner: @Composable () -> Unit = {},
+  exit: CardExit? = null,
   onRevealStart: () -> Unit = {},
   onCharge: () -> Unit = {},
   onLanded: () -> Unit = {},
   onRevealed: () -> Unit = {},
   onSwipeThreshold: () -> Unit = {},
-  onSwipeCommit: () -> Unit = {},
-  onSwipe: (direction: Int) -> Unit = {}
+  onSwipe: (CardExit) -> Unit = {},
+  onGone: (CardExit) -> Unit = {}
 ) {
   val reduced = LocalReducedMotion.current
   val density = LocalDensity.current
@@ -155,7 +167,7 @@ internal fun CardStage(
   val currentOnLanded by rememberUpdatedState(onLanded)
   val currentOnSwipe by rememberUpdatedState(onSwipe)
   val currentOnThreshold by rememberUpdatedState(onSwipeThreshold)
-  val currentOnSwipeCommit by rememberUpdatedState(onSwipeCommit)
+  val currentOnGone by rememberUpdatedState(onGone)
 
   // A preview starts turned over, or its first frame would show the back.
   val alpha = remember { Animatable(if (animateReveal) 0f else 1f) }
@@ -179,8 +191,8 @@ internal fun CardStage(
   var tz by remember { mutableFloatStateOf(0f) }
   var rx by remember { mutableFloatStateOf(0f) }
   var ry by remember { mutableFloatStateOf(0f) }
-  var banLabel by remember { mutableFloatStateOf(0f) }
-  var returnLabel by remember { mutableFloatStateOf(0f) }
+  var skipLabel by remember { mutableFloatStateOf(0f) }
+  var playLabel by remember { mutableFloatStateOf(0f) }
   var exitAlpha by remember { mutableFloatStateOf(1f) }
   var dragging by remember { mutableStateOf(false) }
   var returnJob by remember { mutableStateOf<Job?>(null) }
@@ -196,7 +208,7 @@ internal fun CardStage(
     textShown = false
     cascade = false
     tx = 0f; tz = 0f; rx = 0f; ry = 0f
-    banLabel = 0f; returnLabel = 0f; exitAlpha = 1f
+    skipLabel = 0f; playLabel = 0f; exitAlpha = 1f
     charge.snapTo(0f)
     burst.snapTo(0f)
     float.snapTo(0f)
@@ -235,7 +247,13 @@ internal fun CardStage(
         // Dies out at the very end, so the flip starts from a straight card.
         tz = sin(value * 46f) * 5f * value * ((1f - value) * 10f).coerceAtMost(1f)
       }
-      launch { lift.keys(520, EaseInOut, 0.45f to -44f, 1f to 0f) }
+      launch {
+        lift.animateTo(0f, keyframes {
+          durationMillis = 520
+          lift.value at 0 using EaseInOut
+          -44f at 234 using EaseInOut
+        })
+      }
       launch { scale.animateTo(1f, spring(dampingRatio = 0.42f, stiffness = 320f)) }
       launch { burst.animateTo(1f, spring(dampingRatio = 0.5f, stiffness = 200f)) }
       launch { turn.animateTo(180f, spring(dampingRatio = 0.6f, stiffness = 150f)) }
@@ -285,13 +303,13 @@ internal fun CardStage(
 
   fun smoothReturn() {
     returnJob?.cancel()
-    val start = floatArrayOf(tx, tz, rx, ry, banLabel, returnLabel)
+    val start = floatArrayOf(tx, tz, rx, ry, skipLabel, playLabel)
     returnJob = scope.launch {
       val progress = Animatable(0f)
       progress.animateTo(1f, spring(dampingRatio = 0.55f, stiffness = 400f)) {
         val k = 1f - value
         tx = start[0] * k; tz = start[1] * k; rx = start[2] * k; ry = start[3] * k
-        banLabel = max(0f, start[4] * k); returnLabel = max(0f, start[5] * k)
+        skipLabel = max(0f, start[4] * k); playLabel = max(0f, start[5] * k)
       }
     }
   }
@@ -318,7 +336,7 @@ internal fun CardStage(
   BoxWithConstraints(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
     // The stage sizes, from tall phones down to a phone on its side.
     val (stageW, stageH) = when {
-      landscape -> min(245f, maxHeight.value * 0.57f) to min(360f, maxHeight.value * 0.84f)
+      landscape -> minOf(245f, maxHeight.value * 0.57f, maxWidth.value) to min(360f, maxHeight.value * 0.84f)
       tier == HeightClass.TINY -> min(260f, maxWidth.value * 0.72f) to min(360f, maxHeight.value * 0.6f)
       tier == HeightClass.SHORT -> min(300f, maxWidth.value * 0.8f) to min(420f, maxHeight.value * 0.64f)
       else -> min(340f, maxWidth.value * 0.82f) to min(500f, maxHeight.value * 0.72f)
@@ -388,8 +406,8 @@ internal fun CardStage(
                   if (isPast) currentOnThreshold()
                 }
                 val intensity = min(abs(dx) / SWIPE_FULL, 1f)
-                returnLabel = if (dx > 0) intensity else 0f
-                banLabel = if (dx < 0) intensity else 0f
+                playLabel = if (dx > 0) intensity else 0f
+                skipLabel = if (dx < 0) intensity else 0f
               } else {
                 val px = (change.position.x / size.width).coerceIn(0f, 1f)
                 val py = (change.position.y / size.height).coerceIn(0f, 1f)
@@ -409,17 +427,7 @@ internal fun CardStage(
               if (!takenBack && (flick || distance)) {
                 val direction = sign(dx).toInt()
                 revealed = false
-                currentOnSwipeCommit()
-                scope.launch {
-                  val from = floatArrayOf(tx, tz)
-                  val out = Animatable(0f)
-                  out.animateTo(1f, tween(EXIT_MS, easing = EaseIn)) {
-                    tx = from[0] + (direction * cardW * 1.3f - from[0]) * value
-                    tz = from[1] + (direction * 18f - from[1]) * value
-                    exitAlpha = 1f - value
-                  }
-                  currentOnSwipe(direction)
-                }
+                currentOnSwipe(if (direction > 0) CardExit.PLAY else CardExit.SKIP)
               } else {
                 smoothReturn()
               }
@@ -472,50 +480,91 @@ internal fun CardStage(
             cascade = cascade,
             // A preview shows a card, it does not draw one.
             announce = revealed && swipeEnabled,
-            tilt = { Offset(ry / TILT_MAX, -rx / TILT_MAX) }
+            tilt = { Offset(ry / TILT_MAX, -rx / TILT_MAX) },
+            corner = corner
           )
         }
       }
       if (swipeEnabled) {
         SwipeLabel(
-          text = stringResource(R.string.draw_swipe_ban),
-          icon = R.drawable.ic_ban,
-          container = scheme.error,
-          content = scheme.onError,
-          progress = { banLabel },
+          text = stringResource(R.string.draw_action_skip),
+          icon = R.drawable.ic_redraw,
+          container = scheme.inverseSurface,
+          content = scheme.inverseOnSurface,
+          progress = { skipLabel },
           modifier = Modifier.align(Alignment.Center)
         )
         SwipeLabel(
-          text = stringResource(R.string.draw_swipe_return),
-          icon = R.drawable.ic_return,
-          container = scheme.inverseSurface,
-          content = scheme.inverseOnSurface,
-          progress = { returnLabel },
+          text = stringResource(R.string.draw_action_play),
+          icon = R.drawable.ic_check,
+          container = pile.accent,
+          content = pile.onAccent,
+          progress = { playLabel },
           modifier = Modifier.align(Alignment.Center)
         )
       }
     }
 
+    // The card leaves from wherever the finger let go of it.
+    LaunchedEffect(exit) {
+      if (exit == null) return@LaunchedEffect
+      returnJob?.cancel()
+      revealed = false
+      settled = false
+      lively = true
+      val x = tx
+      val z = tz
+      val swiped = abs(x) > DRAG_THRESHOLD
+      suspend fun animate(ms: Int, easing: Easing, frame: (Float) -> Unit) {
+        Animatable(0f).animateTo(1f, tween(ms, easing = easing)) { frame(value) }
+      }
+      suspend fun throwTo(direction: Int, fromX: Float, fromZ: Float) = animate(EXIT_MS, EaseAway) {
+        tx = fromX + (direction * cardW * 1.3f - fromX) * it
+        tz = fromZ + (direction * 18f - fromZ) * it
+        exitAlpha = 1f - it
+      }
+      when {
+        reduced -> exitAlpha = 0f
+        exit == CardExit.SKIP -> {
+          // A small run-up to the right before it flies off.
+          if (!swiped) animate(110, EaseInOut) { tx = 26f * it; tz = 5f * it }
+          throwTo(-1, tx, tz)
+        }
+        exit == CardExit.PLAY && swiped -> throwTo(1, x, z)
+        exit == CardExit.PLAY -> {
+          // Jumps for joy, wiggling, then dives into the celebration.
+          launch { scale.animateTo(1.1f, spring(dampingRatio = 0.45f, stiffness = 420f)) }
+          launch {
+            lift.animateTo(0f, keyframes {
+              durationMillis = 300
+              -56f at 150 using EaseInOut
+            })
+          }
+          animate(300, LinearEasing) { tz = 7f * sin(it * 3 * PI.toFloat()) }
+          launch { scale.animateTo(1.35f, tween(130, easing = EaseIn)) }
+          animate(130, EaseIn) { exitAlpha = 1f - it }
+        }
+        else -> {
+          // Swells in surprise, then spins down the drain and goes up in smoke.
+          scale.animateTo(1.07f, tween(110, easing = EaseInOut))
+          launch { scale.animateTo(0.04f, tween(BAN_MS, easing = EaseIn)) }
+          animate(BAN_MS, EaseIn) {
+            tx = x * (1f - it)
+            tz = z - 300f * it
+            exitAlpha = ((1f - it) * 5f).coerceAtMost(1f)
+          }
+          exitAlpha = 0f
+          confetti.puff()
+        }
+      }
+      currentOnGone(exit)
+    }
+
+    val smokeColors = listOf(scheme.surfaceContainerLowest, lerp(pile.container, scheme.surfaceContainerLowest, 0.5f))
     Canvas(Modifier.fillMaxSize().then(frameRate)) {
-      with(confetti) { draw(confettiColors) }
+      with(confetti) { draw(if (smoke) smokeColors else confettiColors) }
     }
   }
-}
-
-private suspend fun Animatable<Float, AnimationVector1D>.keys(
-  durationMillis: Int,
-  easing: Easing,
-  vararg points: Pair<Float, Float>
-) {
-  val from = value
-  animateTo(
-    points.last().second,
-    keyframes {
-      this.durationMillis = durationMillis
-      from at 0 using easing
-      for ((fraction, v) in points.dropLast(1)) v at (fraction * durationMillis).toInt() using easing
-    }
-  )
 }
 
 /** The verdict of a swipe, popping over the card as it nears the threshold. */
@@ -558,35 +607,43 @@ private fun SwipeLabel(
 @Composable
 private fun GyroTilt(enabled: Boolean, onTilt: (rx: Float, ry: Float) -> Unit) {
   val context = LocalContext.current
+  val view = LocalView.current
   val currentOnTilt by rememberUpdatedState(onTilt)
-  DisposableEffect(enabled, context) {
+  DisposableEffect(enabled, context, view) {
     if (!enabled) return@DisposableEffect onDispose {}
     val manager = context.getSystemService(Context.SENSOR_SERVICE) as? SensorManager
     val sensor = manager?.getDefaultSensor(Sensor.TYPE_GAME_ROTATION_VECTOR)
       ?: manager?.getDefaultSensor(Sensor.TYPE_ROTATION_VECTOR)
     if (manager == null || sensor == null) return@DisposableEffect onDispose {}
     val matrix = FloatArray(9)
+    val rest = FloatArray(9)
+    var rested = false
     val angles = FloatArray(3)
-    var basePitch = Float.NaN
-    var baseRoll = Float.NaN
     var smoothX = 0f
     var smoothY = 0f
+    fun tilt(radians: Float) =
+      Math.toDegrees(radians.toDouble()).toFloat().coerceIn(-ORIENTATION_CLAMP, ORIENTATION_CLAMP) / ORIENTATION_CLAMP * TILT_MAX
     val listener = object : SensorEventListener {
       override fun onSensorChanged(event: SensorEvent) {
         SensorManager.getRotationMatrixFromVector(matrix, event.values)
-        SensorManager.getOrientation(matrix, angles)
-        val pitch = Math.toDegrees(angles[1].toDouble()).toFloat()
-        val roll = Math.toDegrees(angles[2].toDouble()).toFloat()
-        if (basePitch.isNaN()) {
-          basePitch = pitch
-          baseRoll = roll
+        if (!rested) {
+          matrix.copyInto(rest)
+          rested = true
           return
         }
-        val dBeta = (basePitch - pitch).coerceIn(-ORIENTATION_CLAMP, ORIENTATION_CLAMP)
-        val dGamma = (roll - baseRoll).coerceIn(-ORIENTATION_CLAMP, ORIENTATION_CLAMP)
+        // Not the difference of two getOrientation: its angles jump by 180
+        // degrees when the phone passes upright.
+        SensorManager.getAngleChange(angles, matrix, rest)
+        // The sensor keeps the axes of the phone, whichever way the screen is turned.
+        val (x, y) = when (view.display?.rotation) {
+          Surface.ROTATION_90 -> angles[2] to -angles[1]
+          Surface.ROTATION_180 -> -angles[1] to -angles[2]
+          Surface.ROTATION_270 -> -angles[2] to angles[1]
+          else -> angles[1] to angles[2]
+        }
         // A light low-pass filter: raw sensor readings jitter at rest.
-        smoothX += (-(dBeta / ORIENTATION_CLAMP) * TILT_MAX - smoothX) * 0.25f
-        smoothY += ((dGamma / ORIENTATION_CLAMP) * TILT_MAX - smoothY) * 0.25f
+        smoothX += (tilt(x) - smoothX) * 0.25f
+        smoothY += (tilt(y) - smoothY) * 0.25f
         currentOnTilt(smoothX, smoothY)
       }
 

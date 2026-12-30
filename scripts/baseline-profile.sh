@@ -41,7 +41,7 @@ back # Closes the guided tour.
 launch
 for _ in 1 2 3; do
   tap 540 700 4.5   # Home pile, reveal.
-  tap 540 2220 4.5  # Draw another.
+  tap 285 2220 4.5  # Skip.
   swipe 540 1000 1000 1000 250
 done
 tap 540 1650 4.5    # Outdoor pile.

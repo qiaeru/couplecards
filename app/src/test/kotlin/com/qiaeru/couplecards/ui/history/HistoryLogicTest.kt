@@ -18,9 +18,9 @@ class HistoryLogicTest {
   )
   private val cardsById = cards.associateBy { it.id }
 
-  private val homeEntry = entry("e1", "home-a", HistoryAction.RETURNED, 0)
+  private val homeEntry = entry("e1", "home-a", HistoryAction.SKIPPED, 0)
   private val outdoorEntry = entry("e2", "outdoor-a", HistoryAction.BANNED, 1)
-  private val missingEntry = entry("e3", "gone", HistoryAction.RETURNED, 2)
+  private val missingEntry = entry("e3", "gone", HistoryAction.SKIPPED, 2)
   private val entries = listOf(homeEntry, outdoorEntry, missingEntry)
 
   @Test
@@ -30,7 +30,7 @@ class HistoryLogicTest {
 
   @Test
   fun returnedAndBannedMatchTheAction() {
-    assertEquals(listOf(homeEntry, missingEntry), filterHistory(entries, HistoryFilter.RETURNED, cardsById))
+    assertEquals(listOf(homeEntry, missingEntry), filterHistory(entries, HistoryFilter.SKIPPED, cardsById))
     assertEquals(listOf(outdoorEntry), filterHistory(entries, HistoryFilter.BANNED, cardsById))
   }
 
@@ -41,7 +41,7 @@ class HistoryLogicTest {
   }
 
   @Test
-  fun anEntryWithAMissingCardOnlyMatchesAllReturnedAndBanned() {
+  fun anEntryWithAMissingCardOnlyMatchesAllAndItsVerdict() {
     val result = filterHistory(entries, HistoryFilter.ALL, cardsById)
     assertEquals(listOf(missingEntry), result.filter { it.id == "e3" })
     assertEquals(emptyList<HistoryEntry>(), filterHistory(entries, HistoryFilter.HOME, cardsById).filter { it.id == "e3" })
@@ -51,13 +51,13 @@ class HistoryLogicTest {
   @Test
   fun groupsCoverTodayYesterdayWeekMonthAndOlder() {
     val now = ZonedDateTime.of(2026, 6, 15, 12, 0, 0, 0, ZoneId.of("UTC"))
-    val today = entry("today", "home-a", HistoryAction.RETURNED, now.toEpochSecond() * 1000 - 60_000)
-    val yesterday = entry("yesterday", "home-a", HistoryAction.RETURNED, now.minusDays(1).toInstant().toEpochMilli())
-    val thisWeek = entry("week", "home-a", HistoryAction.RETURNED, now.minusDays(3).toInstant().toEpochMilli())
-    val lastWeek = entry("last-week", "home-a", HistoryAction.RETURNED, now.minusDays(7).toInstant().toEpochMilli())
-    val thisMonth = entry("month", "home-a", HistoryAction.RETURNED, now.minusDays(10).toInstant().toEpochMilli())
-    val lastMonth = entry("last-month", "home-a", HistoryAction.RETURNED, now.minusDays(30).toInstant().toEpochMilli())
-    val older = entry("older", "home-a", HistoryAction.RETURNED, now.minusDays(31).toInstant().toEpochMilli())
+    val today = entry("today", "home-a", HistoryAction.SKIPPED, now.toEpochSecond() * 1000 - 60_000)
+    val yesterday = entry("yesterday", "home-a", HistoryAction.SKIPPED, now.minusDays(1).toInstant().toEpochMilli())
+    val thisWeek = entry("week", "home-a", HistoryAction.SKIPPED, now.minusDays(3).toInstant().toEpochMilli())
+    val lastWeek = entry("last-week", "home-a", HistoryAction.SKIPPED, now.minusDays(7).toInstant().toEpochMilli())
+    val thisMonth = entry("month", "home-a", HistoryAction.SKIPPED, now.minusDays(10).toInstant().toEpochMilli())
+    val lastMonth = entry("last-month", "home-a", HistoryAction.SKIPPED, now.minusDays(30).toInstant().toEpochMilli())
+    val older = entry("older", "home-a", HistoryAction.SKIPPED, now.minusDays(31).toInstant().toEpochMilli())
 
     val groups = groupHistory(
       listOf(today, yesterday, thisWeek, lastWeek, thisMonth, lastMonth, older),
@@ -79,8 +79,8 @@ class HistoryLogicTest {
   @Test
   fun groupingKeepsEntryOrderAndSkipsEmptyGroups() {
     val now = ZonedDateTime.of(2026, 6, 15, 12, 0, 0, 0, ZoneId.of("UTC"))
-    val first = entry("first", "home-a", HistoryAction.RETURNED, now.minusDays(10).toInstant().toEpochMilli())
-    val second = entry("second", "home-a", HistoryAction.RETURNED, now.minusDays(20).toInstant().toEpochMilli())
+    val first = entry("first", "home-a", HistoryAction.SKIPPED, now.minusDays(10).toInstant().toEpochMilli())
+    val second = entry("second", "home-a", HistoryAction.SKIPPED, now.minusDays(20).toInstant().toEpochMilli())
 
     val groups = groupHistory(listOf(first, second), now)
 
@@ -94,7 +94,7 @@ class HistoryLogicTest {
     val zone = ZoneId.of("Europe/Paris")
     val now = ZonedDateTime.of(2026, 3, 30, 10, 0, 0, 0, zone)
     val drawnAt = ZonedDateTime.of(2026, 3, 29, 23, 30, 0, 0, zone).toInstant().toEpochMilli()
-    val entry = entry("dst", "home-a", HistoryAction.RETURNED, drawnAt)
+    val entry = entry("dst", "home-a", HistoryAction.SKIPPED, drawnAt)
 
     assertEquals(listOf(HistoryGroup.YESTERDAY to listOf(entry)), groupHistory(listOf(entry), now))
   }

@@ -3,6 +3,16 @@
 
     <uses-permission android:name="android.permission.VIBRATE" />
 
+    <!-- To sync with the partner's phone, already paired: no scan, so no
+         location either. A phone without Bluetooth can still install the app. -->
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission
+        android:name="android.permission.BLUETOOTH"
+        android:maxSdkVersion="30" />
+    <uses-feature
+        android:name="android.hardware.bluetooth"
+        android:required="false" />
+
     <application
         android:name=".CouplecardsApplication"
         android:allowBackup="true"
@@ -12,11 +22,11 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:windowSoftInputMode="adjustResize"
         android:theme="@style/Theme.Couplecards">
         <activity
             android:name=".CouplecardsActivity"
-            android:exported="false" />
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
 
         <!-- One launcher entry per icon; Settings enables the chosen one. -->
         <activity-alias

@@ -17,14 +17,17 @@
   <string name="home_pile_lowHint">Quasi vuoto</string>
   <string name="home_pile_empty_allBanned">Il mazzo «%1$s» è vuoto: tutte le sue carte sono escluse. Ripristinane qualcuna dalla Collezione per rigiocare.</string>
   <string name="home_pile_empty_restore">Ripristina le carte</string>
-  <string name="draw_action_ban">Escludi</string>
-  <string name="draw_action_return">Rimetti nel mazzo</string>
-  <string name="draw_action_redraw">Un\'altra dallo stesso mazzo</string>
+  <string name="draw_action_ban">Escludi questa carta</string>
+  <string name="draw_action_skip">Salta</string>
+  <string name="draw_action_play">Gioca</string>
   <string name="draw_action_close">Chiudi anteprima</string>
-  <string name="draw_swipe_ban">Escludi</string>
-  <string name="draw_swipe_return">Rimetti\nnel mazzo</string>
   <string name="draw_foil_rare">Rara</string>
-  <string name="draw_toast_returned">Carta rimessa nel mazzo</string>
+  <string-array name="draw_played">
+    <item>Buon divertimento!</item>
+    <item>Godetevela!</item>
+    <item>Tocca a voi!</item>
+    <item>Si comincia!</item>
+  </string-array>
   <string name="draw_toast_banned">Carta esclusa</string>
   <string name="draw_toast_empty">Nessuna carta in questo mazzo</string>
   <string name="draw_inactivity">Ritorno alla home per inattività</string>
@@ -34,14 +37,16 @@
   <string name="history_empty_hint">Pesca la tua prima carta e comparirà qui.</string>
   <string name="history_empty_filter_title">Nessun risultato</string>
   <string name="history_empty_filter_hint">Nessuna voce della cronologia corrisponde a questo filtro.</string>
-  <string name="history_filter_returned">Rimesse</string>
+  <string name="history_filter_played">Giocate</string>
+  <string name="history_filter_skipped">Saltate</string>
   <string name="history_filter_banned">Escluse</string>
   <string name="history_groups_today">Oggi</string>
   <string name="history_groups_yesterday">Ieri</string>
   <string name="history_groups_week">Questa settimana</string>
   <string name="history_groups_month">Questo mese</string>
   <string name="history_groups_older">Più vecchie</string>
-  <string name="history_action_returned">Rimessa\nnel mazzo</string>
+  <string name="history_action_played">Giocata</string>
+  <string name="history_action_skipped">Saltata</string>
   <string name="history_action_banned">Esclusa</string>
   <string name="history_card_deleted">(carta rimossa)</string>
   <string name="history_entry_drawnAt">Pescata il %1$s.</string>
@@ -92,6 +97,7 @@
   <string name="settings_resetData">Reimposta i miei dati</string>
   <string name="settings_resetData_action">Reimposta</string>
   <string name="settings_resetData_confirm">La cronologia e le carte escluse verranno cancellate. L\'operazione è irreversibile.</string>
+  <string name="settings_resetData_confirm_synced">La cronologia e le carte escluse verranno cancellate, qui e sul telefono della tua metà alla prossima sincronizzazione. L\'operazione è irreversibile.</string>
   <string name="settings_resetData_toast">Dati reimpostati</string>
   <string name="nav_home">Home</string>
   <string name="settings_tutorial">Tutorial</string>
@@ -99,7 +105,7 @@
   <string name="tutorial_home">Il mazzo «%1$s» propone cose da fare a casa, dal divano fino alla camera da letto.</string>
   <string name="tutorial_outdoor">Il mazzo «%1$s» vi porta fuori: passeggiate, uscite e qualche audacia all\'aria aperta.</string>
   <string name="tutorial_draw">Tocca un mazzo per pescare una carta. Alcune sono rare: più piccanti, anche più timide, e brillano quando finalmente si mostrano.</string>
-  <string name="tutorial_choices">Non ti va? Scorri la carta a sinistra per escluderla (puoi recuperarla dalla Collezione), o a destra per rimetterla nel mazzo per un altro giorno. I pulsanti fanno lo stesso.</string>
+  <string name="tutorial_choices">Ti tenta? Scorri la carta a destra per giocarla. Altrimenti scorrila a sinistra: torna nel mazzo e ne arriva un\'altra. I pulsanti fanno lo stesso. Se non vuoi vederla mai più, escludila con il pulsante nel suo angolo. Puoi recuperarla dalla Collezione.</string>
   <string name="tutorial_nav">Tutto il resto è qui sotto: le carte scoperte, la cronologia e le impostazioni.</string>
   <string name="tutorial_welcome_title">Ti diamo il benvenuto su Couplecards</string>
   <string name="tutorial_next">Avanti</string>
@@ -112,6 +118,29 @@
   <string name="settings_privacy">Informativa sulla privacy</string>
   <string name="settings_sourceCode">Codice sorgente</string>
   <string name="settings_licenses">Licenze</string>
+  <string name="settings_sync">Sincronizza con la tua metà</string>
+  <string name="settings_sync_hint">Per le coppie con un telefono a testa</string>
+  <string name="sync_intro">Un telefono a testa? Pescate da uno o dall\'altro: carte scoperte, cronologia e carte escluse restano uguali su entrambi. Passa tutto via Bluetooth, direttamente da un telefono all\'altro.</string>
+  <string name="sync_allow">Consenti il Bluetooth</string>
+  <string name="sync_allow_hint">Android parla di \"dispositivi nelle vicinanze\". Couplecards lo usa solo per raggiungere il telefono della tua metà.</string>
+  <string name="sync_turnOn">Attiva il Bluetooth</string>
+  <string name="sync_turnOn_hint">Il Bluetooth è disattivato su questo telefono.</string>
+  <string name="sync_choose">Qual è il telefono della tua metà?</string>
+  <string name="sync_choose_hint">Aprite questa pagina su entrambi i telefoni, poi scegliete l\'altro. Quello che avete già ciascuno verrà unito.</string>
+  <string name="sync_none">Nessun altro telefono è ancora associato a questo. Associateli nelle impostazioni Bluetooth, poi tornate qui.</string>
+  <string name="sync_pair">Associa un telefono</string>
+  <string name="sync_unpaired">%1$s non è più associato</string>
+  <string name="sync_unpaired_hint">Associate di nuovo i due telefoni nelle impostazioni Bluetooth.</string>
+  <string name="sync_waiting">Ricerca di %1$s…</string>
+  <string name="sync_waiting_hint">Aprite Couplecards anche sull\'altro telefono e tenetelo vicino. La prima volta, aprite lì questa pagina e accettate la sincronizzazione.</string>
+  <string name="sync_connected">Sincronizzato con %1$s</string>
+  <string name="sync_connected_hint">Una carta pescata su un telefono compare anche sull\'altro.</string>
+  <string name="sync_retry">Riprova</string>
+  <string name="sync_stop">Interrompi la sincronizzazione</string>
+  <string name="sync_request_title">Sincronizzare con %1$s?</string>
+  <string name="sync_request_text">È il telefono della tua metà? Carte, cronologia e carte escluse verranno unite e resteranno uguali su entrambi.</string>
+  <string name="sync_request_accept">Sincronizza</string>
+  <string name="sync_request_decline">No, grazie</string>
   <plurals name="history_stats_draws">
     <item quantity="one">%1$s pescata</item>
     <item quantity="other">%1$s pescate</item>

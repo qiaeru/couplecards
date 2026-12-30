@@ -106,7 +106,7 @@ fun CollectionScreen(
   var query by rememberSaveable { mutableStateOf("") }
   val language = cardLanguage()
   // Filtering the deck is the slow part here: it only reruns when an input changes.
-  val discovered = remember(uiState.playerState.history) { discoveredIds(uiState.playerState.history) }
+  val discovered = remember(uiState.playerState) { discoveredIds(uiState.playerState) }
   val banned = uiState.bannedIds
   // Key on the bans map, not on banned: banned is a fresh keys view each read.
   val scoped = remember(uiState.cards, filter, uiState.playerState.bans, discovered) {

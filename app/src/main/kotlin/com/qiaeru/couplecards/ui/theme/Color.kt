@@ -49,7 +49,7 @@ private fun seeds(palette: PaletteChoice) = when (palette) {
   PaletteChoice.COUPLECARDS, PaletteChoice.DYNAMIC -> Seeds(Hue(10f, 84f), Hue(5f, 26f), Hue(285f, 80f))
 }
 
-// Containers sit at tone 80 in the light theme, not Material's usual 90: they
+// Containers sit at tone 82 in the light theme, not Material's usual 90: they
 // fill half the screen and should read as color, not as tinted white.
 private fun Seeds.light() = lightColorScheme(
   primary = primary.tone(42),

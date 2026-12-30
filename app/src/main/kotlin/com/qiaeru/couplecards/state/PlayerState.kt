@@ -7,8 +7,12 @@ const val HISTORY_CAP = 500
 
 @Serializable
 enum class HistoryAction {
+  @SerialName("played")
+  PLAYED,
+
+  // Named before a card could be played.
   @SerialName("returned")
-  RETURNED,
+  SKIPPED,
 
   @SerialName("banned")
   BANNED
@@ -63,9 +67,24 @@ data class Settings(
   val tutorialSeen: Boolean = false
 )
 
+/** The phone this one syncs with, already paired in the Bluetooth settings of Android. */
+@Serializable
+data class Partner(val address: String, val name: String)
+
 @Serializable
 data class PlayerState(
+  /** The banned cards, each with the time of the ban. */
   val bans: Map<String, Long> = emptyMap(),
   val history: List<HistoryEntry> = emptyList(),
-  val settings: Settings = Settings()
+  /** Cards whose entries left the capped [history], with their last draw: they stay discovered. */
+  val drawnBefore: Map<String, Long> = emptyMap(),
+  val settings: Settings = Settings(),
+  // What follows lets two phones agree: see merge.
+  /** The restored cards, each with the time it was restored. */
+  val unbans: Map<String, Long> = emptyMap(),
+  /** Ids of the history entries taken back by an undo. */
+  val undone: Set<String> = emptySet(),
+  /** Everything up to this time was erased on both phones. */
+  val resetAt: Long = 0,
+  val partner: Partner? = null
 )

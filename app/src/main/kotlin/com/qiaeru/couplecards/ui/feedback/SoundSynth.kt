@@ -60,24 +60,46 @@ object SoundSynth {
     }
   }
 
-  /** Two muffled notes stepping down, the second one sagging: not this one. */
-  fun ban(): ShortArray = render(0.6, level = 0.45) {
+  /** Two muffled notes stepping down, the second one sagging, and a pop as the card goes up in smoke. */
+  fun ban(): ShortArray = render(0.75, level = 0.45) {
+    pop(from = 160.0, to = D5, glide = 0.04, decay = 0.12, gain = 0.7, start = BAN_POP_SECONDS)
     mallet(A4, decay = 0.16, gain = 0.8)
     mallet(D4, start = 0.11, decay = 0.28, gain = 1.0)
     pop(from = D4, to = 150.0, glide = 0.2, decay = 0.24, gain = 0.6, start = 0.11)
   }
 
-  /** Two notes stepping up and a small pop: back in the pile. */
-  fun returned(): ShortArray = render(0.6, level = 0.42) {
+  /** Two notes stepping up, then a bright chord and bells as the celebration opens. */
+  fun accepted(): ShortArray = render(1.9, level = 0.5) {
+    mallet(A4, decay = 0.25, gain = 0.7)
+    mallet(D5, start = 0.09, decay = 0.35, gain = 0.8)
+    mallet(D3, start = PARTY_SECONDS, decay = 0.9, gain = 0.6)
+    listOf(D4, A4, D5, FS5, A5).forEachIndexed { i, note ->
+      mallet(note, start = PARTY_SECONDS + i * 0.045, decay = 0.8, gain = 0.75)
+    }
+    listOf(D6, FS6, A6, FS6, A6, B6).forEachIndexed { i, note ->
+      bell(note, start = PARTY_SECONDS + 0.3 + i * 0.09, decay = 0.6, gain = 0.2)
+    }
+  }
+
+  /** Two notes stepping up and a small pop: a banned card is back. */
+  fun restored(): ShortArray = render(0.6, level = 0.42) {
     mallet(A4, decay = 0.25, gain = 0.8)
     mallet(D5, start = 0.09, decay = 0.35, gain = 0.9)
     pop(from = 400.0, to = A5, glide = 0.05, decay = 0.09, gain = 0.35, start = 0.09)
   }
 
-  /** The swish of a card swept off the table. */
-  fun redraw(): ShortArray = render(0.35, level = 0.22) {
+  /** The swish of a card swept off the table, with a note that climbs from one skip to the next. */
+  fun skipped(step: Int): ShortArray = render(0.45, level = 0.3) {
     swish(from = 900.0, to = 3_600.0, seconds = 0.2, gain = 1.0)
+    pop(from = SKIP_NOTES[step] / 2, to = SKIP_NOTES[step], glide = 0.05, decay = 0.16, gain = 0.5, start = 0.05)
   }
+
+  /** How many different [skipped] there are. */
+  val skipSteps get() = SKIP_NOTES.size
+
+  /** From the tap on Play to the celebration, and from the tap on Ban to the smoke. */
+  private const val PARTY_SECONDS = 0.43
+  private const val BAN_POP_SECONDS = 0.45
 
   private const val D3 = 146.83
   private const val A3 = 220.0
@@ -97,6 +119,8 @@ object SoundSynth {
   private const val FS6 = 1_479.98
   private const val A6 = 1_760.0
   private const val B6 = 1_975.53
+
+  private val SKIP_NOTES = listOf(D4, E4, FS4, A4, B4, D5, E5, FS5)
 
   /** Mixes [seconds] of sound, adds the room and brings the loudest sample to [level]. */
   private fun render(seconds: Double, level: Double, play: Mix.() -> Unit): ShortArray {

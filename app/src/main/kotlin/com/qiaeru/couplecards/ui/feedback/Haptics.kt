@@ -29,9 +29,18 @@ enum class Haptic(internal val pattern: LongArray, internal vararg val beats: Be
     longArrayOf(30, 40, 60),
     Beat(PRIMITIVE_QUICK_RISE, 0.5f), Beat(PRIMITIVE_CLICK, 1f), Beat(PRIMITIVE_TICK, 0.7f, 60), Beat(PRIMITIVE_TICK, 0.5f, 60)
   ),
-  RETURN(longArrayOf(25), Beat(PRIMITIVE_QUICK_FALL, 0.7f)),
-  BAN(longArrayOf(20, 40, 20), Beat(PRIMITIVE_CLICK, 0.7f), Beat(PRIMITIVE_CLICK, 1f, 60)),
-  REDRAW(longArrayOf(15), Beat(PRIMITIVE_TICK, 1f)),
+  // A tap, then two beats as the celebration opens.
+  ACCEPT(
+    longArrayOf(25, 385, 25, 60, 45),
+    Beat(PRIMITIVE_QUICK_FALL, 0.7f), Beat(PRIMITIVE_CLICK, 0.7f, 340), Beat(PRIMITIVE_CLICK, 1f, 70)
+  ),
+  RESTORE(longArrayOf(25), Beat(PRIMITIVE_QUICK_FALL, 0.7f)),
+  // Two knocks, then the pop of the smoke.
+  BAN(
+    longArrayOf(20, 40, 20, 350, 15),
+    Beat(PRIMITIVE_CLICK, 0.7f), Beat(PRIMITIVE_CLICK, 1f, 60), Beat(PRIMITIVE_TICK, 1f, 330)
+  ),
+  SKIP(longArrayOf(15), Beat(PRIMITIVE_TICK, 1f)),
   SWIPE_THRESHOLD(longArrayOf(8), Beat(PRIMITIVE_TICK, 0.7f))
 }
 

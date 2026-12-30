@@ -3,7 +3,7 @@
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg)](./LICENSE)
 [![Release](https://img.shields.io/github/v/release/qiaeru/couplecards)](https://github.com/qiaeru/couplecards/releases/latest)
 
-Couplecards is a deck of activity cards for couples who want to break the routine. Pick a pile, draw a card, and do what it says, or put it back. It's an Android app for one couple on one phone, free, with no ads, no account and no internet connection.
+Couplecards is a deck of activity cards for couples who want to break the routine. Pick a pile, draw a card, and do what it says, or put it back. It's an Android app for couples, on one phone or two, free, with no ads, no account and no internet connection.
 
 The deck has two piles. "Home" holds things to do at home, "Outdoor" things to do outside. Some cards are rare: they're spicier, come up less often, and shimmer when they're revealed.
 
@@ -35,7 +35,8 @@ D9:82:71:2F:72:56:73:86:59:0D:D2:05:CC:F1:CD:B2:E6:12:9F:05:22:12:A3:8E:09:EE:FE
 
 1. Tap the Home or Outdoor pile. A card springs out, shakes and flips over.
 2. Read it together. Do it now, later, or never.
-3. Return it to the pile so it can come back another day, or ban it if it isn't for you. You can also swipe the card: right to return it, left to ban it.
+3. Play it, or skip it to draw another one. You can also swipe the card: right to play it, left to skip it. Either way, it stays in the pile and can come back another day.
+4. If a card isn't for you, ban it with the button in its corner.
 
 A banned card leaves the draws for good, until you restore it from the Collection. The Collection keeps every card you've drawn, with a counter of how many you've found, and the History lists each draw with what you decided. A short guided tour of the app opens on the first launch, and Settings can replay it.
 
@@ -45,9 +46,19 @@ Settings also has a light and a dark theme, five color palettes and a matching a
 
 <img src="./docs/assets/palettes.png" width="700" alt="The home screen in the Sunset, Lagoon and Meadow palettes, then in the dark theme">
 
+## Sync two phones
+
+With a phone each, you can both draw from the same deck: the cards you find, the history and the bans stay the same on both.
+
+1. Pair the two phones in Android's Bluetooth settings.
+2. In Couplecards, open Settings > Sync with your partner on both.
+3. On one of them, choose the other phone. Accept the request on the other.
+
+The phones then sync whenever the app is open on both and they are close to each other. Resetting your data on one erases it on the other too.
+
 ## Privacy
 
-The app asks for no permission besides vibration. It has no internet permission, so it can't send anything anywhere: no account, no analytics, no ads, no crash reports.
+The app has no internet permission, so it can't send anything online: no account, no analytics, no ads, no crash reports. If you sync two phones, it asks for Bluetooth, and your cards go straight from one phone to the other.
 
 Your bans, history and settings live in the app's private storage on the phone. If Android backup is turned on in your system settings, they join it only when your phone encrypts the backup with your screen lock, which takes Android 9 or later. A direct transfer to a new phone includes them too. On Android 13 and later, the list of recent apps doesn't show what's on screen. Uninstalling the app deletes them all; Settings > Reset my data deletes the bans and the history, and keeps your settings. The [privacy policy](./PRIVACY.md) says the same in full.
 

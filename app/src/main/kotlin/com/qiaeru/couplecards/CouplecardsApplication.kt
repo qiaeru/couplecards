@@ -6,6 +6,7 @@ import com.qiaeru.couplecards.deck.Card
 import com.qiaeru.couplecards.deck.DeckLoader
 import com.qiaeru.couplecards.state.PlayerStateRepository
 import com.qiaeru.couplecards.state.playerStateDataStore
+import com.qiaeru.couplecards.sync.PartnerSync
 import com.qiaeru.couplecards.ui.feedback.Haptics
 import com.qiaeru.couplecards.ui.feedback.Sounds
 import com.qiaeru.couplecards.ui.theme.warmUpSchemes
@@ -20,6 +21,8 @@ class AppContainer(context: Context) {
   val playerStateRepository: PlayerStateRepository by lazy {
     PlayerStateRepository(context.playerStateDataStore)
   }
+
+  val partnerSync: PartnerSync by lazy { PartnerSync(context, playerStateRepository) }
 }
 
 class CouplecardsApplication : Application() {

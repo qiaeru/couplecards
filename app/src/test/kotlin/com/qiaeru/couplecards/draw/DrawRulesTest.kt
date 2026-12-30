@@ -4,6 +4,7 @@ import com.qiaeru.couplecards.deck.Card
 import com.qiaeru.couplecards.deck.Pile
 import com.qiaeru.couplecards.state.HistoryAction
 import com.qiaeru.couplecards.state.HistoryEntry
+import com.qiaeru.couplecards.state.PlayerState
 import kotlin.random.Random
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -123,7 +124,7 @@ class DrawRulesTest {
   fun discoveredIdsCollectsEveryCardId() {
     val history = listOf(entry("x1", "a"), entry("x2", "b"), entry("x3", "a"))
 
-    assertEquals(setOf("a", "b"), discoveredIds(history))
+    assertEquals(setOf("a", "b", "c"), discoveredIds(PlayerState(history = history, drawnBefore = mapOf("c" to 1L))))
   }
 
   private fun card(id: String, pile: Pile, foil: Boolean = false) =
@@ -132,5 +133,5 @@ class DrawRulesTest {
   private fun homeCards(count: Int) = (1..count).associate { "c$it" to card("c$it", Pile.HOME) }
 
   private fun entry(id: String, cardId: String) =
-    HistoryEntry(id = id, cardId = cardId, action = HistoryAction.RETURNED, drawnAt = 0L)
+    HistoryEntry(id = id, cardId = cardId, action = HistoryAction.SKIPPED, drawnAt = 0L)
 }

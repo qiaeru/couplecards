@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.qiaeru.couplecards.R
 import com.qiaeru.couplecards.deck.textFor
+import com.qiaeru.couplecards.draw.discoveredIds
 import com.qiaeru.couplecards.ui.GameViewModel
 import com.qiaeru.couplecards.ui.common.BigButton
 import com.qiaeru.couplecards.ui.common.HeightClass
@@ -62,7 +63,7 @@ fun PreviewScreen(
   LaunchedEffect(cardId) {
     viewModel.uiState.filter { it.loaded }.first().let { state ->
       val known = cardId in state.cardsById
-      val discovered = state.playerState.history.any { it.cardId == cardId }
+      val discovered = cardId in discoveredIds(state.playerState)
       if (!known || !discovered) {
         onExit()
       }
@@ -107,8 +108,8 @@ fun PreviewScreen(
             text = stringResource(R.string.collection_action_unban),
             icon = R.drawable.ic_return,
             onClick = {
-              if (vibrationsEnabled) Haptics.play(context, Haptic.RETURN)
-              if (soundsEnabled) Sounds.returned()
+              if (vibrationsEnabled) Haptics.play(context, Haptic.RESTORE)
+              if (soundsEnabled) Sounds.restored()
               viewModel.unbanCard(cardId)
               onToast(restoredMessage, false)
             },

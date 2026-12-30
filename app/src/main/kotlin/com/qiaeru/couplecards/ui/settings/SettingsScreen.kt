@@ -59,7 +59,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.luminance
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.booleanResource
 import androidx.compose.ui.res.colorResource
@@ -76,14 +75,16 @@ import androidx.core.net.toUri
 import androidx.core.os.LocaleListCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.qiaeru.couplecards.R
-import com.qiaeru.couplecards.deck.FALLBACK_LOCALE
 import com.qiaeru.couplecards.deck.SUPPORTED_LOCALES
 import com.qiaeru.couplecards.state.PaletteChoice
 import com.qiaeru.couplecards.state.ThemeMode
+import com.qiaeru.couplecards.sync.PartnerSync
+import com.qiaeru.couplecards.sync.SyncStatus
 import com.qiaeru.couplecards.ui.GameViewModel
 import com.qiaeru.couplecards.ui.common.AppIcon
 import com.qiaeru.couplecards.ui.common.TabScreen
 import com.qiaeru.couplecards.ui.common.TabTitle
+import com.qiaeru.couplecards.ui.common.cardLanguage
 import com.qiaeru.couplecards.ui.theme.MorphShape
 import com.qiaeru.couplecards.ui.theme.Morphs
 import com.qiaeru.couplecards.ui.theme.colorScheme
@@ -105,6 +106,7 @@ private const val SUPPORT_URL = "https://ko-fi.com/qiaeru"
 @Composable
 fun SettingsScreen(
   viewModel: GameViewModel,
+  sync: PartnerSync,
   onReplayTutorial: () -> Unit,
   onResetData: () -> Unit
 ) {
@@ -113,6 +115,7 @@ fun SettingsScreen(
   val context = LocalContext.current
   var showLanguageDialog by rememberSaveable { mutableStateOf(false) }
   var showResetDialog by rememberSaveable { mutableStateOf(false) }
+  var showSyncSheet by rememberSaveable { mutableStateOf(false) }
   var showLicensesDialog by rememberSaveable { mutableStateOf(false) }
 
   var icon by remember { mutableStateOf(AppIconChoice.current(context)) }
@@ -138,7 +141,7 @@ fun SettingsScreen(
             icon = it
           }
         }
-        val language = currentLanguage()
+        val language = cardLanguage()
         ActionRow(3, 4, R.drawable.ic_language, stringResource(R.string.settings_language), languageLabel(language), { showLanguageDialog = true }) {
           Flag(language)
         }
@@ -148,8 +151,20 @@ fun SettingsScreen(
         ToggleRow(1, 2, R.drawable.ic_sound, stringResource(R.string.settings_sounds), settings.sounds, viewModel::setSounds)
       }
       Section(stringResource(R.string.settings_game)) {
-        ActionRow(0, 2, R.drawable.ic_tour, stringResource(R.string.settings_tutorial), null, onReplayTutorial)
-        ActionRow(1, 2, R.drawable.ic_delete, stringResource(R.string.settings_resetData), null, { showResetDialog = true }, danger = true)
+        val syncStatus by sync.status.collectAsStateWithLifecycle()
+        val syncable = syncStatus != SyncStatus.UNAVAILABLE
+        val first = if (syncable) 1 else 0
+        if (syncable) {
+          val partner = uiState.playerState.partner
+          val value = when {
+            partner == null -> stringResource(R.string.settings_sync_hint)
+            syncStatus == SyncStatus.CONNECTED -> stringResource(R.string.sync_connected, partner.name)
+            else -> partner.name
+          }
+          ActionRow(0, first + 2, R.drawable.ic_sync, stringResource(R.string.settings_sync), value, { showSyncSheet = true })
+        }
+        ActionRow(first, first + 2, R.drawable.ic_tour, stringResource(R.string.settings_tutorial), null, onReplayTutorial)
+        ActionRow(first + 1, first + 2, R.drawable.ic_delete, stringResource(R.string.settings_resetData), null, { showResetDialog = true }, danger = true)
       }
       Section(stringResource(R.string.settings_about)) {
         // Google Play forbids links to other ways to pay: its build has no such row.
@@ -172,8 +187,12 @@ fun SettingsScreen(
   if (showLanguageDialog) {
     LanguageSheet(onDismiss = { showLanguageDialog = false })
   }
+  if (showSyncSheet) {
+    SyncSheet(sync, onDismiss = { showSyncSheet = false })
+  }
   if (showResetDialog) {
     ResetDialog(
+      synced = uiState.playerState.partner != null,
       onDismiss = { showResetDialog = false },
       onConfirm = {
         showResetDialog = false
@@ -212,7 +231,7 @@ private fun rowColors() = with(MaterialTheme.colorScheme) {
 
 /** The icon of a row, on a small shape of its own. */
 @Composable
-private fun RowIcon(@DrawableRes icon: Int, danger: Boolean = false) {
+internal fun RowIcon(@DrawableRes icon: Int, danger: Boolean = false) {
   val scheme = MaterialTheme.colorScheme
   Box(
     Modifier
@@ -224,7 +243,7 @@ private fun RowIcon(@DrawableRes icon: Int, danger: Boolean = false) {
 }
 
 @Composable
-private fun RowTitle(text: String) = Text(text, style = MaterialTheme.typography.titleMediumEmphasized)
+internal fun RowTitle(text: String) = Text(text, style = MaterialTheme.typography.titleMediumEmphasized)
 
 @Composable
 private fun ActionRow(
@@ -403,7 +422,7 @@ private fun paletteLabel(palette: PaletteChoice): String = stringResource(
 )
 
 @Composable
-private fun Sheet(title: String, onDismiss: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
+internal fun Sheet(title: String, onDismiss: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
   val state = rememberBottomSheetState(SheetValue.Hidden, enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded))
   ModalBottomSheet(onDismissRequest = onDismiss, sheetState = state) {
     Column(Modifier.verticalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, bottom = 24.dp)) {
@@ -419,7 +438,7 @@ private fun Sheet(title: String, onDismiss: () -> Unit, content: @Composable Col
 
 @Composable
 private fun LanguageSheet(onDismiss: () -> Unit) {
-  val current = currentLanguage()
+  val current = cardLanguage()
   val scheme = MaterialTheme.colorScheme
   Sheet(stringResource(R.string.settings_language), onDismiss) {
     SUPPORTED_LOCALES.forEachIndexed { i, code ->
@@ -462,13 +481,13 @@ private fun LicensesSheet(onDismiss: () -> Unit) {
 }
 
 @Composable
-private fun ResetDialog(onDismiss: () -> Unit, onConfirm: () -> Unit) {
+private fun ResetDialog(synced: Boolean, onDismiss: () -> Unit, onConfirm: () -> Unit) {
   val scheme = MaterialTheme.colorScheme
   AlertDialog(
     onDismissRequest = onDismiss,
     icon = { RowIcon(R.drawable.ic_delete, danger = true) },
     title = { Text(stringResource(R.string.settings_resetData), textAlign = TextAlign.Center) },
-    text = { Text(stringResource(R.string.settings_resetData_confirm)) },
+    text = { Text(stringResource(if (synced) R.string.settings_resetData_confirm_synced else R.string.settings_resetData_confirm)) },
     confirmButton = {
       Button(
         onClick = onConfirm,
@@ -492,20 +511,6 @@ private fun languageLabel(code: String): String = stringResource(
     else -> R.string.settings_language_en
   }
 )
-
-// The effective language: the app choice when one is stored, otherwise the
-// system language if the app ships it, otherwise English.
-@Composable
-private fun currentLanguage(): String {
-  val appLocales = AppCompatDelegate.getApplicationLocales()
-  val configured = if (appLocales.isEmpty) {
-    val locales = LocalConfiguration.current.locales
-    if (locales.size() > 0) locales[0].language else ""
-  } else {
-    appLocales[0]?.language ?: ""
-  }
-  return if (configured in SUPPORTED_LOCALES) configured else FALLBACK_LOCALE
-}
 
 // The deprecated overload works on every API level and keeps the code short.
 private fun Context.appVersionName(): String {

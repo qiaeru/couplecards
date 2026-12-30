@@ -76,22 +76,21 @@ class GameViewModelTest {
   }
 
   @Test
-  fun returnCurrentWritesHistoryAndEmitsAReturnedEvent() = runTest {
+  fun playCurrentWritesHistory() = runTest {
     val viewModel = viewModel()
     assertTrue(viewModel.startDraw(Pile.HOME))
     val drawn = requireNotNull(viewModel.currentCard.value)
 
-    viewModel.returnCurrent()
+    viewModel.playCurrent()
 
     assertNull(viewModel.currentCard.value)
     val entry = repository.state.first().history.single()
     assertEquals(drawn.id, entry.cardId)
-    assertEquals(HistoryAction.RETURNED, entry.action)
-    assertEquals(DrawEvent.Returned, viewModel.drawEvents.first())
+    assertEquals(HistoryAction.PLAYED, entry.action)
   }
 
   @Test
-  fun banCurrentBansWritesHistoryAndEmitsAnDrawEvent() = runTest {
+  fun banCurrentBansWritesHistoryAndOffersToUndo() = runTest {
     val viewModel = viewModel()
     assertTrue(viewModel.startDraw(Pile.HOME))
     val drawn = requireNotNull(viewModel.currentCard.value)
@@ -104,33 +103,33 @@ class GameViewModelTest {
     val entry = state.history.single()
     assertEquals(drawn.id, entry.cardId)
     assertEquals(HistoryAction.BANNED, entry.action)
-    assertEquals(DrawEvent.Banned(drawn.id, entry.id), viewModel.drawEvents.first())
+    assertEquals(DrawBan(drawn.id, entry.id), viewModel.drawBans.first())
 
-    viewModel.undoBan(DrawEvent.Banned(drawn.id, entry.id))
+    viewModel.undoBan(DrawBan(drawn.id, entry.id))
     val restored = repository.state.first()
     assertTrue(restored.bans.isEmpty())
     assertTrue(restored.history.isEmpty())
   }
 
   @Test
-  fun redrawWritesHistoryAndDrawsANewCardFromTheSamePile() = runTest {
+  fun skipWritesHistoryAndDrawsANewCardFromTheSamePile() = runTest {
     val viewModel = viewModel()
     assertTrue(viewModel.startDraw(Pile.HOME))
     val first = requireNotNull(viewModel.currentCard.value)
 
-    viewModel.redraw()
+    viewModel.skip()
 
     val entry = repository.state.first().history.single()
     assertEquals(first.id, entry.cardId)
-    assertEquals(HistoryAction.RETURNED, entry.action)
+    assertEquals(HistoryAction.SKIPPED, entry.action)
     val second = requireNotNull(viewModel.currentCard.value)
     assertEquals(Pile.HOME, second.pile)
-    // The returned card is excluded from the redraw while the pile has others.
+    // The skipped card is left out of the next draw while the pile has others.
     assertNotEquals(first.id, second.id)
   }
 
   @Test
-  fun redrawNeverRepeatsTheReturnedCardWhenThePileHasAnother() = runTest {
+  fun skipNeverRepeatsTheSkippedCardWhenThePileHasAnother() = runTest {
     val twoCards = listOf(card("home-a", Pile.HOME), card("home-b", Pile.HOME))
     repeat(50) { seed ->
       repository.resetData()
@@ -138,19 +137,19 @@ class GameViewModelTest {
       assertTrue(viewModel.startDraw(Pile.HOME))
       val first = requireNotNull(viewModel.currentCard.value)
 
-      viewModel.redraw()
+      viewModel.skip()
 
       assertNotEquals("seed $seed", first.id, viewModel.currentCard.value?.id)
     }
   }
 
   @Test
-  fun redrawOfTheOnlyCardLeftCountsAsANewDraw() = runTest {
+  fun skipOfTheOnlyCardLeftCountsAsANewDraw() = runTest {
     val viewModel = viewModel(deck = listOf(card("home-a", Pile.HOME)))
     assertTrue(viewModel.startDraw(Pile.HOME))
     val drawsBefore = viewModel.draws.value
 
-    viewModel.redraw()
+    viewModel.skip()
 
     // Same card back: only the draw count tells the screen to replay it.
     assertEquals("home-a", viewModel.currentCard.value?.id)
@@ -158,12 +157,12 @@ class GameViewModelTest {
   }
 
   @Test
-  fun leavingDuringARedrawLeavesNoCardBehind() = runTest {
+  fun leavingDuringASkipLeavesNoCardBehind() = runTest {
     val store = GatedStore()
     val viewModel = GameViewModel(deck, PlayerStateRepository(store), Random(42))
     assertTrue(viewModel.startDraw(Pile.HOME))
 
-    viewModel.redraw()
+    viewModel.skip()
     viewModel.clearCurrentCard()
     store.gate.complete(Unit)
 
@@ -172,11 +171,11 @@ class GameViewModelTest {
   }
 
   @Test
-  fun leavingARedrawForANewDrawOfTheSameCardDrawsOnce() = runTest {
+  fun leavingASkipForANewDrawOfTheSameCardDrawsOnce() = runTest {
     val store = GatedStore()
     val viewModel = GameViewModel(listOf(card("home-a", Pile.HOME)), PlayerStateRepository(store), Random(42))
     assertTrue(viewModel.startDraw(Pile.HOME))
-    viewModel.redraw()
+    viewModel.skip()
     viewModel.clearCurrentCard()
     assertTrue(viewModel.startDraw(Pile.HOME))
     val drawsBefore = viewModel.draws.value
@@ -187,22 +186,22 @@ class GameViewModelTest {
   }
 
   @Test
-  fun aRedrawInFlightIgnoresEveryOtherVerdict() = runTest {
+  fun aSkipInFlightIgnoresEveryOtherVerdict() = runTest {
     val store = GatedStore()
     val viewModel = GameViewModel(deck, PlayerStateRepository(store), Random(42))
     assertTrue(viewModel.startDraw(Pile.HOME))
     val drawsBefore = viewModel.draws.value
 
-    viewModel.redraw()
-    viewModel.redraw()
+    viewModel.skip()
+    viewModel.skip()
     assertFalse(viewModel.banCurrent())
-    assertFalse(viewModel.returnCurrent())
+    assertFalse(viewModel.playCurrent())
     store.gate.complete(Unit)
 
     assertEquals(1, store.data.value.history.size)
     assertTrue(store.data.value.bans.isEmpty())
     assertEquals(drawsBefore + 1, viewModel.draws.value)
-    assertTrue(viewModel.returnCurrent())
+    assertTrue(viewModel.playCurrent())
   }
 
   @Test

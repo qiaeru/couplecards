@@ -6,7 +6,7 @@ Bug reports and pull requests are welcome. For anything bigger than a fix, open 
 
 These keep the app installable from F-Droid and IzzyOnDroid, and they aren't negotiable:
 
-- No `INTERNET` permission, and no other permission beyond vibration without a discussion first.
+- No `INTERNET` permission, and no other permission beyond vibration and Bluetooth without a discussion first.
 - No Google Play Services, Firebase, analytics, ads or crash reporter, and no dependency that isn't open source and published on Maven Central or Google Maven.
 - Every card, font and image ships inside the APK.
 
@@ -39,6 +39,7 @@ The code lives under `app/src/main/kotlin/com/qiaeru/couplecards/`:
 - `deck/` loads the cards from `assets/cards/` and resolves their text in the app's language.
 - `draw/` picks the next card from a pile.
 - `state/` stores bans, history and settings with DataStore.
+- `sync/` keeps two phones alike over Bluetooth.
 - `ui/` holds the screens, one package per screen, plus `card/` (the card faces), `common/` (shared components), `theme/` (palettes, type and shapes), `feedback/` (sounds, vibration, reduced motion) and `navigation/`.
 
 Unit tests mirror that layout in `app/src/test/`.

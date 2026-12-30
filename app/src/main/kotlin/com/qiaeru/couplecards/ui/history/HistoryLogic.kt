@@ -8,7 +8,7 @@ import java.time.Instant
 import java.time.ZonedDateTime
 import java.time.temporal.ChronoUnit
 
-enum class HistoryFilter { ALL, HOME, OUTDOOR, RETURNED, BANNED }
+enum class HistoryFilter { ALL, HOME, OUTDOOR, PLAYED, SKIPPED, BANNED }
 
 fun filterHistory(
   entries: List<HistoryEntry>,
@@ -16,10 +16,11 @@ fun filterHistory(
   cardsById: Map<String, Card>
 ): List<HistoryEntry> = when (filter) {
   HistoryFilter.ALL -> entries
-  HistoryFilter.RETURNED -> entries.filter { it.action == HistoryAction.RETURNED }
+  HistoryFilter.PLAYED -> entries.filter { it.action == HistoryAction.PLAYED }
+  HistoryFilter.SKIPPED -> entries.filter { it.action == HistoryAction.SKIPPED }
   HistoryFilter.BANNED -> entries.filter { it.action == HistoryAction.BANNED }
-  // A card missing from the deck has no pile: such entries only match ALL,
-  // RETURNED and BANNED.
+  // A card missing from the deck has no pile: such entries only match ALL
+  // and the verdicts.
   HistoryFilter.HOME -> entries.filter { cardsById[it.cardId]?.pile == Pile.HOME }
   HistoryFilter.OUTDOOR -> entries.filter { cardsById[it.cardId]?.pile == Pile.OUTDOOR }
 }

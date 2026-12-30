@@ -96,7 +96,8 @@ private fun hyphensFor(title: String) = if (title.split(' ', '-').any { it.lengt
  * and the edge for a living [iridescent] film that shifts with [tilt].
  *
  * [textShown] false hides the texts (the back is still facing the user);
- * when it turns true with [cascade], they rise one after the other.
+ * when it turns true with [cascade], they rise one after the other. [corner]
+ * sits in the top right corner of the panel.
  */
 @Composable
 internal fun CardFront(
@@ -107,7 +108,8 @@ internal fun CardFront(
   textShown: Boolean = true,
   cascade: Boolean = false,
   announce: Boolean = true,
-  tilt: () -> Offset = { Offset.Zero }
+  tilt: () -> Offset = { Offset.Zero },
+  corner: @Composable () -> Unit = {}
 ) {
   val reduced = LocalReducedMotion.current
   val scheme = MaterialTheme.colorScheme
@@ -169,6 +171,7 @@ internal fun CardFront(
           Tag(label, pile.accent, pile.onAccent)
           if (card.foil) RareTag(stringResource(R.string.draw_foil_rare))
         }
+        Box(Modifier.align(Alignment.TopEnd).padding(4.dp)) { corner() }
       }
       Column(
         // Leaves the art at least a quarter of the card.

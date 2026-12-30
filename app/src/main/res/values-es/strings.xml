@@ -17,14 +17,17 @@
   <string name="home_pile_lowHint">Casi vacío</string>
   <string name="home_pile_empty_allBanned">El montón «%1$s» está vacío: todas sus cartas están vetadas. Restaura algunas desde la Colección para volver a jugar.</string>
   <string name="home_pile_empty_restore">Restaurar cartas</string>
-  <string name="draw_action_ban">Vetar</string>
-  <string name="draw_action_return">Devolver al montón</string>
-  <string name="draw_action_redraw">Robar otra carta del mismo montón</string>
+  <string name="draw_action_ban">Vetar esta carta</string>
+  <string name="draw_action_skip">Pasar</string>
+  <string name="draw_action_play">Jugar</string>
   <string name="draw_action_close">Cerrar vista previa</string>
-  <string name="draw_swipe_ban">Vetar</string>
-  <string name="draw_swipe_return">Devolver\nal montón</string>
   <string name="draw_foil_rare">Rara</string>
-  <string name="draw_toast_returned">Carta devuelta al montón</string>
+  <string-array name="draw_played">
+    <item>¡A disfrutar!</item>
+    <item>¡Pasadlo bien!</item>
+    <item>¡Os toca!</item>
+    <item>¡Allá vamos!</item>
+  </string-array>
   <string name="draw_toast_banned">Carta vetada</string>
   <string name="draw_toast_empty">No quedan cartas en este montón</string>
   <string name="draw_inactivity">Volviendo al inicio por inactividad</string>
@@ -34,14 +37,16 @@
   <string name="history_empty_hint">Roba tu primera carta y aparecerá aquí.</string>
   <string name="history_empty_filter_title">Sin resultados</string>
   <string name="history_empty_filter_hint">Ninguna entrada del historial coincide con este filtro.</string>
-  <string name="history_filter_returned">Devueltas</string>
+  <string name="history_filter_played">Jugadas</string>
+  <string name="history_filter_skipped">Pasadas</string>
   <string name="history_filter_banned">Vetadas</string>
   <string name="history_groups_today">Hoy</string>
   <string name="history_groups_yesterday">Ayer</string>
   <string name="history_groups_week">Esta semana</string>
   <string name="history_groups_month">Este mes</string>
   <string name="history_groups_older">Más antiguas</string>
-  <string name="history_action_returned">Devuelta\nal montón</string>
+  <string name="history_action_played">Jugada</string>
+  <string name="history_action_skipped">Pasada</string>
   <string name="history_action_banned">Vetada</string>
   <string name="history_card_deleted">(carta eliminada)</string>
   <string name="history_entry_drawnAt">Robada el %1$s.</string>
@@ -92,6 +97,7 @@
   <string name="settings_resetData">Restablecer mis datos</string>
   <string name="settings_resetData_action">Restablecer</string>
   <string name="settings_resetData_confirm">Se borrarán tu historial y tus cartas vetadas. No se puede deshacer.</string>
+  <string name="settings_resetData_confirm_synced">Se borrarán tu historial y tus cartas vetadas, aquí y en el móvil de tu pareja la próxima vez que se sincronicen. No se puede deshacer.</string>
   <string name="settings_resetData_toast">Tus datos se han restablecido</string>
   <string name="nav_home">Inicio</string>
   <string name="settings_tutorial">Tutorial</string>
@@ -99,7 +105,7 @@
   <string name="tutorial_home">El montón «%1$s» trae planes para hacer en casa, del sofá hasta el dormitorio.</string>
   <string name="tutorial_outdoor">El montón «%1$s» os saca de casa: paseos, salidas y alguna osadía al aire libre.</string>
   <string name="tutorial_draw">Toca un montón para robar una carta. Algunas son raras: más atrevidas, también más tímidas, y brillan cuando por fin se dejan ver.</string>
-  <string name="tutorial_choices">¿No te apetece? Desliza la carta a la izquierda para vetarla (puedes recuperarla en la Colección) o a la derecha para devolverla al montón para otro día. Los botones hacen lo mismo.</string>
+  <string name="tutorial_choices">¿Te tienta? Desliza la carta a la derecha para jugarla. Si no, deslízala a la izquierda: vuelve al montón y sale otra. Los botones hacen lo mismo. Si no quieres verla nunca más, vétala con el botón de su esquina. Puedes recuperarla en la Colección.</string>
   <string name="tutorial_nav">Todo lo demás está aquí abajo: las cartas descubiertas, tu historial y los ajustes.</string>
   <string name="tutorial_welcome_title">Te damos la bienvenida a Couplecards</string>
   <string name="tutorial_next">Siguiente</string>
@@ -112,6 +118,29 @@
   <string name="settings_privacy">Política de privacidad</string>
   <string name="settings_sourceCode">Código fuente</string>
   <string name="settings_licenses">Licencias</string>
+  <string name="settings_sync">Sincronizar con tu pareja</string>
+  <string name="settings_sync_hint">Para parejas con un móvil cada uno</string>
+  <string name="sync_intro">¿Un móvil cada uno? Sacad cartas en cualquiera de los dos: las cartas descubiertas, el historial y las cartas vetadas serán iguales en ambos. Todo va por Bluetooth, directamente de un móvil a otro.</string>
+  <string name="sync_allow">Permitir el Bluetooth</string>
+  <string name="sync_allow_hint">Android habla de «dispositivos cercanos». Couplecards solo lo usa para llegar al móvil de tu pareja.</string>
+  <string name="sync_turnOn">Activar el Bluetooth</string>
+  <string name="sync_turnOn_hint">El Bluetooth está desactivado en este móvil.</string>
+  <string name="sync_choose">¿Cuál es el móvil de tu pareja?</string>
+  <string name="sync_choose_hint">Abrid esta página en los dos móviles y elegid el otro. Lo que ya tenga cada uno se juntará.</string>
+  <string name="sync_none">Todavía no hay otro móvil vinculado con este. Vinculadlos en los ajustes de Bluetooth y volved aquí.</string>
+  <string name="sync_pair">Vincular un móvil</string>
+  <string name="sync_unpaired">%1$s ya no está vinculado</string>
+  <string name="sync_unpaired_hint">Vinculad de nuevo los dos móviles en los ajustes de Bluetooth.</string>
+  <string name="sync_waiting">Buscando %1$s…</string>
+  <string name="sync_waiting_hint">Abrid Couplecards también en el otro móvil y tenedlo cerca. La primera vez, abrid allí esta página y aceptad la sincronización.</string>
+  <string name="sync_connected">Sincronizado con %1$s</string>
+  <string name="sync_connected_hint">Una carta que sale en un móvil aparece también en el otro.</string>
+  <string name="sync_retry">Reintentar</string>
+  <string name="sync_stop">Dejar de sincronizar</string>
+  <string name="sync_request_title">¿Sincronizar con %1$s?</string>
+  <string name="sync_request_text">¿Es el móvil de tu pareja? Vuestras cartas, el historial y las cartas vetadas se juntarán y serán iguales en ambos.</string>
+  <string name="sync_request_accept">Sincronizar</string>
+  <string name="sync_request_decline">No, gracias</string>
   <plurals name="history_stats_draws">
     <item quantity="one">%1$s carta robada</item>
     <item quantity="other">%1$s cartas robadas</item>

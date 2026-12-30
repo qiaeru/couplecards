@@ -17,14 +17,17 @@
   <string name="home_pile_lowHint">Almost empty</string>
   <string name="home_pile_empty_allBanned">The \"%1$s\" pile is empty: every card in it is banned. Restore a few from the Collection to play it again.</string>
   <string name="home_pile_empty_restore">Restore cards</string>
-  <string name="draw_action_ban">Ban</string>
-  <string name="draw_action_return">Return to the pile</string>
-  <string name="draw_action_redraw">Draw another from the same pile</string>
+  <string name="draw_action_ban">Ban this card</string>
+  <string name="draw_action_skip">Skip</string>
+  <string name="draw_action_play">Play</string>
   <string name="draw_action_close">Close preview</string>
-  <string name="draw_swipe_ban">Ban</string>
-  <string name="draw_swipe_return">Return to the pile</string>
   <string name="draw_foil_rare">Rare</string>
-  <string name="draw_toast_returned">Card returned to the pile</string>
+  <string-array name="draw_played">
+    <item>Have fun!</item>
+    <item>Enjoy yourselves!</item>
+    <item>Off you go!</item>
+    <item>Over to you two!</item>
+  </string-array>
   <string name="draw_toast_banned">Card banned</string>
   <string name="draw_toast_empty">No more cards in this pile</string>
   <string name="draw_inactivity">Back to home after inactivity</string>
@@ -34,14 +37,16 @@
   <string name="history_empty_hint">Draw your first card and it will show up here.</string>
   <string name="history_empty_filter_title">No matches</string>
   <string name="history_empty_filter_hint">No history entries match this filter.</string>
-  <string name="history_filter_returned">Returned</string>
+  <string name="history_filter_played">Played</string>
+  <string name="history_filter_skipped">Skipped</string>
   <string name="history_filter_banned">Banned</string>
   <string name="history_groups_today">Today</string>
   <string name="history_groups_yesterday">Yesterday</string>
   <string name="history_groups_week">This week</string>
   <string name="history_groups_month">This month</string>
   <string name="history_groups_older">Older</string>
-  <string name="history_action_returned">Returned\nto the pile</string>
+  <string name="history_action_played">Played</string>
+  <string name="history_action_skipped">Skipped</string>
   <string name="history_action_banned">Banned</string>
   <string name="history_card_deleted">(card removed)</string>
   <string name="history_entry_drawnAt">Drawn on %1$s.</string>
@@ -93,6 +98,7 @@
   <string name="settings_resetData">Reset my data</string>
   <string name="settings_resetData_action">Reset</string>
   <string name="settings_resetData_confirm">This will erase your history and your banned cards. This action cannot be undone.</string>
+  <string name="settings_resetData_confirm_synced">This will erase your history and your banned cards, here and on your partner\'s phone the next time the two sync. This action cannot be undone.</string>
   <string name="settings_resetData_toast">Your data has been reset</string>
   <string name="nav_home">Home</string>
   <string name="settings_tutorial">Tutorial</string>
@@ -100,7 +106,7 @@
   <string name="tutorial_home">The \"%1$s\" pile has things to do at home, from the couch all the way to the bedroom.</string>
   <string name="tutorial_outdoor">The \"%1$s\" pile gets you out of the house: walks, outings and a few daring moves in the open air.</string>
   <string name="tutorial_draw">Tap a pile to draw a card. Some are rare: spicier, shyer too, and they sparkle when they finally show up.</string>
-  <string name="tutorial_choices">Not feeling it? Swipe the card left to ban it (you can get it back from the Collection), or right to put it back in the pile for another day. The buttons do the same.</string>
+  <string name="tutorial_choices">Tempted? Swipe the card right to play it. If not, swipe it left: it goes back in the pile and another one comes up. The buttons do the same. If you never want to see it again, ban it with the button in its corner. You can get it back from the Collection.</string>
   <string name="tutorial_nav">Everything else lives down here: the cards you\'ve found, your history and the settings.</string>
   <string name="tutorial_welcome_title">Welcome to Couplecards</string>
   <string name="tutorial_next">Next</string>
@@ -113,6 +119,29 @@
   <string name="settings_privacy">Privacy policy</string>
   <string name="settings_sourceCode">Source code</string>
   <string name="settings_licenses">Licenses</string>
+  <string name="settings_sync">Sync with your partner</string>
+  <string name="settings_sync_hint">For couples with a phone each</string>
+  <string name="sync_intro">Got a phone each? Draw from either one: the cards you find, your history and your bans stay the same on both. It all goes over Bluetooth, straight from one phone to the other.</string>
+  <string name="sync_allow">Allow Bluetooth</string>
+  <string name="sync_allow_hint">Android asks about \"nearby devices\". Couplecards only uses this to reach your partner\'s phone.</string>
+  <string name="sync_turnOn">Turn on Bluetooth</string>
+  <string name="sync_turnOn_hint">Bluetooth is off on this phone.</string>
+  <string name="sync_choose">Which phone is your partner\'s?</string>
+  <string name="sync_choose_hint">Open this page on both phones, then choose the other one. What each of you has so far will be combined.</string>
+  <string name="sync_none">No other phone is paired with this one yet. Pair the two in the Bluetooth settings, then come back here.</string>
+  <string name="sync_pair">Pair a phone</string>
+  <string name="sync_unpaired">%1$s isn\'t paired anymore</string>
+  <string name="sync_unpaired_hint">Pair the two phones again in the Bluetooth settings.</string>
+  <string name="sync_waiting">Looking for %1$s…</string>
+  <string name="sync_waiting_hint">Open Couplecards on the other phone too, and keep it close. The first time, open this page there and accept the sync.</string>
+  <string name="sync_connected">In sync with %1$s</string>
+  <string name="sync_connected_hint">A card drawn on one phone shows up on the other.</string>
+  <string name="sync_retry">Try again</string>
+  <string name="sync_stop">Stop syncing</string>
+  <string name="sync_request_title">Sync with %1$s?</string>
+  <string name="sync_request_text">Is this your partner\'s phone? Your cards, history and bans will be combined and stay the same on both.</string>
+  <string name="sync_request_accept">Sync</string>
+  <string name="sync_request_decline">No thanks</string>
   <plurals name="history_stats_draws">
     <item quantity="one">%1$s draw</item>
     <item quantity="other">%1$s draws</item>

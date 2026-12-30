@@ -54,7 +54,10 @@ import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import com.qiaeru.couplecards.R
-import com.qiaeru.couplecards.ui.DrawEvent
+import com.qiaeru.couplecards.deck.Card
+import com.qiaeru.couplecards.sync.PartnerSync
+import com.qiaeru.couplecards.sync.SyncStatus
+import com.qiaeru.couplecards.ui.DrawBan
 import com.qiaeru.couplecards.ui.GameViewModel
 import com.qiaeru.couplecards.ui.collection.CollectionFilter
 import com.qiaeru.couplecards.ui.collection.CollectionScreen
@@ -62,6 +65,7 @@ import com.qiaeru.couplecards.ui.common.LocalScreenPadding
 import com.qiaeru.couplecards.ui.common.LocalSharedTransition
 import com.qiaeru.couplecards.ui.common.Toast
 import com.qiaeru.couplecards.ui.common.isShortLandscape
+import com.qiaeru.couplecards.ui.draw.Celebration
 import com.qiaeru.couplecards.ui.draw.DrawScreen
 import com.qiaeru.couplecards.ui.history.HistoryScreen
 import com.qiaeru.couplecards.ui.home.HomeScreen
@@ -76,14 +80,13 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
 @Composable
-fun CouplecardsNavHost(viewModel: GameViewModel, onSystemBars: (light: Boolean) -> Unit = {}) {
+fun CouplecardsNavHost(viewModel: GameViewModel, sync: PartnerSync, onSystemBars: (light: Boolean) -> Unit = {}) {
   val backStack = rememberNavBackStack(Home)
   val snackbarHostState = remember { SnackbarHostState() }
   val scope = rememberCoroutineScope()
   val accessibility = LocalAccessibilityManager.current
 
   // Resolved at composition time so the snackbars never read stale strings.
-  val returnedMessage = stringResource(R.string.draw_toast_returned)
   val bannedMessage = stringResource(R.string.draw_toast_banned)
   val undoActionLabel = stringResource(R.string.common_undo)
   val emptyPileMessage = stringResource(R.string.draw_toast_empty)
@@ -124,7 +127,7 @@ fun CouplecardsNavHost(viewModel: GameViewModel, onSystemBars: (light: Boolean) 
   fun offerUndo(message: String, cardId: String, entryId: String = "") {
     val offer = listOf(message, cardId, entryId)
     showToast(message, undoActionLabel, onClosed = { if (pendingUndo == offer) pendingUndo = null }) {
-      if (entryId.isEmpty()) viewModel.unbanCard(cardId) else viewModel.undoBan(DrawEvent.Banned(cardId, entryId))
+      if (entryId.isEmpty()) viewModel.unbanCard(cardId) else viewModel.undoBan(DrawBan(cardId, entryId))
     }
     pendingUndo = offer
   }
@@ -133,18 +136,15 @@ fun CouplecardsNavHost(viewModel: GameViewModel, onSystemBars: (light: Boolean) 
   }
 
   // Collected here rather than in the Draw screen so the toast outlives it.
-  LaunchedEffect(viewModel, returnedMessage, bannedMessage, undoActionLabel) {
-    viewModel.drawEvents.collect { event ->
-      when (event) {
-        // Nothing to undo: the card is simply back in the pile.
-        DrawEvent.Returned -> showToast(returnedMessage)
-        is DrawEvent.Banned -> offerUndo(bannedMessage, event.cardId, event.entryId)
-      }
-    }
+  LaunchedEffect(viewModel, bannedMessage, undoActionLabel) {
+    viewModel.drawBans.collect { offerUndo(bannedMessage, it.cardId, it.entryId) }
   }
 
+  // The card the couple has just chosen to play, while its send-off lasts.
+  var played by remember { mutableStateOf<Card?>(null) }
+
   // Leaving a screen dismisses its message.
-  // The draw toasts are not caught by it: they arrive once the store is written,
+  // The ban toast is not caught by it: it arrives once the store is written,
   // after the draw screen has left.
   fun dismissToast() {
     snackbarHostState.currentSnackbarData?.dismiss()
@@ -179,6 +179,18 @@ fun CouplecardsNavHost(viewModel: GameViewModel, onSystemBars: (light: Boolean) 
   }
 
   val current = backStack.lastOrNull()
+
+  // Good news once per visit: the partner's phone was found. Not during a draw,
+  // nor in Settings, which already says so.
+  val syncStatus by sync.status.collectAsStateWithLifecycle()
+  val partner by sync.partner.collectAsStateWithLifecycle()
+  val syncedMessage = stringResource(R.string.sync_connected, partner?.name.orEmpty())
+  var greeted by rememberSaveable { mutableStateOf(false) }
+  LaunchedEffect(syncStatus) {
+    if (syncStatus != SyncStatus.CONNECTED || greeted) return@LaunchedEffect
+    greeted = true
+    if (backStack.lastOrNull().let { it !is Draw && it !is Settings }) showToast(syncedMessage)
+  }
 
   // The guided tour over Home, shown once on the first launch and again
   // from Settings.
@@ -283,6 +295,7 @@ fun CouplecardsNavHost(viewModel: GameViewModel, onSystemBars: (light: Boolean) 
                 DrawScreen(
                   pile = key.pile,
                   viewModel = viewModel,
+                  onPlayed = { played = it },
                   onExit = { leave(key) },
                   onInactive = {
                     viewModel.clearCurrentCard()
@@ -316,6 +329,7 @@ fun CouplecardsNavHost(viewModel: GameViewModel, onSystemBars: (light: Boolean) 
               entry<Settings> {
                 SettingsScreen(
                   viewModel = viewModel,
+                  sync = sync,
                   onReplayTutorial = { openTutorial() },
                   onResetData = {
                     viewModel.resetData()
@@ -361,6 +375,8 @@ fun CouplecardsNavHost(viewModel: GameViewModel, onSystemBars: (light: Boolean) 
         }
       }
     }
+    // Over the shared elements too: the pile shrinks back to Home behind it.
+    played?.let { card -> Celebration(card, onDone = { played = null }) }
   }
 }
 

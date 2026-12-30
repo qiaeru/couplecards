@@ -30,11 +30,8 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
-/** How a drawn card left the table; only a ban can be undone. */
-sealed interface DrawEvent {
-  data object Returned : DrawEvent
-  data class Banned(val cardId: String, val entryId: String) : DrawEvent
-}
+/** A drawn card was banned, which can be undone. */
+data class DrawBan(val cardId: String, val entryId: String)
 
 class GameViewModel(
   private val deck: List<Card>,
@@ -58,12 +55,12 @@ class GameViewModel(
   // Null until the stored state has been read once: drawing from an empty
   // default state could hand out a banned card right after launch.
   private val latestState = MutableStateFlow<PlayerState?>(null)
-  private val drawChannel = Channel<DrawEvent>(Channel.UNLIMITED)
+  private val banChannel = Channel<DrawBan>(Channel.UNLIMITED)
 
   private val mutableCurrentCard = MutableStateFlow<Card?>(null)
   val currentCard: StateFlow<Card?> = mutableCurrentCard
 
-  // Counts the draws: a redraw from a pile down to its recent cards can hand
+  // Counts the draws: a skip in a pile down to its recent cards can hand
   // back the card on screen, which currentCard alone would not signal.
   private val mutableDraws = MutableStateFlow(0)
   val draws: StateFlow<Int> = mutableDraws
@@ -75,7 +72,7 @@ class GameViewModel(
   private val mutableCollectionFilter = MutableStateFlow(CollectionFilter.ALL)
   val collectionFilter: StateFlow<CollectionFilter> = mutableCollectionFilter
 
-  val drawEvents: Flow<DrawEvent> = drawChannel.receiveAsFlow()
+  val drawBans: Flow<DrawBan> = banChannel.receiveAsFlow()
 
   val uiState: StateFlow<GameUiState> = latestState
     .map { uiStateFor(it) }
@@ -107,55 +104,58 @@ class GameViewModel(
     return true
   }
 
-  // Set from the tap on "Draw another" until its new card is drawn. The card on
-  // screen has then been returned already: no other verdict may touch it.
-  private var redrawing = false
+  // Set from the choice to skip until the new card is drawn. The card on
+  // screen has then been put back already: no other verdict may touch it.
+  private var skipping = false
 
   /** False when there is no card to decide on, or its fate is already sealed. */
-  fun returnCurrent(): Boolean {
+  fun playCurrent(): Boolean {
     val card = takeCurrent() ?: return false
     viewModelScope.launch {
-      repository.addHistory(card.id, HistoryAction.RETURNED)
-      drawChannel.trySend(DrawEvent.Returned)
+      repository.addHistory(card.id, HistoryAction.PLAYED)
     }
     return true
   }
 
-  /** Same result as [returnCurrent]. */
+  /** Same result as [playCurrent]. */
   fun banCurrent(): Boolean {
     val card = takeCurrent() ?: return false
     viewModelScope.launch {
       val entry = repository.banDrawn(card.id)
-      drawChannel.trySend(DrawEvent.Banned(card.id, entry.id))
+      banChannel.trySend(DrawBan(card.id, entry.id))
     }
     return true
   }
 
   private fun takeCurrent(): Card? {
-    if (redrawing) return null
+    if (skipping) return null
     return mutableCurrentCard.value.also { mutableCurrentCard.value = null }
   }
 
-  fun redraw() {
+  /** Puts the card back in its pile and draws another one. */
+  fun skip() {
     val card = mutableCurrentCard.value ?: return
-    if (redrawing) return
-    redrawing = true
+    if (skipping) return
+    skipping = true
     val draw = mutableDraws.value
     viewModelScope.launch {
-      repository.addHistory(card.id, HistoryAction.RETURNED)
+      repository.addHistory(card.id, HistoryAction.SKIPPED)
       // Read the store again rather than latestState, which may not have seen
-      // the entry just written: the returned card must count as recent. The
+      // the entry just written: the skipped card must count as recent. The
       // current card stays on screen until the replacement is drawn.
       val state = repository.state.first()
-      redrawing = false
+      skipping = false
       // Back may have left the draw meanwhile: a card drawn now would have no
       // screen, and Home would wait for it forever. A new draw may even have
       // started, on the same card: the count tells.
-      if (mutableCurrentCard.value === card && mutableDraws.value == draw) drawFrom(state, card.pile)
+      if (mutableCurrentCard.value === card && mutableDraws.value == draw) {
+        // The partner may have banned every other card meanwhile.
+        if (!drawFrom(state, card.pile)) mutableCurrentCard.value = null
+      }
     }
   }
 
-  fun undoBan(event: DrawEvent.Banned) {
+  fun undoBan(event: DrawBan) {
     viewModelScope.launch {
       repository.undoBanDrawn(event.cardId, event.entryId)
     }

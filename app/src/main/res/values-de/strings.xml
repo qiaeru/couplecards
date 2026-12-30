@@ -16,14 +16,17 @@
   <string name="home_pile_lowHint">Fast leer</string>
   <string name="home_pile_empty_allBanned">Der Stapel „%1$s“ ist leer: Alle seine Karten sind verbannt. Stelle einige aus der Sammlung wieder her, um weiterzuspielen.</string>
   <string name="home_pile_empty_restore">Karten wiederherstellen</string>
-  <string name="draw_action_ban">Verbannen</string>
-  <string name="draw_action_return">Zurück in den Stapel</string>
-  <string name="draw_action_redraw">Noch eine aus diesem Stapel</string>
+  <string name="draw_action_ban">Diese Karte verbannen</string>
+  <string name="draw_action_skip">Weiter</string>
+  <string name="draw_action_play">Spielen</string>
   <string name="draw_action_close">Vorschau schließen</string>
-  <string name="draw_swipe_ban">Verbannen</string>
-  <string name="draw_swipe_return">Zurück\nauf den Stapel</string>
   <string name="draw_foil_rare">Selten</string>
-  <string name="draw_toast_returned">Karte auf den Stapel zurückgelegt</string>
+  <string-array name="draw_played">
+    <item>Viel Spaß!</item>
+    <item>Genießt es!</item>
+    <item>Auf geht\'s!</item>
+    <item>Ihr seid dran!</item>
+  </string-array>
   <string name="draw_toast_banned">Karte verbannt</string>
   <string name="draw_toast_empty">Keine Karten mehr in diesem Stapel</string>
   <string name="draw_inactivity">Wegen Inaktivität geht es zurück zur Startseite</string>
@@ -33,14 +36,16 @@
   <string name="history_empty_hint">Zieh deine erste Karte und sie taucht hier auf.</string>
   <string name="history_empty_filter_title">Keine Treffer</string>
   <string name="history_empty_filter_hint">Keine Einträge im Verlauf passen zu diesem Filter.</string>
-  <string name="history_filter_returned">Zurückgelegt</string>
+  <string name="history_filter_played">Gespielt</string>
+  <string name="history_filter_skipped">Übersprungen</string>
   <string name="history_filter_banned">Verbannt</string>
   <string name="history_groups_today">Heute</string>
   <string name="history_groups_yesterday">Gestern</string>
   <string name="history_groups_week">Diese Woche</string>
   <string name="history_groups_month">Diesen Monat</string>
   <string name="history_groups_older">Älter</string>
-  <string name="history_action_returned">Zurück\nauf den Stapel</string>
+  <string name="history_action_played">Gespielt</string>
+  <string name="history_action_skipped">Übersprungen</string>
   <string name="history_action_banned">Verbannt</string>
   <string name="history_card_deleted">(Karte gelöscht)</string>
   <string name="history_entry_drawnAt">Gezogen am %1$s.</string>
@@ -91,6 +96,7 @@
   <string name="settings_resetData">Meine Daten zurücksetzen</string>
   <string name="settings_resetData_action">Zurücksetzen</string>
   <string name="settings_resetData_confirm">Damit werden Verlauf und verbannte Karten gelöscht. Der Vorgang ist nicht umkehrbar.</string>
+  <string name="settings_resetData_confirm_synced">Damit werden Verlauf und verbannte Karten gelöscht, hier und beim nächsten Abgleich auch auf dem anderen Handy. Der Vorgang ist nicht umkehrbar.</string>
   <string name="settings_resetData_toast">Deine Daten wurden zurückgesetzt</string>
   <string name="nav_home">Start</string>
   <string name="settings_tutorial">Tutorial</string>
@@ -98,7 +104,7 @@
   <string name="tutorial_home">Der Stapel „%1$s“ hat Ideen für zu Hause, vom Sofa bis ins Schlafzimmer.</string>
   <string name="tutorial_outdoor">Der Stapel „%1$s“ lockt euch nach draußen: Spaziergänge, Ausflüge und ein paar Wagnisse an der frischen Luft.</string>
   <string name="tutorial_draw">Tippe auf einen Stapel, um eine Karte zu ziehen. Manche sind selten: frecher, auch schüchterner, und sie funkeln, wenn sie sich endlich zeigen.</string>
-  <string name="tutorial_choices">Keine Lust drauf? Wisch die Karte nach links, um sie zu verbannen (in der Sammlung holst du sie zurück), oder nach rechts, um sie für einen anderen Tag in den Stapel zurückzulegen. Die Buttons machen dasselbe.</string>
+  <string name="tutorial_choices">Lust drauf? Wisch die Karte nach rechts, um sie zu spielen. Sonst wisch sie nach links: Sie kommt zurück in den Stapel und die nächste ist dran. Die Buttons machen dasselbe. Willst du sie nie wieder sehen, verbanne sie mit dem Button in ihrer Ecke. In der Sammlung holst du sie zurück.</string>
   <string name="tutorial_nav">Alles andere ist hier unten: die entdeckten Karten, dein Verlauf und die Einstellungen.</string>
   <string name="tutorial_welcome_title">Willkommen bei Couplecards</string>
   <string name="tutorial_next">Weiter</string>
@@ -111,6 +117,29 @@
   <string name="settings_privacy">Datenschutzerklärung</string>
   <string name="settings_sourceCode">Quellcode</string>
   <string name="settings_licenses">Lizenzen</string>
+  <string name="settings_sync">Zu zweit synchronisieren</string>
+  <string name="settings_sync_hint">Für Paare mit zwei Handys</string>
+  <string name="sync_intro">Jeder ein eigenes Handy? Zieht auf dem einen oder dem anderen: Entdeckte Karten, Verlauf und verbannte Karten bleiben auf beiden gleich. Alles läuft über Bluetooth, direkt von Handy zu Handy.</string>
+  <string name="sync_allow">Bluetooth erlauben</string>
+  <string name="sync_allow_hint">Android fragt nach „Geräten in der Nähe“. Couplecards nutzt das nur, um das andere Handy zu erreichen.</string>
+  <string name="sync_turnOn">Bluetooth einschalten</string>
+  <string name="sync_turnOn_hint">Bluetooth ist auf diesem Handy ausgeschaltet.</string>
+  <string name="sync_choose">Mit welchem Handy synchronisieren?</string>
+  <string name="sync_choose_hint">Öffnet diese Seite auf beiden Handys und wählt dann das andere aus. Was ihr beide bisher habt, wird zusammengeführt.</string>
+  <string name="sync_none">Noch ist kein anderes Handy mit diesem gekoppelt. Koppelt die beiden in den Bluetooth-Einstellungen und kommt dann hierher zurück.</string>
+  <string name="sync_pair">Handy koppeln</string>
+  <string name="sync_unpaired">%1$s ist nicht mehr gekoppelt</string>
+  <string name="sync_unpaired_hint">Koppelt die beiden Handys in den Bluetooth-Einstellungen neu.</string>
+  <string name="sync_waiting">Suche nach %1$s …</string>
+  <string name="sync_waiting_hint">Öffnet Couplecards auch auf dem anderen Handy und haltet es in der Nähe. Beim ersten Mal öffnet ihr dort diese Seite und stimmt zu.</string>
+  <string name="sync_connected">Synchron mit %1$s</string>
+  <string name="sync_connected_hint">Wird auf einem Handy eine Karte gezogen, erscheint sie auch auf dem anderen.</string>
+  <string name="sync_retry">Erneut versuchen</string>
+  <string name="sync_stop">Synchronisierung beenden</string>
+  <string name="sync_request_title">Mit %1$s synchronisieren?</string>
+  <string name="sync_request_text">Ist das euer anderes Handy? Karten, Verlauf und verbannte Karten werden zusammengeführt und bleiben auf beiden gleich.</string>
+  <string name="sync_request_accept">Synchronisieren</string>
+  <string name="sync_request_decline">Nein danke</string>
   <plurals name="history_stats_draws">
     <item quantity="one">%1$s Karte gezogen</item>
     <item quantity="other">%1$s Karten gezogen</item>

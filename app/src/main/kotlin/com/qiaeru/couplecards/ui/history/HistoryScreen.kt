@@ -30,7 +30,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
@@ -53,6 +52,7 @@ import com.qiaeru.couplecards.ui.common.FilterChips
 import com.qiaeru.couplecards.ui.common.RareTag
 import com.qiaeru.couplecards.ui.common.TabScreen
 import com.qiaeru.couplecards.ui.common.TabTitle
+import com.qiaeru.couplecards.ui.common.appLocale
 import com.qiaeru.couplecards.ui.common.formatDrawnAt
 import com.qiaeru.couplecards.ui.common.titleHyphens
 import com.qiaeru.couplecards.ui.pileLabel
@@ -76,8 +76,7 @@ fun HistoryScreen(
   val filter by viewModel.historyFilter.collectAsStateWithLifecycle()
   val history = uiState.playerState.history
   val entries = remember(history, filter, uiState.cardsById) { filterHistory(history, filter, uiState.cardsById) }
-  val locales = LocalConfiguration.current.locales
-  val locale = if (locales.size() > 0) locales[0] else Locale.ENGLISH
+  val locale = appLocale()
   val zone = ZoneId.systemDefault()
   val language = locale.language
   // Checked again on each return to the app, which may have stayed open overnight.
@@ -126,7 +125,8 @@ fun HistoryScreen(
               HistoryFilter.ALL to stringResource(R.string.collection_filter_all),
               HistoryFilter.HOME to pileLabel(Pile.HOME),
               HistoryFilter.OUTDOOR to pileLabel(Pile.OUTDOOR),
-              HistoryFilter.RETURNED to stringResource(R.string.history_filter_returned),
+              HistoryFilter.PLAYED to stringResource(R.string.history_filter_played),
+              HistoryFilter.SKIPPED to stringResource(R.string.history_filter_skipped),
               HistoryFilter.BANNED to stringResource(R.string.history_filter_banned)
             ),
             selected = filter,
@@ -226,6 +226,11 @@ private fun HistoryRow(
   }
   val trailingContent: @Composable () -> Unit = {
     val banned = entry.action == HistoryAction.BANNED
+    val (icon, label) = when (entry.action) {
+      HistoryAction.PLAYED -> R.drawable.ic_check to R.string.history_action_played
+      HistoryAction.SKIPPED -> R.drawable.ic_redraw to R.string.history_action_skipped
+      HistoryAction.BANNED -> R.drawable.ic_ban to R.string.history_action_banned
+    }
     Box(
       modifier = Modifier
         .size(40.dp)
@@ -233,14 +238,7 @@ private fun HistoryRow(
         .background(if (banned) scheme.errorContainer else scheme.secondaryContainer),
       contentAlignment = Alignment.Center
     ) {
-      AppIcon(
-        icon = if (banned) R.drawable.ic_ban else R.drawable.ic_return,
-        label = stringResource(
-          if (banned) R.string.history_action_banned else R.string.history_action_returned
-        ).replace("\n", " "),
-        size = 20.dp,
-        tint = if (banned) scheme.onErrorContainer else scheme.onSecondaryContainer
-      )
+      AppIcon(icon, stringResource(label), 20.dp, if (banned) scheme.onErrorContainer else scheme.onSecondaryContainer)
     }
   }
   val supportingContent: @Composable () -> Unit = {

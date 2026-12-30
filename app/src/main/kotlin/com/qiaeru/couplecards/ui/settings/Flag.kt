@@ -13,7 +13,6 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
 private val FlagShape = RoundedCornerShape(4.dp)
@@ -24,10 +23,10 @@ private val FlagShape = RoundedCornerShape(4.dp)
  * Union Jack. Decorative: the language name sits next to it.
  */
 @Composable
-internal fun Flag(code: String, modifier: Modifier = Modifier, width: Dp = 28.dp) {
+internal fun Flag(code: String) {
   Canvas(
-    modifier
-      .width(width)
+    Modifier
+      .width(28.dp)
       .aspectRatio(4f / 3f)
       .clip(FlagShape)
       .border(1.dp, Color.White.copy(alpha = 0.25f), FlagShape)

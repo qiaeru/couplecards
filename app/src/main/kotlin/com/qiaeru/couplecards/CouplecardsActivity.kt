@@ -1,5 +1,6 @@
 package com.qiaeru.couplecards
 
+import android.app.UiModeManager
 import android.content.res.Configuration
 import android.graphics.Color
 import android.os.Build
@@ -8,9 +9,11 @@ import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.qiaeru.couplecards.state.ThemeMode
 import com.qiaeru.couplecards.ui.GameViewModel
 import com.qiaeru.couplecards.ui.navigation.CouplecardsNavHost
 import com.qiaeru.couplecards.ui.settings.AppIconChoice
@@ -34,15 +37,37 @@ class CouplecardsActivity : AppCompatActivity() {
       // Scoped to the activity: one GameViewModel shared by every screen.
       val viewModel: GameViewModel = viewModel(factory = GameViewModel.Factory(container))
       val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-      CouplecardsTheme(uiState.playerState.settings.theme, uiState.playerState.settings.palette) {
-        CouplecardsNavHost(viewModel = viewModel, onSystemBars = ::setSystemBars)
+      val settings = uiState.playerState.settings
+      if (uiState.loaded) LaunchedEffect(settings.theme) { setLaunchTheme(settings.theme) }
+      CouplecardsTheme(settings.theme, settings.palette) {
+        CouplecardsNavHost(viewModel = viewModel, sync = container.partnerSync, onSystemBars = ::setSystemBars)
       }
     }
   }
 
+  override fun onStart() {
+    super.onStart()
+    (application as CouplecardsApplication).container.partnerSync.setForeground(true)
+  }
+
   override fun onStop() {
     super.onStop()
-    if (!isChangingConfigurations) AppIconChoice.applyPending(this)
+    if (isChangingConfigurations) return
+    (application as CouplecardsApplication).container.partnerSync.setForeground(false)
+    AppIconChoice.applyPending(this)
+  }
+
+  // Android draws the launch screen before the app can read its settings: from
+  // Android 12 on, it remembers the theme, or a dark app would open on a white flash.
+  private fun setLaunchTheme(theme: ThemeMode) {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return
+    getSystemService(UiModeManager::class.java).setApplicationNightMode(
+      when (theme) {
+        ThemeMode.DARK -> UiModeManager.MODE_NIGHT_YES
+        ThemeMode.LIGHT -> UiModeManager.MODE_NIGHT_NO
+        ThemeMode.SYSTEM -> UiModeManager.MODE_NIGHT_AUTO
+      }
+    )
   }
 
   // Not the auto style: it follows the system theme, not the app's, and would

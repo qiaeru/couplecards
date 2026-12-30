@@ -3,6 +3,7 @@ package com.qiaeru.couplecards.draw
 import com.qiaeru.couplecards.deck.Card
 import com.qiaeru.couplecards.deck.Pile
 import com.qiaeru.couplecards.state.HistoryEntry
+import com.qiaeru.couplecards.state.PlayerState
 import kotlin.random.Random
 
 object DrawRules {
@@ -63,4 +64,4 @@ fun pileCounts(cards: List<Card>, bans: Set<String>): Map<Pile, PileCount> {
   }
 }
 
-fun discoveredIds(history: List<HistoryEntry>): Set<String> = history.mapTo(HashSet()) { it.cardId }
+fun discoveredIds(state: PlayerState): Set<String> = state.history.mapTo(HashSet(state.drawnBefore.keys)) { it.cardId }

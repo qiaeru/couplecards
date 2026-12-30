@@ -2,11 +2,11 @@ Couplecards è un mazzo di carte di attività per le coppie che vogliono uscire 
 
 Ci sono due mazzi: «Casa» per le attività da fare tra le mura domestiche, «Fuori» per quelle all'aperto. Ogni carta salta fuori, trema e si gira per rivelare la sua attività. Alcune carte sono rare: più piccanti e pescate più di rado, brillano quando vengono rivelate.
 
-Una volta rivelata la carta, rimettetela nel mazzo perché possa tornare un altro giorno, oppure escludetela se non fa per voi. Basta anche uno scorrimento: a destra per rimetterla, a sinistra per escluderla. Le carte escluse si possono ripristinare in qualsiasi momento.
+Una volta rivelata la carta, giocatela, oppure saltatela per pescarne un'altra. Basta anche uno scorrimento: a destra per giocarla, a sinistra per saltarla. Se una carta non fa per voi, escludetela con il pulsante nel suo angolo. Le carte escluse si possono ripristinare in qualsiasi momento.
 
 La Collezione raccoglie tutte le carte scoperte e la Cronologia elenca ogni pescata con la vostra scelta.
 
-Couplecards è pensata per una coppia che condivide un solo telefono. Nessun account da creare, nessun accesso. L'app non ha il permesso di accedere a Internet: niente statistiche, niente pubblicità, niente tracciamento. La vostra cronologia resta sul telefono. Se usate il backup di Android, viene inclusa solo se il backup è crittografato.
+Condividete un solo telefono o sincronizzatene due via Bluetooth: carte scoperte, cronologia e carte escluse restano uguali su entrambi. Nessun account da creare, nessun accesso. L'app non ha il permesso di accedere a Internet: niente statistiche, niente pubblicità, niente tracciamento. La vostra cronologia resta sui vostri telefoni. Se usate il backup di Android, viene inclusa solo se il backup è crittografato.
 
 Disponibile in francese, inglese, tedesco, italiano e spagnolo.
 

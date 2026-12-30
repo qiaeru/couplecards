@@ -2,11 +2,11 @@ Couplecards is a deck of activity cards for couples who want to break the routin
 
 The deck has two piles: "Home" for things to do at home, "Outdoor" for things to do outside. Each card springs out, shakes and flips over to reveal its activity. Some cards are rare: they're spicier, come up less often, and shimmer when they're revealed.
 
-Once a card is revealed, return it to the pile so it can come back another day, or ban it if it isn't for you. A swipe does the same: right to return, left to ban. Banned cards can be restored at any time.
+Once a card is revealed, play it, or skip it to draw another one. A swipe does the same: right to play, left to skip. If a card isn't for you, ban it with the button in its corner. Banned cards can be restored at any time.
 
 The Collection keeps every card you've found, and the History lists each draw with what you decided.
 
-Couplecards is made for one couple sharing one phone. There's no account to create and nothing to sign in to. The app has no internet permission: no analytics, no ads, no tracking. Your history stays on your phone. If you use Android backup, it is included only when that backup is encrypted.
+Share one phone, or sync two over Bluetooth: the cards you find, your history and your bans then stay the same on both. There's no account to create and nothing to sign in to. The app has no internet permission: no analytics, no ads, no tracking. Your history stays on your phones. If you use Android backup, it is included only when that backup is encrypted.
 
 Available in French, English, German, Italian and Spanish.
 

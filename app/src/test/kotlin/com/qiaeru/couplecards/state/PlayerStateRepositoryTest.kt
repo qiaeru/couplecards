@@ -49,10 +49,13 @@ class PlayerStateRepositoryTest {
     var counter = 0
     val repository = repository(newId = { "id-${++counter}" })
 
-    repeat(505) { repository.addHistory("card-$it", HistoryAction.RETURNED) }
+    repeat(505) { repository.addHistory("card-$it", HistoryAction.SKIPPED) }
 
-    val history = repository.state.first().history
+    val state = repository.state.first()
+    val history = state.history
     assertEquals(HISTORY_CAP, history.size)
+    // What the cap drops is still remembered as drawn.
+    assertEquals((0..4).map { "card-$it" }.toSet(), state.drawnBefore.keys)
     assertEquals("id-505", history.first().id)
     assertEquals("id-6", history.last().id)
   }
@@ -62,7 +65,7 @@ class PlayerStateRepositoryTest {
     var counter = 0
     val repository = repository(newId = { "id-${++counter}" })
 
-    repository.addHistory("card-a", HistoryAction.RETURNED)
+    repository.addHistory("card-a", HistoryAction.SKIPPED)
     repository.addHistory("card-b", HistoryAction.BANNED)
 
     val history = repository.state.first().history
@@ -87,7 +90,7 @@ class PlayerStateRepositoryTest {
   fun undoBanDrawnLiftsTheBanAndDropsOnlyItsEntry() = runTest {
     var counter = 0
     val repository = repository(newId = { "id-${++counter}" })
-    repository.addHistory("card-a", HistoryAction.RETURNED)
+    repository.addHistory("card-a", HistoryAction.SKIPPED)
     val entry = repository.banDrawn("card-b")
 
     repository.undoBanDrawn("card-b", entry.id)
@@ -113,19 +116,49 @@ class PlayerStateRepositoryTest {
   }
 
   @Test
+  fun aRestoreCountsAsLaterThanTheBanEvenIfTheClockWentBack() = runTest {
+    var now = 1_000L
+    val repository = repository(clock = { now })
+    repository.ban("card-a")
+    now = 500L
+
+    repository.unban("card-a")
+
+    val state = repository.state.first()
+    assertTrue(state.bans.isEmpty())
+    assertEquals(mapOf("card-a" to 1_001L), state.unbans)
+  }
+
+  @Test
+  fun aResetReachesOnlyThePartnerItWasMadeWith() = runTest {
+    val repository = repository(clock = { 1_000L })
+    repository.resetData()
+    assertEquals(0L, repository.state.first().resetAt)
+
+    repository.setPartner(Partner("one", "One"))
+    repository.resetData()
+    assertEquals(1_000L, repository.state.first().resetAt)
+    assertEquals("one", repository.state.first().partner?.address)
+
+    repository.setPartner(Partner("two", "Two"))
+    assertEquals(0L, repository.state.first().resetAt)
+  }
+
+  @Test
   fun resetDataClearsBansAndHistoryButKeepsSettings() = runTest {
     var counter = 0
     val repository = repository(newId = { "id-${++counter}" })
     repository.updateSettings { it.copy(sounds = false) }
     repository.updateSettings { it.copy(palette = PaletteChoice.LAGOON) }
     repository.ban("card-a")
-    repository.addHistory("card-b", HistoryAction.BANNED)
+    repeat(HISTORY_CAP + 1) { repository.addHistory("card-$it", HistoryAction.BANNED) }
 
     repository.resetData()
 
     val state = repository.state.first()
     assertTrue(state.bans.isEmpty())
     assertTrue(state.history.isEmpty())
+    assertTrue(state.drawnBefore.isEmpty())
     assertFalse(state.settings.sounds)
     assertEquals(PaletteChoice.LAGOON, state.settings.palette)
   }
